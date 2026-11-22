@@ -81,6 +81,16 @@ python scripts/train_eval/native_benchmark.py \
   --max-seconds 20000
 ```
 
+## TextVQA capability check (base vs ORPO V4)
+
+Frozen TextVQA validation soft-accuracy (lmms-lab/textvqa, n=5000, greedy short answers):
+
+```bash
+python scripts/train_eval/runpod_textvqa.py launch --spend-ceiling-usd 8.0
+```
+
+Results land under [`results/v4/textvqa/`](../results/v4/textvqa/). **2026-11-17:** base 68.29% vs ORPO V4 68.35% (Δ +0.07 pp) — no meaningful capability change.
+
 ## Compare to published V4
 
 Reference tables live under:

@@ -1,0 +1,8 @@
+{
+  "base_soft_accuracy": 0.6828600000000031,
+  "orpo_v4_soft_accuracy": 0.6835400000000034,
+  "delta_orpo_minus_base": 0.000680000000000236,
+  "n": 5000,
+  "limit": null,
+  "interpretation": "ORPO V4 \u2248 base (within 0.5 pp)"
+}

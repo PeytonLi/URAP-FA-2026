@@ -1,0 +1,649 @@
+"""RunPod launch for TextVQA validation: Gemma-3-12B base vs ORPO V4.
+
+Downloads facebook/textvqa + the private V4 adapter on-pod. No large SCP.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import signal
+import subprocess
+import sys
+import tarfile
+import threading
+import time
+from pathlib import Path, PurePosixPath
+
+import hub_backup
+import runpod_native as rp
+import study
+from prime_native import command, retry, transfer_hub_token
+
+ATTEMPTS = study.ROOT / "data" / "private" / "runpod_textvqa"
+RUN_HOURS = 6.0
+SPEND_CEILING_USD = 8.0
+CONTAINER_DISK_GB = 80
+IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
+REMOTE_WORKER = "remote_textvqa.py"
+
+
+def package_textvqa_inputs(destination: Path) -> dict:
+    root = study.REPO
+    paths: set[Path] = set()
+    for name in (
+        "textvqa_eval.py",
+        "textvqa_metric.py",
+        "remote_textvqa.py",
+        "hub_backup.py",
+        "study.py",
+        "runpod_textvqa.py",
+        "runpod_native.py",
+        "prime_native.py",
+    ):
+        path = study.ROOT / name
+        if path.is_file():
+            paths.add(path)
+    # study.py imports multimodel_bias.constants at import time
+    mm = root / "scripts" / "archive" / "multimodel_bias_src"
+    for path in mm.rglob("*.py"):
+        paths.add(path)
+    checksums = {}
+    with tarfile.open(destination, "w:gz") as archive:
+        for path in sorted(paths):
+            if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+                raise ValueError("Unsafe input bundle file: " + str(path))
+            name = path.relative_to(root).as_posix()
+            archive.add(path, arcname=name)
+            checksums[name] = study.sha(path)
+    return {
+        "files": checksums,
+        "archive_sha256": study.sha(destination),
+        "file_count": len(checksums),
+        "credentials_included": False,
+        "adapter_via_hub": True,
+        "dataset_via_hub": "lmms-lab/textvqa:validation",
+        "conditions": ["base", "orpo_v4"],
+    }
+
+
+def pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt):
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    dest = folder / "snapshots" / stamp
+    dest.mkdir(parents=True, exist_ok=False)
+    try:
+        command(
+            [*ssh_args, "python3", remote + "/scripts/train_eval/" + REMOTE_WORKER, "--package"],
+            capture_output=True,
+            timeout=300,
+        )
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return
+    for name in ("remote_outputs.tar.gz", "remote_outputs_checksums.json", "remote_summary.json"):
+        src = host + ":" + remote + "/scripts/train_eval/data/private/" + name
+        try:
+            command([*scp_args, src, dest], capture_output=True, timeout=600)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            continue
+    receipt["last_snapshot"] = stamp
+    study.save_json(folder / "launch.json", receipt)
+
+
+def launch(spend_ceiling_usd=SPEND_CEILING_USD):
+    if not (math.isfinite(spend_ceiling_usd) and 0 < spend_ceiling_usd <= 25):
+        raise ValueError("Spending ceiling must be a finite amount up to $25")
+    hub_api, hub_account = hub_backup.connect()
+    wallet_before = rp.balance()
+    if wallet_before <= rp.BALANCE_RESERVE_USD:
+        raise ValueError(f"RunPod balance ${wallet_before:.2f} below reserve")
+    spending_ceiling = min(spend_ceiling_usd, wallet_before - rp.BALANCE_RESERVE_USD)
+    if spending_ceiling < spend_ceiling_usd:
+        raise ValueError("RunPod balance cannot fund the full TextVQA run; no paid resource created")
+    run_hours = RUN_HOURS
+
+    poll_deadline = time.monotonic() + 30 * 60
+    while True:
+        offers = rp.gpu_offers(run_hours, spending_ceiling)
+        if offers:
+            break
+        if time.monotonic() >= poll_deadline:
+            raise ValueError("No eligible on-demand RunPod GPU offer; no paid resource created")
+        time.sleep(60)
+
+    offer_index = 0
+    offer = offers[offer_index]
+    price = float(offer["price"])
+    gpu_id = offer["gpu"]["id"]
+    stamp = study.now().replace(":", "").replace("-", "").replace("+", "_")
+    folder = ATTEMPTS / stamp
+    folder.mkdir(parents=True, exist_ok=False)
+    archive = folder / "inputs.tar.gz"
+    bundle = package_textvqa_inputs(archive)
+    study.save_json(folder / "input_checksums.json", bundle)
+
+    key = folder / "pod_key"
+    command(
+        ["ssh-keygen", "-t", "ed25519", "-N", "", "-C", "urap-textvqa", "-f", key],
+        capture_output=True,
+        timeout=30,
+    )
+    public = key.with_suffix(".pub").read_text().strip()
+    name = "urap-textvqa-" + stamp.split(".")[0].lower()
+    deploy_input = {
+        "name": name,
+        "imageName": IMAGE,
+        "gpuTypeId": gpu_id,
+        "cloudType": "SECURE",
+        "gpuCount": 1,
+        "containerDiskInGb": CONTAINER_DISK_GB,
+        "volumeInGb": 0,
+        "ports": "22/tcp",
+        "supportPublicIp": True,
+        "startSsh": True,
+        "env": [{"key": "PUBLIC_KEY", "value": public}],
+    }
+    create_mutation = (
+        "mutation ($input: PodFindAndDeployOnDemandInput!) {"
+        "  podFindAndDeployOnDemand(input: $input) {"
+        "    id name desiredStatus costPerHr"
+        "    machine { gpuTypeId }"
+        "  }"
+        "}"
+    )
+    receipt = {
+        "started_at": study.now(),
+        "provider": "runpod",
+        "mode": "textvqa_base_orpo_v4",
+        "pod_name": name,
+        "quote": {"gpu": gpu_id, "price_hr": price, "stock": offer["stock"], "image": IMAGE},
+        "quoted_hourly_usd": price,
+        "spending_ceiling_usd": spending_ceiling,
+        "budget": {
+            "run_hours": run_hours,
+            "paid_seconds": rp.paid_seconds(run_hours),
+            "max_charge_usd": rp.hourly_cost(price) * rp.paid_seconds(run_hours) / 3600,
+        },
+        "wallet_before_usd": wallet_before,
+        "input_bundle": {
+            "archive_sha256": bundle["archive_sha256"],
+            "file_count": bundle["file_count"],
+        },
+        "requested_conditions": ["gemma3_12b_base_textvqa", "gemma3_12b_orpo_v4_textvqa"],
+        "status": "provisioning",
+        "hugging_face_account": hub_account,
+        "adapter_hub_repo": "peytonali/urap-gemma3-12b-orpo-20261026T185926.436094-0000",
+        "dataset": "lmms-lab/textvqa:validation",
+    }
+    study.save_json(folder / "launch.json", receipt)
+
+    owned = ssh_args = remote = host = scp_args = None
+    hard_end = work_deadline = None
+    worker_pid = None
+    started = time.monotonic()
+    signal_names = ("SIGTERM",) if os.name == "nt" else ("SIGTERM", "SIGINT", "SIGHUP", "SIGQUIT")
+    for signal_name in signal_names:
+        sig = getattr(signal, signal_name, None)
+        if sig is None:
+            continue
+        signal.signal(
+            sig,
+            lambda signum, frame: (_ for _ in ()).throw(
+                SystemExit(f"launcher received signal {signum}")
+            ),
+        )
+
+    receipt["reaper_pid"] = rp.spawn_reaper(name, folder, 3600 + rp.paid_seconds(run_hours)).pid
+    study.save_json(folder / "launch.json", receipt)
+    provision_deadline = time.monotonic() + 60 * 60
+
+    try:
+        while True:
+            try:
+                created_at = time.monotonic()
+                deploy_input["gpuTypeId"] = gpu_id
+                payload = rp._graphql(create_mutation, {"input": deploy_input}, timeout=120)
+                raw = (payload.get("data") or {}).get("podFindAndDeployOnDemand") or {}
+                if not raw.get("id"):
+                    raise ValueError(
+                        "GraphQL deploy returned no pod id: " + json.dumps(payload)[:300]
+                    )
+                break
+            except Exception as exc:  # noqa: BLE001
+                # Stock flaps: rotate through the offer list before waiting.
+                offer_index += 1
+                if offer_index >= len(offers):
+                    if time.monotonic() >= provision_deadline:
+                        raise
+                    receipt.update(
+                        offer_rounds=receipt.get("offer_rounds", 0) + 1,
+                        last_offer_error=str(exc)[:300],
+                        deploy_error=type(exc).__name__ + ":" + str(exc)[:300],
+                    )
+                    study.save_json(folder / "launch.json", receipt)
+                    time.sleep(60)
+                    offers = rp.gpu_offers(run_hours, spending_ceiling)
+                    if not offers:
+                        continue
+                    offer_index = 0
+                offer = offers[offer_index]
+                price = float(offer["price"])
+                gpu_id = offer["gpu"]["id"]
+                receipt.update(
+                    quote={
+                        "gpu": gpu_id,
+                        "price_hr": price,
+                        "stock": offer["stock"],
+                        "image": IMAGE,
+                    },
+                    quoted_hourly_usd=price,
+                    offer_retries=offer_index,
+                    last_offer_error=str(exc)[:300],
+                    deploy_error=type(exc).__name__ + ":" + str(exc)[:300],
+                )
+                study.save_json(folder / "launch.json", receipt)
+                time.sleep(5)
+
+        study.save_json(folder / "pod_created.json", raw)
+        owned = raw.get("id")
+        if not owned:
+            raise ValueError("Successful pod response missing ID")
+        receipt.update(pod_id=owned, status="waiting_for_ssh")
+        study.save_json(folder / "launch.json", receipt)
+        if not rp.affordable(price, spending_ceiling, run_hours):
+            raise ValueError("Selected offer no longer fits the budget")
+        hard_end = created_at + rp.paid_seconds(run_hours) - rp.WATCHDOG_GRACE_SECONDS
+        work_deadline = hard_end - rp.CLEANUP_RESERVE_SECONDS
+
+        def capped(seconds):
+            left = work_deadline - time.monotonic()
+            if left <= 0:
+                raise TimeoutError("Absolute paid-window deadline reached during setup")
+            return max(1, min(seconds, left))
+
+        charged = raw.get("costPerHr")
+        if charged is None or not 0 < float(charged) <= price:
+            raise ValueError("Created pod price is missing or above the checked quote")
+        ready_deadline = min(time.monotonic() + 900, work_deadline)
+        while time.monotonic() < ready_deadline:
+            try:
+                current = rp.get_pod(owned)
+            except Exception:
+                time.sleep(15)
+                continue
+            status = str(current.get("desiredStatus") or "")
+            if status not in ("", "RUNNING", "CREATED"):
+                raise RuntimeError("Owned pod failed before worker start: " + status)
+            public_ip = current.get("publicIp")
+            port = (current.get("portMappings") or {}).get("22")
+            if public_ip and port:
+                common = [
+                    "-i",
+                    str(key),
+                    "-o",
+                    "BatchMode=yes",
+                    "-o",
+                    "ConnectTimeout=15",
+                    "-o",
+                    "ServerAliveInterval=15",
+                    "-o",
+                    "ServerAliveCountMax=3",
+                    "-o",
+                    "StrictHostKeyChecking=accept-new",
+                    "-o",
+                    "UserKnownHostsFile=" + str(folder / "known_hosts"),
+                ]
+                host = "root@" + public_ip
+                ssh_args = ["ssh", *common, "-p", str(port), host]
+                scp_args = ["scp", *common, "-P", str(port)]
+                try:
+                    command([*ssh_args, "true"], capture_output=True, timeout=30)
+                    break
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                    pass
+            time.sleep(15)
+        else:
+            raise TimeoutError("Owned pod SSH never became usable within 15 minutes")
+
+        receipt["watchdog"] = rp.arm_watchdog(
+            ssh_args, hard_end - time.monotonic() + rp.WATCHDOG_GRACE_SECONDS, owned
+        )
+        receipt["dead_mans_switch_armed"] = "verified_api_watchdog"
+        study.save_json(folder / "launch.json", receipt)
+
+        remote = "/tmp/" + name
+        command([*ssh_args, "mkdir", "-p", remote], capture_output=True, timeout=capped(30))
+        upload_timeout = max(600, 120 + Path(archive).stat().st_size // 15_000)
+        setup_ka_stop = threading.Event()
+
+        def setup_keepalive():
+            while not setup_ka_stop.wait(120):
+                try:
+                    command(
+                        [*ssh_args, "date +%s > " + rp.WATCHDOG_KEEPALIVE],
+                        capture_output=True,
+                        timeout=30,
+                    )
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError):
+                    pass
+
+        setup_ka = threading.Thread(target=setup_keepalive, name="setup-keepalive", daemon=True)
+        setup_ka.start()
+        try:
+            retry(
+                lambda: command(
+                    [*scp_args, archive, host + ":" + remote + "/inputs.tar.gz"],
+                    capture_output=True,
+                    timeout=capped(upload_timeout),
+                ),
+                attempts=3,
+                delay=10,
+            )
+            command(
+                [*ssh_args, "tar", "-xzf", remote + "/inputs.tar.gz", "-C", remote],
+                capture_output=True,
+                timeout=capped(300),
+            )
+            hub_token_path = transfer_hub_token(ssh_args, remote, hub_api.token)
+            receipt.update(
+                status="running_remote_worker",
+                remote_workspace=remote,
+                deadline_monotonic_seconds=work_deadline,
+                hard_end_monotonic_seconds=hard_end,
+            )
+            study.save_json(folder / "launch.json", receipt)
+            # Full validation (~5k) x 2 conditions; keep a generous per-condition budget.
+            textvqa_max = str(int(max(3600, work_deadline - time.monotonic() - 900)))
+            detached = command(
+                [
+                    *ssh_args,
+                    "env",
+                    "HF_TOKEN_PATH=" + hub_token_path,
+                    "TEXTVQA_MAX_SECONDS=" + textvqa_max,
+                    "python3",
+                    remote + "/scripts/train_eval/" + REMOTE_WORKER,
+                    "--detach",
+                ],
+                capture_output=True,
+                timeout=capped(30),
+            )
+            worker_pid = json.loads(detached.stdout)["worker_pid"]
+            if not isinstance(worker_pid, int) or isinstance(worker_pid, bool) or worker_pid <= 0:
+                raise ValueError("Owned remote worker PID missing")
+            receipt["remote_worker_pid"] = worker_pid
+            study.save_json(folder / "launch.json", receipt)
+        finally:
+            setup_ka_stop.set()
+
+        last_wallet = last_liveness = last_snapshot = 0.0
+        wallet_seen = liveness_seen = last_deadman = time.monotonic()
+        cleanup_cost = (
+            rp.hourly_cost(price)
+            * (rp.CLEANUP_RESERVE_SECONDS + rp.WATCHDOG_GRACE_SECONDS)
+            / 3600
+        )
+        state = {}
+        while True:
+            if time.monotonic() >= work_deadline:
+                raise TimeoutError("Owned pod wall-time/spending guard reached")
+            if time.monotonic() - min(wallet_seen, liveness_seen) > rp.VISIBILITY_LIMIT_SECONDS:
+                raise TimeoutError("Cost or pod visibility lost beyond the reserved allowance")
+            if (
+                receipt.get("dead_mans_switch_armed")
+                and time.monotonic() - last_deadman >= rp.DEAD_MANS_MINUTES * 60 // 4
+            ):
+                try:
+                    command(
+                        [*ssh_args, "date +%s > " + rp.WATCHDOG_KEEPALIVE],
+                        capture_output=True,
+                        timeout=30,
+                    )
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                    pass
+                last_deadman = time.monotonic()
+            if time.monotonic() - last_snapshot >= rp.SNAPSHOT_SECONDS:
+                try:
+                    pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt)
+                except Exception as exc:  # noqa: BLE001
+                    receipt["monitor_warning"] = "output_snapshot_unavailable:" + type(exc).__name__
+                    study.save_json(folder / "launch.json", receipt)
+                last_snapshot = time.monotonic()
+            if time.monotonic() - last_liveness >= 300:
+                try:
+                    current = retry(lambda: rp.get_pod(owned), attempts=3, delay=5)
+                except Exception as exc:  # noqa: BLE001
+                    receipt["monitor_warning"] = "pod_liveness_unavailable:" + type(exc).__name__
+                    study.save_json(folder / "launch.json", receipt)
+                else:
+                    if str(current.get("desiredStatus")) not in ("RUNNING", "CREATED", ""):
+                        raise RuntimeError(
+                            "Owned pod died during monitoring: "
+                            + str(current.get("desiredStatus"))
+                        )
+                    liveness_seen = time.monotonic()
+                last_liveness = time.monotonic()
+            if time.monotonic() - last_wallet >= 60:
+                try:
+                    latest = retry(rp.balance, attempts=3, delay=5)
+                except Exception as exc:  # noqa: BLE001
+                    receipt["monitor_warning"] = "wallet_api_unavailable:" + type(exc).__name__
+                    study.save_json(folder / "launch.json", receipt)
+                else:
+                    wallet_seen = time.monotonic()
+                    receipt["wallet_latest_usd"] = latest
+                    receipt["wallet_checked_at"] = study.now()
+                    study.save_json(folder / "launch.json", receipt)
+                    if (
+                        wallet_before - latest >= spending_ceiling - cleanup_cost
+                        or latest < rp.BALANCE_RESERVE_USD
+                    ):
+                        raise TimeoutError("RunPod credit reserve reached")
+                last_wallet = time.monotonic()
+            try:
+                observed = command(
+                    [
+                        *ssh_args,
+                        "python3",
+                        remote + "/scripts/train_eval/" + REMOTE_WORKER,
+                        "--status",
+                        str(worker_pid),
+                    ],
+                    capture_output=True,
+                    timeout=30,
+                )
+                state = json.loads(observed.stdout)
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+                receipt["monitor_warning"] = "worker_observation_unavailable:" + type(exc).__name__
+                study.save_json(folder / "launch.json", receipt)
+            else:
+                receipt["last_worker_observation"] = state
+                study.save_json(folder / "launch.json", receipt)
+                if not state["worker_running"] and not state["child_running"]:
+                    break
+            time.sleep(10)
+
+        complete = state.get("summary", {}).get("status") == "textvqa_complete"
+        receipt.update(
+            remote_exit_code=0 if complete else 1,
+            status="worker_complete_reports_pending" if complete else "remote_failed",
+        )
+        study.save_json(folder / "launch.json", receipt)
+    except BaseException as exc:
+        receipt.update(status="incomplete", error_type=type(exc).__name__)
+        if owned is None:
+            matches = []
+            for _ in range(6):
+                try:
+                    matches = [p for p in rp.list_pods() if p.get("name") == name]
+                except Exception:
+                    matches = []
+                if matches:
+                    break
+                time.sleep(10)
+            if len(matches) == 1:
+                owned = matches[0]["id"]
+                receipt["pod_id"] = owned
+            elif len(matches) > 1:
+                receipt["cleanup_requires_attention"] = True
+                receipt["ambiguous_owned_pods"] = [p["id"] for p in matches]
+        if owned and ssh_args and remote:
+            try:
+                command(
+                    [
+                        *ssh_args,
+                        "python3",
+                        remote + "/scripts/train_eval/" + REMOTE_WORKER,
+                        "--stop",
+                    ],
+                    capture_output=True,
+                    timeout=30,
+                )
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                pass
+        raise
+    finally:
+        def recovery_left(seconds):
+            left = (hard_end or 0) - rp.DELETE_RESERVE_SECONDS - time.monotonic()
+            if left <= 0:
+                raise TimeoutError("No paid time left for recovery; deleting the pod")
+            return max(1, min(seconds, left))
+
+        try:
+            if owned and ssh_args and receipt.get("remote_workspace"):
+                try:
+                    command(
+                        [
+                            *ssh_args,
+                            "test",
+                            "-f",
+                            remote
+                            + "/scripts/train_eval/data/private/remote_outputs_checksums.json",
+                        ],
+                        capture_output=True,
+                        timeout=recovery_left(30),
+                    )
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                    retry(
+                        lambda: command(
+                            [
+                                *ssh_args,
+                                "python3",
+                                remote + "/scripts/train_eval/" + REMOTE_WORKER,
+                                "--package",
+                            ],
+                            capture_output=True,
+                            timeout=recovery_left(180),
+                        ),
+                        attempts=2,
+                        delay=10,
+                    )
+                retry(
+                    lambda: command(
+                        [
+                            *scp_args,
+                            host
+                            + ":"
+                            + remote
+                            + "/scripts/train_eval/data/private/remote_outputs.tar.gz",
+                            folder,
+                        ],
+                        capture_output=True,
+                        timeout=recovery_left(600),
+                    ),
+                    attempts=3,
+                    delay=10,
+                )
+                retry(
+                    lambda: command(
+                        [
+                            *scp_args,
+                            host
+                            + ":"
+                            + remote
+                            + "/scripts/train_eval/data/private/remote_outputs_checksums.json",
+                            folder,
+                        ],
+                        capture_output=True,
+                        timeout=recovery_left(30),
+                    ),
+                    attempts=3,
+                    delay=5,
+                )
+                hashes = json.loads((folder / "remote_outputs_checksums.json").read_text())
+                recovered = folder / "remote_outputs.tar.gz"
+                if study.sha(recovered) != hashes["archive_sha256"]:
+                    raise ValueError("Recovered archive checksum mismatch")
+                with tarfile.open(recovered) as archive_file:
+                    if any(m.issym() or m.islnk() for m in archive_file.getmembers()):
+                        raise ValueError("Recovered outputs must not contain symlinks")
+                    archive_file.extractall(folder / "recovered", filter="data")
+                if any(
+                    PurePosixPath(p).is_absolute() or ".." in PurePosixPath(p).parts
+                    for p in hashes["files"]
+                ):
+                    raise ValueError("Unsafe recovered checksum path")
+                if any(
+                    study.sha(folder / "recovered" / p) != h for p, h in hashes["files"].items()
+                ):
+                    raise ValueError("Recovered TextVQA file checksum mismatch")
+                receipt["outputs_recovered_and_verified"] = True
+                receipt["recovery_checksums"] = hashes
+        except BaseException as exc:
+            receipt["recovery_error_type"] = type(exc).__name__
+        finally:
+            if owned:
+                outcome = rp.delete_and_verify(owned)
+                receipt.update(
+                    termination_requested_at=study.now(),
+                    deletion=outcome,
+                    termination_verified=outcome["verified"],
+                )
+                if not outcome["verified"]:
+                    receipt["cleanup_requires_attention"] = True
+            receipt["finished_at"] = study.now()
+            receipt["elapsed_seconds"] = time.monotonic() - started
+            study.save_json(folder / "launch.json", receipt)
+            print(
+                json.dumps(
+                    {
+                        k: receipt.get(k)
+                        for k in (
+                            "status",
+                            "pod_id",
+                            "remote_exit_code",
+                            "outputs_recovered_and_verified",
+                            "termination_verified",
+                            "error_type",
+                        )
+                    }
+                ),
+                flush=True,
+            )
+    return receipt
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("launch", "reap", "package-only"))
+    parser.add_argument("--name")
+    parser.add_argument("--launcher-pid", type=int)
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--deadline-epoch", type=float)
+    parser.add_argument("--spend-ceiling-usd", type=float, default=SPEND_CEILING_USD)
+    parser.add_argument("--archive", type=Path, default=None)
+    args = parser.parse_args()
+    if args.action == "reap":
+        rp.reap(args.name, args.launcher_pid, args.receipt, args.deadline_epoch)
+        raise SystemExit(0)
+    if args.action == "package-only":
+        dest = args.archive or (ATTEMPTS / "dry_inputs.tar.gz")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        print(json.dumps(package_textvqa_inputs(dest), indent=2)[:2000])
+        raise SystemExit(0)
+    result = launch(spend_ceiling_usd=args.spend_ceiling_usd)
+    ok = (
+        result.get("status") == "worker_complete_reports_pending"
+        and result.get("outputs_recovered_and_verified")
+        and result.get("termination_verified")
+    )
+    raise SystemExit(0 if ok else 1)

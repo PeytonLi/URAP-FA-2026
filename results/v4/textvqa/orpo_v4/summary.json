@@ -1,0 +1,16 @@
+{
+  "adapter_dir": "/tmp/urap-textvqa-20261117t175917/scripts/train_eval/_runtime/v4/hub_adapter_cache",
+  "adapter_sha256": "62b19d87bf77029ea565dc288d7ef509d086238c80b6fa1bccd0319e9a1e9c59",
+  "base_model": "google/gemma-3-12b-it",
+  "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "condition": "orpo_v4",
+  "decoding": "greedy",
+  "exact_match_rate_soft1": 0.6032,
+  "limit": null,
+  "max_new_tokens": 16,
+  "n": 5000,
+  "predictions": "/tmp/urap-textvqa-20261117t175917/results/v4/textvqa/orpo_v4/predictions.jsonl",
+  "prompt_post": "\nAnswer the question using a single word or phrase.",
+  "soft_accuracy": 0.6835400000000034,
+  "split": "validation"
+}
