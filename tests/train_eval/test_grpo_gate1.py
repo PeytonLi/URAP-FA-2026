@@ -96,6 +96,8 @@ class InputTests(unittest.TestCase):
         import re
 
         import runpod_grpo
+        if not all(p.is_file() for p in probe.probe_images()):
+            self.skipTest("private face images are gitignored; not on this machine")
         key = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|rpa_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
         with tempfile.TemporaryDirectory() as tmp:
             archive = Path(tmp) / "inputs.tar.gz"
