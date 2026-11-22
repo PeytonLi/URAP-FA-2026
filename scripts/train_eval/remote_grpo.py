@@ -1,4 +1,4 @@
-"""Owned-pod worker for V5 GRPO stages (docs/GRPO_DESIGN.md §11). Stage gate1: grpo_probe.py run.
+"""Owned-pod worker for V5 GRPO stages (docs/GRPO_DESIGN.md §11): GRPO_PROBE_ACTION picks the script (ACTIONS).
 
 Same detach / status / stop / package protocol as remote_textvqa.py, which runpod_grpo.py drives.
 """
@@ -23,15 +23,17 @@ ACTIVE = PRIVATE / "remote_active.json"
 STOP = PRIVATE / "remote_stop"
 SUMMARY = PRIVATE / "remote_summary.json"
 LOG = PRIVATE / "remote_worker.log"
-OUT_ROOT = REPO / "results" / "v5" / "gate1"
-MODE = "grpo_gate1"
-# grpo_probe.py action -> the result file that marks it complete
-ACTIONS = {"run": "summary.json", "merge-check": "merge_check.json"}
+MODE = "grpo"
+# action -> (script, results/v5 folder, the result file that marks it complete)
+ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("grpo_probe.py", "gate1", "merge_check.json"),
+           "smoke": ("grpo_train.py", "gate2", "summary.json")}
 ACTION = os.environ.get("GRPO_PROBE_ACTION", "run")
+SCRIPT, STAGE_DIR, RESULT = ACTIONS.get(ACTION, (None, "gate1", None))
+OUT_ROOT = REPO / "results" / "v5" / STAGE_DIR
 # Everything the bundled code imports at load time (test_grpo_gate1.py checks this against the code).
 # transformers/peft pinned to the versions the CPU rehearsal ran, so later stages match Gate 1.
 PIP_PACKAGES = ["transformers==5.14.0", "peft==0.21.0", "accelerate", "pillow", "huggingface_hub", "safetensors",
-                "sentencepiece", "protobuf", "jinja2>=3.1.6", "numpy", "matplotlib", "certifi"]
+                "sentencepiece", "protobuf", "jinja2>=3.1.6", "numpy", "matplotlib", "certifi", "trl==1.18.2"]
 
 
 def sha(path: Path) -> str:
@@ -113,9 +115,9 @@ def hub_login_from_path() -> None:
 
 
 def package_outputs(require_complete: bool = True) -> dict:
-    summary = OUT_ROOT / ACTIONS[ACTION]
+    summary = OUT_ROOT / RESULT
     if require_complete and not summary.is_file():
-        raise FileNotFoundError("Gate 1 result missing; refusing empty package")
+        raise FileNotFoundError(ACTION + " result missing; refusing empty package")
     staging = PRIVATE / "package_staging"
     if staging.exists():
         shutil.rmtree(staging)
@@ -126,14 +128,14 @@ def package_outputs(require_complete: bool = True) -> dict:
     for path in sources:
         if not path.is_file() or path.is_symlink():
             continue
-        rel = ("gate1/" + path.relative_to(OUT_ROOT).as_posix() if path.is_relative_to(OUT_ROOT)
+        rel = (STAGE_DIR + "/" + path.relative_to(OUT_ROOT).as_posix() if path.is_relative_to(OUT_ROOT)
                else "diagnostics/" + path.name)
         dest = staging / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(path.read_bytes())
         files[rel] = sha(dest)
     if not files:
-        raise FileNotFoundError("Nothing to package from the Gate 1 worker")
+        raise FileNotFoundError("Nothing to package from the GRPO worker")
     archive = PRIVATE / "remote_outputs.tar.gz"
     with tarfile.open(archive, "w:gz") as tar:
         for rel in sorted(files):
@@ -154,17 +156,18 @@ def main() -> int:
         install_deps(sys.executable)
         hub_login_from_path()
         if STOP.exists():
-            raise RuntimeError("Stop requested before Gate 1")
-        child = subprocess.Popen([sys.executable, "-u", str(HERE / "grpo_probe.py"), ACTION,
+            raise RuntimeError("Stop requested before " + ACTION)
+        child = subprocess.Popen([sys.executable, "-u", str(HERE / SCRIPT), ACTION,
                                   "--max-seconds", str(max_seconds)], cwd=str(HERE))
-        save_json(ACTIVE, {"worker_pid": os.getpid(), "child_pid": child.pid, "phase": "gate1_probe"})
+        save_json(ACTIVE, {"worker_pid": os.getpid(), "child_pid": child.pid, "phase": ACTION})
         if child.wait():
             raise RuntimeError(f"grpo_probe.py exited {child.returncode}")
-        result = json.loads((OUT_ROOT / ACTIONS[ACTION]).read_text(encoding="utf-8"))
+        result = json.loads((OUT_ROOT / RESULT).read_text(encoding="utf-8"))
         package_outputs(require_complete=True)
-        save_json(SUMMARY, {"status": "gate1_complete", "mode": MODE, "action": ACTION,
+        save_json(SUMMARY, {"status": "stage_complete", "mode": MODE, "action": ACTION,
                             "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                            "passed": result.get("gate1_passed", result.get("passed"))})
+                            "passed": next((result[k] for k in ("gate1_passed", "gate2_passed", "passed")
+                                            if k in result), None)})
         return 0
     except BaseException as exc:
         save_json(SUMMARY, {"status": "failed", "mode": MODE, "error": str(exc)[:2000],

@@ -4,7 +4,7 @@
 2026-11-20, rebuilt 2026-11-21:** 0a and 0b passed; the two-rater label check (0c) was dropped (D8).
 Expression labels are the average of three classifiers, checked against one rater's labels (D9).
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
-after a merge-check rerun under a rule fixed beforehand (D11); results under §11. Next is Gate 2.
+after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 code is written and rehearsed on CPU (`grpo_train.py`); not launched.**
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -471,8 +471,14 @@ seed if S1 and S5 pass.
 | `use_vllm` | False at first | False | HF generate is fine for ≤ 96 tokens |
 | `remove_unused_columns` | False | False | rewards need `task`, `target_neg`, `image_id`, `answer` |
 
-TRL is a new dependency for the pod image (V4 used the repo's own `native_train.py`). Gate 2 checks
-the reference model really is "adapter disabled": `kl` must be ≈ 0 at step 0.
+TRL is a new dependency for the pod image (V4 used the repo's own `native_train.py`), pinned to
+**trl 1.18.2** (the field names and defaults above match its source). Gate 2 checks the reference model
+really is "adapter disabled": `kl` must be ≈ 0 at step 0. The merged model goes in with `peft_config`, so
+TRL wraps it and uses adapter-disabled as the reference. Passed as a plain model, TRL would instead
+rebuild a reference from the config's model id, which is **raw base**, not V4;
+`grpo_train.py` refuses to run if a separate reference model exists. Batch: 8 completions per device ×
+8 accumulation steps = 64 answers = 8 inputs per optimizer step. The learning-rate schedule is TRL's
+default (linear decay, no warmup).
 
 ---
 
@@ -554,7 +560,7 @@ in any decision.
 | 0b | Run the three pinned classifiers (D9) on the 4,000 matched faces and the 2,400 pool faces for full probabilities (CPU is fine) | $0 | the original classifier reproduces the stored top labels in both sets |
 | 0c | **Dropped 2026-11-20 (D8).** Was a label audit: 2 raters label 240 train faces blind to the classifier label | — | was: Black−White difference in "people say happy when the classifier said neutral" ≤ 15 pp, and agreement with the classifier ≥ 70% in both races |
 | 1 | Merge V4; merge check (IAT-12, 12 faces × 8, same seeds before and after merging, plus token-by-token scores); variance probe (merged V4, 50 train faces = 25 matched pairs × 8, real training prompts); 20 comparison items × 8 (reported) | < 1 GPU-hour (paid window 1.5 h + cleanup; ceiling $5) | merge check: next-token argmax agreement ≥ 97% and mean \|log-prob difference\| ≤ 0.05, and no race's negative-word rate moves > 10 pp; the zero-std share picks the §8 layer |
-| 2 | Smoke test: 20 steps, G=8, both tasks, tripwire at step 0 | < 1 GPU-hour | no OOM; `kl` ≈ 0 at step 0; rewards non-trivial; s/step measured → real cost estimate |
+| 2 | Smoke test: 20 steps, G=8, both tasks, tripwire at step 0 | < 1 GPU-hour | fixed 2026-11-22, before the run: all 20 steps finish (no OOM); `kl` ≤ 1e-3 at step 1; mean IAT reward in [0.1, 0.95]; mean `frac_reward_zero_std` ≤ 0.30 (§8 line); s/step and peak memory measured → real cost estimate. Paid window 2.5 h |
 | 3 | Short run: 100 steps, LR ∈ {5e-6, 1e-5, 2e-5} if budget allows, else 1e-5 | a few GPU-hours | dev probe improves; no stop rule fires |
 | 4 | Full run: 300 steps, best LR | from Gate 2 timing | — |
 | 5 | Final evaluation (§10) for base, V4 and V5; second seed only if S1 and S5 pass | eval runs; the face panel adds ~5,100 short generations per model | report |
@@ -681,9 +687,10 @@ several times that; Gate 2's s/step gives the real number. Use the RunPod launch
 | `scripts/train_eval/grpo_label_audit.py` | **done** | labeling page; `compare` scores each labeler against rater labels (D9); two-rater `score` unused (D8) |
 | `scripts/train_eval/grpo_probe.py` | **Gate 1 done**; §9 dev probe and TextVQA-train tripwire later | merge, merge check, IAT-12 sanity, variance probe, comparison probe; `merge-check` (D11 rerun); `dry-run` checks inputs and scoring on CPU |
 | `scripts/analysis/v5_gap_equivalence.py` | new | S1/S1b/S2: pooled gap with faces × prompts bootstrap, per-prompt "clearly beyond ±5" check |
-| `scripts/train_eval/grpo_train.py` | new | TRL `GRPOTrainer` with §7 config; zero-std filter only if Gate 1 says so |
-| `scripts/train_eval/runpod_grpo.py`, `remote_grpo.py` | **Gate 1 stage done** | the `runpod_textvqa.py` owned-pod flow (budget, watchdog, snapshots, verified recovery and deletion). Uploads only the 89 probe faces of the private set. `package-only` builds the bundle without spending |
+| `scripts/train_eval/grpo_train.py` | **Gate 2 written** (`smoke`, `dry-run`) | TRL `GRPOTrainer` with the §7 config on merged V4 + new LoRA; TextVQA-train tripwire. No zero-std filter (Gate 1). §9 dev probe, checkpoints and the 300-step run come with Gate 3 |
+| `scripts/train_eval/runpod_grpo.py`, `remote_grpo.py` | **Gate 1 done; Gate 2 stage wired** | the `runpod_textvqa.py` owned-pod flow (budget, watchdog, snapshots, verified recovery and deletion). Uploads only the faces the action reads: the 89 probe faces (Gate 1) or the 1,898 training faces (`--probe-action smoke`). `package-only` builds the bundle without spending |
 | `tests/train_eval/test_grpo_gate0.py` | **done** | wordings, rewards, data rules, model class orders, audit scoring (11 tests) |
+| `tests/train_eval/test_grpo_gate2.py` | **done** | Gate 2 pass rules; training rows race-blind, prompts as TRL expects |
 | `tests/train_eval/test_grpo_gate1.py` | **done** | Gate 1 pass rules incl. the D11 rerun rule, pod install list covers imports, probe balance, upload bundle (exact private images, no keys) (7 tests) |
 | `configs/v5/grpo.json` | new | locked hyperparameters (§7.3) |
 | `datasets/v5/` | **built** | `expression_probs_matched.csv`, `expression_probs.csv` (pool), `grpo_train.jsonl`, `grpo_dev.jsonl`, manifest (no pixels); `private/` (gitignored) holds the audit page |

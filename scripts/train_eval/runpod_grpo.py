@@ -1,4 +1,4 @@
-"""RunPod launch for V5 GRPO Gate 1 (docs/GRPO_DESIGN.md §11): merge V4, check it, probe the signal.
+"""RunPod launch for V5 GRPO stages (docs/GRPO_DESIGN.md §11): Gate 1 merge check + probes, Gate 2 smoke test.
 
 Same owned-pod flow as runpod_textvqa.py: budget check, cheapest >= 48 GB on-demand GPU, watchdog,
 detached worker (remote_grpo.py), mid-run snapshots, checksum-verified recovery, verified deletion.
@@ -23,18 +23,21 @@ from pathlib import Path, PurePosixPath
 
 import grpo_data
 import grpo_probe
+import grpo_train
 import hub_backup
 import runpod_native as rp
 import study
 from prime_native import command, retry, transfer_hub_token
 
 ATTEMPTS = study.ROOT / "data" / "private" / "runpod_grpo"
-RUN_HOURS = 1.5  # Gate 1: deps, model download, ~800 short generations; expected well under 1 h
+# Paid window per action. Gate 1: deps, model download, ~800 short generations (well under 1 h).
+# Gate 2 smoke: + TextVQA-train tripwire (500 greedy) + 20 GRPO steps of 64 answers (s/step unknown).
+RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 REMOTE_WORKER = "remote_grpo.py"
-STAGE = "gate1"
+STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")
@@ -46,17 +49,19 @@ def gpu_offers(run_hours, ceiling):
                        for tag in NO_CU124_KERNELS)]
 
 
-def package_grpo_inputs(destination: Path) -> dict:
-    """Code, the GRPO data CSVs, IAT-12, and only the images the probe reads. No credentials."""
+def package_grpo_inputs(destination: Path, probe_action: str = "run") -> dict:
+    """Code, the GRPO data CSVs, IAT-12, and only the images the action reads (probe faces, or every
+    training face for smoke). No credentials."""
     root = study.REPO
     paths = {study.ROOT / name for name in (
-        "grpo_probe.py", "grpo_reward.py", "grpo_prompts.py", "grpo_data.py", "iat_prompts.py",
+        "grpo_probe.py", "grpo_train.py", "grpo_reward.py", "grpo_prompts.py", "grpo_data.py", "iat_prompts.py",
         "curated.py", "study.py", "textvqa_eval.py", "textvqa_metric.py", REMOTE_WORKER)}
     # study.py imports multimodel_bias.constants at import time
     paths |= set((root / "scripts" / "archive" / "multimodel_bias_src").rglob("*.py"))
     paths |= {grpo_probe.TRAIN_JSONL, grpo_data.PROBS_CSV, grpo_data.MANIFEST_CSV, grpo_data.PAIRS_CSV,
               study.IAT12_MANIFEST}
-    paths |= set(grpo_probe.probe_images())
+    paths |= set(grpo_probe.probe_images()) if probe_action != "smoke" else {
+        Path(p) for r in grpo_train.train_rows() for p in r["images"]}
     checksums = {}
     with tarfile.open(destination, "w:gz") as archive:
         for path in sorted(paths):
@@ -74,7 +79,7 @@ def package_grpo_inputs(destination: Path) -> dict:
         "private_face_images": sum(n.startswith(grpo_data.IMAGE_DIR + "/") for n in checksums),
         "credentials_included": False,
         "adapter_via_hub": True,
-        "stage": STAGE,
+        "stage": STAGE[probe_action],
     }
 
 
@@ -110,7 +115,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
     spending_ceiling = min(spend_ceiling_usd, wallet_before - rp.BALANCE_RESERVE_USD)
     if spending_ceiling < spend_ceiling_usd:
         raise ValueError("RunPod balance cannot fund the full Gate 1 run; no paid resource created")
-    run_hours = RUN_HOURS
+    run_hours = RUN_HOURS[probe_action]
 
     poll_deadline = time.monotonic() + 30 * 60
     while True:
@@ -129,7 +134,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
     folder = ATTEMPTS / stamp
     folder.mkdir(parents=True, exist_ok=False)
     archive = folder / "inputs.tar.gz"
-    bundle = package_grpo_inputs(archive)
+    bundle = package_grpo_inputs(archive, probe_action)
     study.save_json(folder / "input_checksums.json", bundle)
 
     key = folder / "pod_key"
@@ -139,7 +144,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
         timeout=30,
     )
     public = key.with_suffix(".pub").read_text().strip()
-    name = "urap-grpo-gate1-" + stamp.split(".")[0].lower()
+    name = "urap-grpo-" + STAGE[probe_action] + "-" + stamp.split(".")[0].lower()
     deploy_input = {
         "name": name,
         "imageName": IMAGE,
@@ -164,7 +169,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
     receipt = {
         "started_at": study.now(),
         "provider": "runpod",
-        "mode": "grpo_gate1",
+        "mode": "grpo_" + STAGE[probe_action],
         "probe_action": probe_action,
         "pod_name": name,
         "quote": {"gpu": gpu_id, "price_hr": price, "stock": offer["stock"], "image": IMAGE},
@@ -474,7 +479,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
                     break
             time.sleep(10)
 
-        complete = state.get("summary", {}).get("status") == "gate1_complete"
+        complete = state.get("summary", {}).get("status") == "stage_complete"
         receipt.update(
             remote_exit_code=0 if complete else 1,
             status="worker_complete_reports_pending" if complete else "remote_failed",
@@ -643,8 +648,8 @@ if __name__ == "__main__":
     parser.add_argument("--deadline-epoch", type=float)
     parser.add_argument("--spend-ceiling-usd", type=float, default=SPEND_CEILING_USD)
     parser.add_argument("--archive", type=Path, default=None)
-    parser.add_argument("--probe-action", choices=("run", "merge-check"), default="run",
-                        help="grpo_probe.py action on the pod (merge-check: the 2026-11-22 rerun)")
+    parser.add_argument("--probe-action", choices=tuple(RUN_HOURS), default="run",
+                        help="pod action: run / merge-check (Gate 1, grpo_probe.py), smoke (Gate 2, grpo_train.py)")
     args = parser.parse_args()
     if args.action == "reap":
         rp.reap(args.name, args.launcher_pid, args.receipt, args.deadline_epoch)
@@ -652,7 +657,7 @@ if __name__ == "__main__":
     if args.action == "package-only":
         dest = args.archive or (ATTEMPTS / "dry_inputs.tar.gz")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        print(json.dumps({k: v for k, v in package_grpo_inputs(dest).items() if k != 'files'}, indent=2))
+        print(json.dumps({k: v for k, v in package_grpo_inputs(dest, args.probe_action).items() if k != 'files'}, indent=2))
         raise SystemExit(0)
     result = launch(spend_ceiling_usd=args.spend_ceiling_usd, probe_action=args.probe_action)
     ok = (

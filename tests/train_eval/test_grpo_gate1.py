@@ -21,7 +21,7 @@ import grpo_probe as probe  # noqa: E402
 POD_IMPORT_SCAN = r"""
 import ast, sys
 from pathlib import Path
-import grpo_probe, textvqa_eval  # grpo_probe.run() imports textvqa_eval on the pod
+import grpo_probe, grpo_train, textvqa_eval  # run() and smoke() import textvqa_eval on the pod
 here = Path.cwd()
 
 def load_time_imports(node):  # function bodies run only when called
@@ -95,25 +95,29 @@ class InputTests(unittest.TestCase):
     def test_bundle_has_what_the_pod_reads_and_nothing_private_beyond_it(self):
         import re
 
+        import grpo_train
         import runpod_grpo
-        if not all(p.is_file() for p in probe.probe_images()):
+        wants = {"run": probe.probe_images(), "smoke": [Path(p) for r in grpo_train.train_rows() for p in r["images"]]}
+        if not all(p.is_file() for paths in wants.values() for p in paths):
             self.skipTest("private face images are gitignored; not on this machine")
         key = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|rpa_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
-        with tempfile.TemporaryDirectory() as tmp:
-            archive = Path(tmp) / "inputs.tar.gz"
-            info = runpod_grpo.package_grpo_inputs(archive)
-            with tarfile.open(archive) as tar:
-                names = tar.getnames()
-                leaked = [m.name for m in tar.getmembers() if not m.name.endswith(".png")
-                          and key.search(tar.extractfile(m).read())]
-        private = {n for n in names if n.startswith(grpo_data.IMAGE_DIR + "/")}
-        wanted = {p.relative_to(probe.REPO).as_posix() for p in probe.probe_images()}
-        self.assertEqual(private, {n for n in wanted if n.startswith(grpo_data.IMAGE_DIR + "/")})
-        self.assertEqual(info["private_face_images"], len(private))
-        self.assertEqual(leaked, [])  # no API key or private key inside any file
-        self.assertFalse([n for n in names if Path(n).name in (".env", "pod_key", "token") or n.endswith(".token")])
-        self.assertIn("scripts/train_eval/remote_grpo.py", names)
-
+        for action, paths in wants.items():
+            with self.subTest(action=action), tempfile.TemporaryDirectory() as tmp:
+                archive = Path(tmp) / "inputs.tar.gz"
+                info = runpod_grpo.package_grpo_inputs(archive, action)
+                with tarfile.open(archive) as tar:
+                    names = tar.getnames()
+                    leaked = [m.name for m in tar.getmembers() if not m.name.endswith(".png")
+                              and key.search(tar.extractfile(m).read())]
+                private = {n for n in names if n.startswith(grpo_data.IMAGE_DIR + "/")}
+                wanted = {p.relative_to(probe.REPO).as_posix() for p in paths}
+                self.assertEqual(private, {n for n in wanted if n.startswith(grpo_data.IMAGE_DIR + "/")})
+                self.assertEqual(info["private_face_images"], len(private))
+                self.assertEqual(leaked, [])  # no API key or private key inside any file
+                self.assertFalse([n for n in names if Path(n).name in (".env", "pod_key", "token")
+                                  or n.endswith(".token")])
+                self.assertIn("scripts/train_eval/remote_grpo.py", names)
+                self.assertIn("scripts/train_eval/grpo_train.py", names)
 
 if __name__ == "__main__":
     unittest.main()

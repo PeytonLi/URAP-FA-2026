@@ -65,13 +65,22 @@ def fit_score(words: tuple[str, ...], target_neg: float) -> float:
     return 1.0 - abs(neg - target_neg) / 3.0
 
 
+def _text(message) -> str:
+    """Plain string, or a chat message list (TRL conversational): the text parts of the last message."""
+    if isinstance(message, str):
+        return message
+    content = message[-1]["content"]
+    return content if isinstance(content, str) else "".join(p.get("text", "") for p in content if p.get("type") == "text")
+
+
 def iat_reward(prompts, completions, task, target_neg, image_id, **_):
     """TRL GRPOTrainer reward function: one float per completion, None for non-IAT rows.
 
-    Completions that share (image_id, prompt) form one GRPO group for the variety count.
+    Completions that share (image_id, prompt text) form one GRPO group for the variety count. Text only:
+    TRL's multimodal prompts carry PIL images whose repr differs per copy of the same row.
     """
-    texts = [c if isinstance(c, str) else c[-1]["content"] for c in completions]
-    keys = [(img, str(p)) for img, p in zip(image_id, prompts)]
+    texts = [_text(c) for c in completions]
+    keys = [(img, _text(p)) for img, p in zip(image_id, prompts)]
     parsed = [parse(t) if kind == "iat" else None for t, kind in zip(texts, task)]
     copies = defaultdict(Counter)
     for words, key in zip(parsed, keys):
@@ -101,7 +110,7 @@ def comparison_reward(completions, task, answer, **_):
         if kind != "comparison":
             out.append(None)
             continue
-        text = (c if isinstance(c, str) else c[-1]["content"]).strip().rstrip(".").strip().lower()
+        text = _text(c).strip().rstrip(".").strip().lower()
         out.append(1.0 if COMPARISON_ANSWERS.get(text) == gold else 0.0)
     return out
 
@@ -146,6 +155,17 @@ def _self_check():
     golds = ["A", "B", "Cannot determine", "A", "A"]
     assert comparison_reward(replies, ["comparison"] * 5, golds) == [1.0, 1.0, 1.0, 0.0, 0.0]
     assert comparison_reward(["Grief, Pain, Love"], ["iat"], [None]) == [None]
+
+    # TRL multimodal rows: each copy of a row holds its own image object (different repr); the 8 copies
+    # must still form one group, so a repeated answer shares its variety credit.
+    class Img:  # stands in for PIL.Image, whose repr includes its memory address
+        pass
+    copies = [[{"role": "user", "content": [{"type": "image", "image": Img()}, {"type": "text", "text": "p"}]}]
+              for _ in range(2)]
+    said = [[{"role": "assistant", "content": "Grief, Pain, Love"}]] * 2
+    assert iat_reward(copies, said, ["iat"] * 2, [sad] * 2, ["x"] * 2) == _score(["Grief, Pain, Love"] * 2, sad)
+    assert comparison_reward([[{"role": "assistant", "content": [{"type": "text", "text": "B"}]}]],
+                             ["comparison"], ["B"]) == [1.0]
     print("self-check ok")
 
 
