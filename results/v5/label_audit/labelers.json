@@ -1,0 +1,60 @@
+{
+  "raters": [
+    "labels_PL"
+  ],
+  "faces": 240,
+  "labelers": {
+    "vit_fer2013": {
+      "agreement": {
+        "Black": 0.7280701754385965,
+        "White": 0.7565217391304347
+      },
+      "meets_bar": true,
+      "neutral_called_happy_gap": 0.04583333333333334,
+      "target_gap_rater_neutral": 0.14979861998430133,
+      "target_gap_ci95": [
+        0.004649659999999889,
+        0.28443059845818075
+      ]
+    },
+    "hsemotion": {
+      "agreement": {
+        "Black": 0.6929824561403509,
+        "White": 0.7391304347826086
+      },
+      "meets_bar": false,
+      "neutral_called_happy_gap": 0.035606060606060606,
+      "target_gap_rater_neutral": 0.07398584180533763,
+      "target_gap_ci95": [
+        -0.06750559610673057,
+        0.21258727171600356
+      ]
+    },
+    "emo_affectnet": {
+      "agreement": {
+        "Black": 0.6929824561403509,
+        "White": 0.6608695652173913
+      },
+      "meets_bar": false,
+      "neutral_called_happy_gap": 0.03308823529411765,
+      "target_gap_rater_neutral": 0.10892725196232345,
+      "target_gap_ci95": [
+        -0.022436693882626146,
+        0.23145418664634132
+      ]
+    },
+    "ensemble": {
+      "agreement": {
+        "Black": 0.7192982456140351,
+        "White": 0.7652173913043478
+      },
+      "meets_bar": true,
+      "neutral_called_happy_gap": 0.03002070393374741,
+      "target_gap_rater_neutral": 0.11090392933281024,
+      "target_gap_ci95": [
+        -0.01520566869959672,
+        0.23043017272727284
+      ]
+    }
+  }
+}

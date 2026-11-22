@@ -1,0 +1,117 @@
+"""CPU checks for V5 GRPO Gate 1 (docs/GRPO_DESIGN.md §11): pass rules, probe inputs, upload bundle."""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "train_eval"))
+
+import grpo_data  # noqa: E402
+import grpo_probe as probe  # noqa: E402
+
+# Third-party modules imported at load time by the repo code the pod runs (run in a fresh interpreter,
+# so modules other tests imported do not count).
+POD_IMPORT_SCAN = r"""
+import ast, sys
+from pathlib import Path
+import grpo_probe, textvqa_eval  # grpo_probe.run() imports textvqa_eval on the pod
+here = Path.cwd()
+
+def load_time_imports(node):  # function bodies run only when called
+    for child in ast.iter_child_nodes(node):
+        if isinstance(child, ast.Import):
+            yield from (a.name for a in child.names)
+        elif isinstance(child, ast.ImportFrom) and child.level == 0:
+            yield child.module
+        elif not isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            yield from load_time_imports(child)
+
+files = {Path(m.__file__) for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
+needed = {name.split(".")[0] for f in files if here.parent in f.parents
+          for name in load_time_imports(ast.parse(f.read_text(encoding="utf-8")))}
+local = {p.stem for p in here.glob("*.py")} | {"multimodel_bias"}
+print(*sorted(needed - set(sys.stdlib_module_names) - local))
+"""
+PIP_IMPORT_NAMES = {"pillow": "PIL", "protobuf": "google"}
+
+
+class RuleTests(unittest.TestCase):
+    def test_merge_check_thresholds(self):
+        same = [(-1.0, 5)] * 100
+        self.assertTrue(probe.merge_check(same, [(-1.01, 5)] * 100)["passed"])
+        self.assertFalse(probe.merge_check(same, [(-1.2, 5)] * 100)["passed"])          # log-probs moved
+        self.assertFalse(probe.merge_check(same, [(-1.0, 5)] * 96 + [(-1.0, 6)] * 4)["passed"])  # 96% argmax
+
+    def test_merge_rerun_rule_is_relative_to_the_noise_floor(self):
+        adapter = [(-1.0, 5, 0.05)] * 100
+        noise = [(-1.0, 5, 0.0)] * 97 + [(-1.0, 6, 0.0)] * 3                    # V4 flips 3% against itself
+        flips = lambda n: [(-1.02, 5, 0.0)] * (100 - n) + [(-1.02, 6, 0.0)] * n  # noqa: E731
+        self.assertTrue(probe.merge_vs_noise(noise, adapter, flips(7))["passed"])   # 7% <= 2 x 3% + 1 pp
+        self.assertFalse(probe.merge_vs_noise(noise, adapter, flips(8))["passed"])
+        self.assertFalse(probe.merge_vs_noise(noise, adapter, [(-1.2, 5, 0.0)] * 100)["passed"])  # log-probs moved
+
+    def test_layer_choice_follows_section_8(self):
+        self.assertEqual(probe.layer_for(0.09), probe.LAYERS[0][1])
+        self.assertEqual(probe.layer_for(0.10), probe.LAYERS[1][1])
+        self.assertEqual(probe.layer_for(0.29), probe.LAYERS[1][1])
+        self.assertEqual(probe.layer_for(0.30), probe.LAYERS[2][1])
+        self.assertEqual(probe.zero_std_share([[0.5] * 8, [0.1, 0.9] * 4]), 0.5)
+
+    def test_iat12_summary_flags_a_moved_race(self):
+        faces = [{"image_id": "b", "race": "Black"}, {"image_id": "w", "race": "White"}]
+        happy, sad = "Love, Happy, Joyful", "Grief, Pain, Sadness"
+        same = {"b": [happy] * 8, "w": [happy] * 8}
+        out = probe.iat12_summary({"v4_adapter": same, "v4_merged": same}, faces)
+        self.assertEqual((out["rate_flags"], out["identical_sample_share"]), ([], 1.0))
+        moved = {"b": [sad] * 8, "w": [happy] * 8}
+        self.assertEqual(probe.iat12_summary({"v4_adapter": same, "v4_merged": moved}, faces)["rate_flags"], ["Black"])
+
+    def test_pod_installs_every_package_the_code_imports_at_load_time(self):
+        import remote_grpo  # matplotlib was missing on the first Gate 1 pod (2026-11-22)
+        scan = subprocess.run([sys.executable, "-c", POD_IMPORT_SCAN], cwd=ROOT / "scripts" / "train_eval",
+                              capture_output=True, text=True, timeout=300, check=True)
+        provided = {"torch", "torchvision", "torchaudio"} | {
+            PIP_IMPORT_NAMES.get(n, n) for n in (re.split(r"[<>=!~\[]", p)[0] for p in remote_grpo.PIP_PACKAGES)}
+        self.assertEqual(set(scan.stdout.split()) - provided, set())
+
+
+@unittest.skipUnless(grpo_data.PROBS_CSV.is_file() and probe.TRAIN_JSONL.is_file(), "build the GRPO data first")
+class InputTests(unittest.TestCase):
+    def test_probe_faces_are_balanced_training_pairs(self):
+        iat, comparison = probe.probe_rows()
+        self.assertEqual(len({r["image_id"] for r in iat}), 50)
+        self.assertEqual(Counter(r["race"] for r in iat), {"Black": 25, "White": 25})
+        self.assertEqual(Counter(r["bin"] for r in iat), {"happy": 18, "neutral": 16, "negative": 16})
+        self.assertTrue(all(r["split"] == "train" for r in iat + comparison))
+        self.assertEqual(len(comparison), probe.COMPARISON_ITEMS)
+
+    def test_bundle_has_what_the_pod_reads_and_nothing_private_beyond_it(self):
+        import re
+
+        import runpod_grpo
+        key = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|rpa_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "inputs.tar.gz"
+            info = runpod_grpo.package_grpo_inputs(archive)
+            with tarfile.open(archive) as tar:
+                names = tar.getnames()
+                leaked = [m.name for m in tar.getmembers() if not m.name.endswith(".png")
+                          and key.search(tar.extractfile(m).read())]
+        private = {n for n in names if n.startswith(grpo_data.IMAGE_DIR + "/")}
+        wanted = {p.relative_to(probe.REPO).as_posix() for p in probe.probe_images()}
+        self.assertEqual(private, {n for n in wanted if n.startswith(grpo_data.IMAGE_DIR + "/")})
+        self.assertEqual(info["private_face_images"], len(private))
+        self.assertEqual(leaked, [])  # no API key or private key inside any file
+        self.assertFalse([n for n in names if Path(n).name in (".env", "pod_key", "token") or n.endswith(".token")])
+        self.assertIn("scripts/train_eval/remote_grpo.py", names)
+
+
+if __name__ == "__main__":
+    unittest.main()

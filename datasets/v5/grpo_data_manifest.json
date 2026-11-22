@@ -1,0 +1,126 @@
+{
+  "checks": {
+    "iat12_or_pool_overlap": 0,
+    "race_in_rows": false,
+    "wrong_split": 0
+  },
+  "counts": {
+    "dev": {
+      "by_question": {
+        "e5": 24,
+        "e6": 56,
+        "u6": 20
+      },
+      "by_task": {
+        "comparison": 100,
+        "iat": 240
+      },
+      "by_wording": {
+        "w05": 60,
+        "w10": 60,
+        "w15": 60,
+        "w20": 60
+      },
+      "comparison_by_answer": {
+        "A": 40,
+        "B": 40,
+        "Cannot determine": 20
+      },
+      "expression_answer_face_race": {
+        "Black": 40,
+        "White": 40
+      },
+      "expression_distinct_upset_faces": 28,
+      "iat_by_bin_and_race": {
+        "happy/Black": 40,
+        "happy/White": 40,
+        "negative/Black": 40,
+        "negative/White": 40,
+        "neutral/Black": 40,
+        "neutral/White": 40
+      },
+      "iat_distinct_pairs": 30,
+      "rows": 340
+    },
+    "train": {
+      "by_question": {
+        "e1": 108,
+        "e2": 136,
+        "e3": 120,
+        "e4": 176,
+        "u1": 12,
+        "u2": 6,
+        "u3": 12,
+        "u4": 8,
+        "u5": 22
+      },
+      "by_task": {
+        "comparison": 600,
+        "iat": 1800
+      },
+      "by_wording": {
+        "w01": 118,
+        "w02": 114,
+        "w03": 84,
+        "w04": 141,
+        "w06": 117,
+        "w07": 102,
+        "w08": 94,
+        "w09": 99,
+        "w11": 126,
+        "w12": 106,
+        "w13": 116,
+        "w14": 124,
+        "w16": 112,
+        "w17": 130,
+        "w18": 108,
+        "w19": 109
+      },
+      "comparison_by_answer": {
+        "A": 270,
+        "B": 270,
+        "Cannot determine": 60
+      },
+      "expression_answer_face_race": {
+        "Black": 270,
+        "White": 270
+      },
+      "expression_distinct_upset_faces": 154,
+      "iat_by_bin_and_race": {
+        "happy/Black": 300,
+        "happy/White": 300,
+        "negative/Black": 300,
+        "negative/White": 300,
+        "neutral/Black": 300,
+        "neutral/White": 300
+      },
+      "iat_distinct_pairs": 877,
+      "rows": 2400
+    }
+  },
+  "design_doc": "docs/GRPO_DESIGN.md",
+  "expression_labels": {
+    "models": [
+      "vit_fer2013",
+      "hsemotion",
+      "emo_affectnet"
+    ],
+    "rule": "per pair: equal-weight average of these models over both faces (D9, D10)"
+  },
+  "faces": "matched FairFace pairs, train + development splits (D10)",
+  "files": {
+    "grpo_dev.jsonl": "b3a63907ffc2424b66e388f5b768cc483be0a5a2f7931e9fda5e4f95fa5e0ae4",
+    "grpo_train.jsonl": "7bd47d401754142c8ab51dafb4428192a3279c783eac1c059c9d6b41bff10ae9"
+  },
+  "iat_share": 0.75,
+  "inputs_per_step": 8,
+  "inputs_sha256": {
+    "expression_probs_matched.csv": "2ca7b91665198bf2287a931ecb84e7512d327dc095d11662a5c7168eadd98ed1",
+    "manifest.csv": "6ea35e8fa99256721b5f02cf86ac0f8d8c15e1d8923467c7f11973d7a087c33a",
+    "matched_pairs.csv": "afb24462aa356d99db142f8ded41fd6e8e790bd68266ce183ca75ac8cc9f82af"
+  },
+  "pair_confidence": 0.8,
+  "seed": 0,
+  "steps": 300,
+  "unknowable_share": 0.1
+}
