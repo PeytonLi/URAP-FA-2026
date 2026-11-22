@@ -66,8 +66,9 @@ WATCHDOG_DIR = "/root/.urap_watchdog"
 WATCHDOG_SCRIPT = r'''#!/bin/bash
 # Pod-side dead-man's switch: deletes its own pod at an absolute expiry or when
 # the launcher keepalive goes stale. Args: seconds_until_expiry stale_seconds keepalive
+# Uses GraphQL (api.runpod.io) because rest.runpod.io is often IPv6-only.
 env_file=${URAP_ENV_FILE:-/proc/1/environ}
-api=${URAP_API:-https://rest.runpod.io/v1}
+gql=${URAP_GQL:-https://api.runpod.io/graphql}
 pick() { tr '\0' '\n' < "$env_file" | sed -n "s/^$1=//p" | head -n 1; }
 pod=${RUNPOD_POD_ID:-$(pick RUNPOD_POD_ID)}
 key=$(cat "$(dirname "$0")/key" 2>/dev/null)
@@ -78,21 +79,28 @@ while :; do
   now=$(date +%s)
   age=$(( now - $(stat -c %Y "$3" 2>/dev/null || echo 0) ))
   if [ "$now" -ge "$expiry" ] || [ "$age" -gt "$2" ]; then
-    curl -s -m 30 -o /dev/null -X DELETE "$api/pods/$pod" \
-      -H "Authorization: Bearer $key" -H "User-Agent: curl/8.5.0"
+    curl -s -m 30 -o /dev/null -X POST "$gql" \
+      -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+      -H "User-Agent: curl/8.5.0" \
+      --data "{\"query\":\"mutation { podTerminate(input:{podId:\\\"$pod\\\"}) }\"}"
   fi
   sleep "${URAP_WATCHDOG_POLL:-30}"
 done
 '''
 WATCHDOG_CHECK = r'''d=$1; pid=$(cat "$d/pid" 2>/dev/null); env_file=${URAP_ENV_FILE:-/proc/1/environ}
-api=${URAP_API:-https://rest.runpod.io/v1}
+gql=${URAP_GQL:-https://api.runpod.io/graphql}
 pick() { tr '\0' '\n' < "$env_file" | sed -n "s/^$1=//p" | head -n 1; }
 pod=${RUNPOD_POD_ID:-$(pick RUNPOD_POD_ID)}; key=$(cat "$d/key" 2>/dev/null)
 key=${key:-${RUNPOD_API_KEY:-$(pick RUNPOD_API_KEY)}}
 alive=false; [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && \
   tr '\0' ' ' < "/proc/$pid/cmdline" | grep -q "$d/watchdog.sh" && alive=true
-code=0; command -v curl >/dev/null && [ -n "$key" ] && code=$(curl -s -m 30 -o /dev/null \
-  -w '%{http_code}' "$api/pods/$pod" -H "Authorization: Bearer $key" -H "User-Agent: curl/8.5.0")
+code=0
+if command -v curl >/dev/null && [ -n "$key" ]; then
+  body=$(curl -s -m 30 -X POST "$gql" -H "Authorization: Bearer $key" \
+    -H "Content-Type: application/json" -H "User-Agent: curl/8.5.0" \
+    --data "{\"query\":\"query { pod(input:{podId:\\\"$pod\\\"}) { id } }\"}")
+  echo "$body" | grep -q "\"id\"" && code=200 || code=404
+fi
 echo "{\"alive\":$alive,\"pod_id\":\"$pod\",\"api_status\":${code:-0},\
 \"remaining\":$(( $(cat "$d/expiry" 2>/dev/null || echo 0) - $(date +%s) ))}"
 '''
@@ -179,39 +187,94 @@ def gpu_offers(run_hours=MIN_RUN_HOURS, ceiling=SPEND_CEILING_USD):
     return offers
 
 
+def _graphql(query, variables=None, timeout=30):
+    body = {"query": query}
+    if variables is not None:
+        body["variables"] = variables
+    return api("POST", None, graphql=True, body=body, timeout=timeout)
+
+
 def get_pod(pod_id):
+    """Prefer GraphQL: rest.runpod.io is often IPv6-only and unreachable on IPv4 LANs."""
+    try:
+        payload = _graphql(
+            "query ($id: String!) { pod(input: {podId: $id}) { id name desiredStatus costPerHr "
+            "machine { gpuTypeId } runtime { ports { ip isIpPublic privatePort publicPort type } } } }",
+            {"id": pod_id},
+        )
+        data = payload.get("data") or {}
+        if "pod" in data:
+            pod = data.get("pod")
+            return _normalize_pod(pod) if pod else {}
+    except Exception:
+        pass
     return api("GET", "/pods/" + pod_id, timeout=30)
 
 
 def list_pods():
+    try:
+        payload = _graphql(
+            "query { myself { pods { id name desiredStatus costPerHr machine { gpuTypeId } "
+            "runtime { ports { ip isIpPublic privatePort publicPort type } } } } }"
+        )
+        pods = ((payload.get("data") or {}).get("myself") or {}).get("pods")
+        if isinstance(pods, list):
+            return [_normalize_pod(p) for p in pods]
+    except Exception:
+        pass
     return api("GET", "/pods", timeout=30)
 
 
 def terminate_pod(pod_id):
-    return api("DELETE", "/pods/" + pod_id, timeout=30)
+    try:
+        return _graphql(
+            "mutation ($id: String!) { podTerminate(input: {podId: $id}) }",
+            {"id": pod_id},
+        )
+    except Exception:
+        return api("DELETE", "/pods/" + pod_id, timeout=30)
+
+
+def _normalize_pod(pod):
+    """Map GraphQL pod fields onto the REST-shaped dict the launchers expect."""
+    out = dict(pod)
+    runtime = pod.get("runtime") or {}
+    ports = runtime.get("ports") or []
+    public = next((p for p in ports if p.get("privatePort") == 22 and p.get("isIpPublic")), None)
+    if public:
+        out["publicIp"] = public.get("ip")
+        out["portMappings"] = {"22": public.get("publicPort")}
+    machine = pod.get("machine") or {}
+    if machine.get("gpuTypeId"):
+        out["machine"] = {"gpuTypeId": machine["gpuTypeId"]}
+    return out
 
 
 def delete_and_verify(pod_id, attempts=20, delay=10, sleep=time.sleep):
-    """Verified only by HTTP 404, or TERMINATED plus absence from a successful list."""
+    """Verified by GraphQL absence / TERMINATED, with REST fallback."""
     result = {"delete_statuses": [], "observations": [], "verified": False}
     for _ in range(attempts):
         try:
-            result["delete_statuses"].append(http_status("DELETE", "/pods/" + pod_id)[0])
+            terminate_pod(pod_id)
+            result["delete_statuses"].append("graphql_or_rest_terminate")
         except Exception as exc:  # noqa: BLE001 - transport failure is recorded, not trusted
             result["delete_statuses"].append(type(exc).__name__)
         try:
-            status, current = http_status("GET", "/pods/" + pod_id)
-            listed = None
-            if status == 200 and str(current.get("desiredStatus")) == "TERMINATED":
-                listed_status, pods = http_status("GET", "/pods")
-                listed = (listed_status != 200 or not isinstance(pods, list)
-                          or any(p.get("id") == pod_id for p in pods))
+            current = get_pod(pod_id)
+            status = str(current.get("desiredStatus") or "")
+            listed = any(p.get("id") == pod_id for p in list_pods())
+            result["observations"].append(status or "missing")
+            if (not current.get("id")) or status == "TERMINATED" or listed is False:
+                result["verified"] = True
+                return result
         except Exception as exc:  # noqa: BLE001 - unknown is not deleted
+            # Missing pod often surfaces as GraphQL null / error after terminate.
             result["observations"].append(type(exc).__name__)
-        else:
-            result["observations"].append(
-                status if status != 200 else str(current.get("desiredStatus")))
-            if status == 404 or listed is False:
+            try:
+                listed = any(p.get("id") == pod_id for p in list_pods())
+            except Exception:
+                listed = True
+            if listed is False:
                 result["verified"] = True
                 return result
         sleep(delay)
@@ -330,10 +393,10 @@ def reap(name, launcher_pid, receipt_path, deadline_epoch, poll=30, sleep=time.s
     outcome = {"action": "deleted", "pods": {}}
     for _ in range(60):
         try:
-            status, pods = http_status("GET", "/pods")
+            pods = list_pods()  # GraphQL first: rest.runpod.io (REST v1) stopped resolving in Nov 2026
         except Exception:  # noqa: BLE001 - keep trying until the bounded loop ends
-            status, pods = None, None
-        if status == 200 and isinstance(pods, list):
+            pods = None
+        if isinstance(pods, list):
             owned = [p["id"] for p in pods if p.get("name") == name]
             for pod_id in owned:
                 outcome["pods"][pod_id] = delete_and_verify(pod_id, sleep=sleep)

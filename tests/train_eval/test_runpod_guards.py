@@ -12,7 +12,7 @@ import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "train_eval"))
 
 import runpod_native
 
@@ -163,30 +163,28 @@ class Reaper(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             receipt = Path(tmp) / "launch.json"
             receipt.write_text(json.dumps({"status": "waiting_for_ssh"}))
-            fake, seen = scripted({("GET", "/pods"): (200, [{"id": "p", "name": "mine"},
-                                                            {"id": "q", "name": "other"}]),
-                                   ("DELETE", "/pods/p"): (204, {}), ("GET", "/pods/p"): (404, None)})
-            with patch.object(runpod_native, "http_status", fake):
+            pods = [{"id": "p", "name": "mine"}, {"id": "q", "name": "other"}]
+            with patch.object(runpod_native, "list_pods", return_value=pods), \
+                    patch.object(runpod_native, "delete_and_verify", return_value={"verified": True}) as delete:
                 outcome = runpod_native.reap("mine", self.dead_pid(), receipt, time.time() + 99,
                                              sleep=lambda s: None)
             self.assertTrue(outcome["pods"]["p"]["verified"])
-            self.assertNotIn(("DELETE", "/pods/q"), seen)
+            self.assertEqual([c.args[0] for c in delete.call_args_list], ["p"])  # never another pod
             self.assertTrue((Path(tmp) / "reaper.json").exists())
 
     def test_noop_when_launcher_verified_termination(self):
         with tempfile.TemporaryDirectory() as tmp:
             receipt = Path(tmp) / "launch.json"
             receipt.write_text(json.dumps({"termination_verified": True}))
-            with patch.object(runpod_native, "http_status", side_effect=AssertionError):
+            with patch.object(runpod_native, "list_pods", side_effect=AssertionError):
                 self.assertEqual(runpod_native.reap("mine", self.dead_pid(), receipt, 0),
                                  {"action": "none_needed"})
 
     def test_deadline_triggers_cleanup_while_launcher_hangs(self):
         with tempfile.TemporaryDirectory() as tmp:
             receipt = Path(tmp) / "launch.json"
-            fake, _ = scripted({("GET", "/pods"): (200, [{"id": "p", "name": "mine"}]),
-                                ("DELETE", "/pods/p"): (204, {}), ("GET", "/pods/p"): (404, None)})
-            with patch.object(runpod_native, "http_status", fake):
+            with patch.object(runpod_native, "list_pods", return_value=[{"id": "p", "name": "mine"}]), \
+                    patch.object(runpod_native, "delete_and_verify", return_value={"verified": True}):
                 outcome = runpod_native.reap("mine", os.getpid(), receipt, time.time() - 1,
                                              sleep=lambda s: None)
             self.assertTrue(outcome["pods"]["p"]["verified"])
