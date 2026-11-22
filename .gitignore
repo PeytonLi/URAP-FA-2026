@@ -36,7 +36,10 @@ AGENTS.md
 **/_prime-lab/
 datasets/private_targets/
 datasets/shared/fairface_pool_private/
+datasets/shared/fairface_matched_private/
 datasets/shared/root_data/
+datasets/alica_v5/images_private/
+datasets/v5/private/
 scripts/train_eval/_data/private/
 scripts/train_eval/_runtime/
 scripts/train_eval/_prime-lab/
