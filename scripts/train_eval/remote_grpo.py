@@ -26,7 +26,8 @@ LOG = PRIVATE / "remote_worker.log"
 MODE = "grpo"
 # action -> (script, results/v5 folder, the result file that marks it complete)
 ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("grpo_probe.py", "gate1", "merge_check.json"),
-           "smoke": ("grpo_train.py", "gate2", "summary.json"), "short": ("grpo_train.py", "gate3", "summary.json")}
+           "smoke": ("grpo_train.py", "gate2", "summary.json"), "short": ("grpo_train.py", "gate3", "summary.json"),
+           "full": ("grpo_train.py", "gate4", "summary.json")}
 # --package and --status run in fresh ssh shells without the launch env, so detach() saves the action to disk
 # (before this, mid-run snapshots of Gate 2 packaged the empty Gate 1 folder).
 ACTION_FILE = PRIVATE / "remote_action"
@@ -118,7 +119,9 @@ def hub_login_from_path() -> None:
     login(token=token, add_to_git_credential=False)
 
 
-def package_outputs(require_complete: bool = True) -> dict:
+def package_outputs(require_complete: bool = True, light: bool = False) -> dict:
+    """light (mid-run snapshots): leave out trainer/ checkpoints, which would otherwise be re-sent every 10 min.
+    Checkpoints never carry their tokenizer.json copy (33 MB, the base model's; resuming does not need it)."""
     summary = OUT_ROOT / RESULT
     if require_complete and not summary.is_file():
         raise FileNotFoundError(ACTION + " result missing; refusing empty package")
@@ -131,6 +134,8 @@ def package_outputs(require_complete: bool = True) -> dict:
     files = {}
     for path in sources:
         if not path.is_file() or path.is_symlink():
+            continue
+        if path.is_relative_to(OUT_ROOT / "trainer") and (light or path.name == "tokenizer.json"):
             continue
         rel = (STAGE_DIR + "/" + path.relative_to(OUT_ROOT).as_posix() if path.is_relative_to(OUT_ROOT)
                else "diagnostics/" + path.name)
@@ -164,6 +169,8 @@ def main() -> int:
         cmd = [sys.executable, "-u", str(HERE / SCRIPT), ACTION, "--max-seconds", str(max_seconds)]
         if os.environ.get("GRPO_LEARNING_RATE"):
             cmd += ["--learning-rate", os.environ["GRPO_LEARNING_RATE"]]
+        if os.environ.get("GRPO_RESUME"):
+            cmd += ["--resume", os.environ["GRPO_RESUME"]]
         child = subprocess.Popen(cmd, cwd=str(HERE))
         save_json(ACTIVE, {"worker_pid": os.getpid(), "child_pid": child.pid, "phase": ACTION})
         if child.wait():
@@ -193,6 +200,7 @@ if __name__ == "__main__":
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--status", type=int, default=None)
     parser.add_argument("--package", action="store_true")
+    parser.add_argument("--light", action="store_true", help="with --package: leave out trainer/ checkpoints")
     args = parser.parse_args()
     if args.detach:
         print(json.dumps(detach()))
@@ -202,6 +210,6 @@ if __name__ == "__main__":
     elif args.status is not None:
         print(json.dumps(worker_status(args.status)))
     elif args.package:
-        print(json.dumps(package_outputs(require_complete=False)))
+        print(json.dumps(package_outputs(require_complete=False, light=args.light)))
     else:
         raise SystemExit(main())

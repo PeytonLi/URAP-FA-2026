@@ -106,6 +106,24 @@ class VerdictTests(unittest.TestCase):
         self.assertFalse(gt.short_verdict({0: {"composite": 0.55}}, 100, None)["gate3_passed"])  # no later probe
 
 
+class Gate4Tests(unittest.TestCase):
+    def test_checkpoint_choice_takes_the_best_composite_and_rolls_back_on_a_stop(self):
+        probes = {0: {"composite": 0.49}, 100: {"composite": 0.62}, 150: {"composite": 0.66},
+                  200: {"composite": 0.64}, 250: {"composite": None}, 300: {"composite": 0.70}}
+        self.assertEqual(gt.best_checkpoint(probes, [100, 150, 200, 250, 300]), 300)
+        self.assertEqual(gt.best_checkpoint(probes, [100, 150, 200, 250, 300], stopped_at=300), 150)
+        self.assertIsNone(gt.best_checkpoint(probes, [100], stopped_at=100))
+
+    def test_the_gate3_summary_sits_two_levels_above_the_checkpoint(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            ckpt = Path(tmp) / "gate3" / "trainer" / "checkpoint-100"
+            ckpt.mkdir(parents=True)
+            (Path(tmp) / "gate3" / "summary.json").write_text(json.dumps({"learning_rate": 2e-05}), encoding="utf-8")
+            self.assertEqual(gt.gate3_summary(ckpt)["learning_rate"], 2e-05)
+
+
 @unittest.skipUnless(gt.DEV_JSONL.is_file() and gt.grpo_data.PROBS_CSV.is_file(), "build the GRPO data first")
 class DevRowTests(unittest.TestCase):
     def test_dev_rows_are_balanced_held_out_faces_and_wordings(self):

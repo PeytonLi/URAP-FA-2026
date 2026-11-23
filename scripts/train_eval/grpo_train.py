@@ -11,6 +11,11 @@
            Writes results/v5/gate3/ (summary.json; log_history, dev_probe, dev_summary and tripwire .jsonl, all
            appended as they happen).
            Pass (fixed before the run, D12): 100 steps, no stop rule, dev composite higher at step 100 than step 0.
+  full     Gate 4: --resume a Gate 3 step-100 checkpoint (its learning rate comes from the Gate 3 summary.json
+           beside it) and continue the same schedule to step 300. Dev probe every 25 steps, tripwire at 200 and
+           300, the same stop rules against Gate 3's step 0, an adapter-only checkpoint every 50 steps, and the
+           §9 checkpoint choice (best dev composite; steps from a fired stop rule on are excluded).
+           Writes results/v5/gate4/ (same files as short; summary.json names the chosen checkpoint).
   dry-run  CPU, no model: dataset rows, image loading, both rewards in TRL's multimodal format, GRPOConfig.
 
 Policy: base Gemma 3 12B + V4 adapter (pinned, sha-checked), merged, plus a NEW LoRA (rank 8, alpha 16,
@@ -41,10 +46,10 @@ from grpo_reward import JUDGMENT_WORDS, NEGATIVE_IAT_SET, comparison_reward, iat
 
 TRAIN_JSONL = REPO / "datasets/v5/grpo_train.jsonl"
 DEV_JSONL = REPO / "datasets/v5/grpo_dev.jsonl"
-STAGES = {"smoke": "gate2", "short": "gate3"}  # results/v5/<folder>
+STAGES = {"smoke": "gate2", "short": "gate3", "full": "gate4"}  # results/v5/<folder>
 OUT = REPO / "results/v5" / STAGES["smoke"]
 SMOKE_STEPS = 20
-SHORT_STEPS, SCHEDULE_STEPS, CHECKPOINT_STEP = 100, 300, 100
+SHORT_STEPS, SCHEDULE_STEPS, CHECKPOINT_STEP, FULL_SAVE_EVERY = 100, 300, 100, 50
 TRIPWIRE_N, TRIPWIRE_STEPS, TRIPWIRE_MAX_NEW = 500, (0, 100, 200, 300), 16
 DEV_EVERY, DEV_SAMPLES, DEV_MAX_NEW, DEV_SEED = 25, 4, 96, 5000  # §9: 60 dev faces x 4 dev wordings x 4 samples
 # Gate 2 pass rules (§11), fixed before the run.
@@ -196,6 +201,19 @@ def short_verdict(probes: dict[int, dict], steps_done: int, stop_rule: str | Non
     return {"checks": checks, "gate3_passed": all(checks.values())}
 
 
+def best_checkpoint(probes: dict[int, dict], saved: list[int], stopped_at: int | None = None) -> int | None:
+    """§9 checkpoint choice: the saved step with the highest dev composite (dev faces, held-out training wordings).
+    A stop rule rolls back: steps from the one where it fired on are not candidates."""
+    scored = [(probes[s]["composite"], s) for s in saved
+              if s in probes and probes[s]["composite"] is not None and (stopped_at is None or s < stopped_at)]
+    return max(scored)[1] if scored else None
+
+
+def gate3_summary(checkpoint: Path) -> dict:
+    """The Gate 3 summary.json beside a step-100 checkpoint (<gate3>/trainer/checkpoint-100)."""
+    return json.loads((checkpoint.parent.parent / "summary.json").read_text(encoding="utf-8"))
+
+
 # ---------- model (GPU) ----------
 
 def tripwire_rows(n: int = TRIPWIRE_N) -> list[dict]:
@@ -265,21 +283,28 @@ def kept_rng():
             torch.cuda.set_rng_state_all(state[3])
 
 
-def train(action: str, max_seconds: float, learning_rate: float = CONFIG["learning_rate"]) -> dict:
+def train(action: str, max_seconds: float, learning_rate: float = CONFIG["learning_rate"],
+          resume: Path | None = None) -> dict:
     import torch
     import textvqa_eval as tv
     from transformers import TrainerCallback
     from trl import GRPOConfig, GRPOTrainer
 
-    short = action == "short"
+    short, full = action == "short", action == "full"
+    probing = short or full
     out = REPO / "results/v5" / STAGES[action]
-    stop_at = SHORT_STEPS if short else SMOKE_STEPS
-    args = {**CONFIG, "learning_rate": learning_rate, "max_steps": SCHEDULE_STEPS if short else SMOKE_STEPS}
+    stop_at = {"smoke": SMOKE_STEPS, "short": SHORT_STEPS, "full": SCHEDULE_STEPS}[action]
+    gate3 = gate3_summary(resume) if full else None
+    if full:
+        learning_rate = gate3["learning_rate"]  # the run being continued
+    args = {**CONFIG, "learning_rate": learning_rate, "max_steps": SCHEDULE_STEPS if probing else SMOKE_STEPS}
     if short:  # adapter + optimizer + scheduler at step 100, so Gate 4 can resume instead of redoing these steps
         args.update(save_strategy="steps", save_steps=CHECKPOINT_STEP)
+    if full:  # adapter only: these checkpoints are for choosing one, not for training further
+        args.update(save_strategy="steps", save_steps=FULL_SAVE_EVERY, save_only_model=True)
     deadline = time.monotonic() + max_seconds
     out.mkdir(parents=True, exist_ok=True)
-    rows, probe_rows = train_rows(), dev_rows() if short else []
+    rows, probe_rows = train_rows(), dev_rows() if probing else []
     missing = [p for p in [*(p for r in rows for p in r["images"]), *(r["image"] for r in probe_rows)]
                if not Path(p).is_file()]
     if missing:
@@ -292,20 +317,23 @@ def train(action: str, max_seconds: float, learning_rate: float = CONFIG["learni
     for name in ("tripwire.jsonl", "dev_probe.jsonl", "dev_summary.jsonl", "log_history.jsonl"):
         (out / name).write_text("", encoding="utf-8")
     tripwire, probes, step_times, stopped = {}, {}, [], {}
+    if full:  # Gate 3's probes (steps 0-100) stay: step 0 is the baseline for the stop rules
+        probes.update({int(k): v for k, v in gate3["dev_probe"].items()})
+        tripwire.update({int(k): v for k, v in gate3["tripwire"].items()})
 
     def append(name, record):
         with (out / name).open("a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
 
     def check(model, step, history):
-        """The tripwire and dev probe due at this step, then (short) the stop rules."""
+        """The tripwire and dev probe due at this step (once each), then the stop rules."""
         with kept_rng():
-            if step in TRIPWIRE_STEPS and step <= stop_at:
+            if step in TRIPWIRE_STEPS and step <= stop_at and step not in tripwire:
                 tripwire[step] = tripwire_score(model, processor, wire, step, out / "tripwire.jsonl")
-            if short and step % DEV_EVERY == 0:
+            if probing and step % DEV_EVERY == 0 and step not in probes:
                 probes[step] = dev_probe(model, processor, probe_rows, step, out / "dev_probe.jsonl")
                 append("dev_summary.jsonl", {"step": step, **probes[step]})
-        if short and not stopped and (reason := stop_reason(probes, history, tripwire)):
+        if probing and not stopped and (reason := stop_reason(probes, history, tripwire)):
             stopped.update(rule=reason, step=step)
 
     class Watch(TrainerCallback):
@@ -332,9 +360,9 @@ def train(action: str, max_seconds: float, learning_rate: float = CONFIG["learni
     cuda = torch.cuda.is_available()
     if cuda:
         torch.cuda.reset_peak_memory_stats()
-    trainer.train()
+    trainer.train(resume_from_checkpoint=str(resume) if full else None)
     history = trainer.state.log_history
-    sps =statistics.median(step_times) if step_times else None
+    sps = statistics.median(step_times) if step_times else None
     gate2 = summarize(history, stop_at, sps, tripwire)
     summary = {"status": "complete", "action": action, "config": args, "lora": LORA, "max_steps": stop_at,
                "models": {"base": tv.BASE_MODEL, "base_revision": tv.BASE_REVISION, "adapter_repo": tv.V4_HUB_REPO,
@@ -342,11 +370,16 @@ def train(action: str, max_seconds: float, learning_rate: float = CONFIG["learni
                "gpu": torch.cuda.get_device_name(0) if cuda else "cpu",
                "peak_memory_gb": torch.cuda.max_memory_allocated() / 1e9 if cuda else None,
                "step_seconds": step_times}
-    if short:
+    if probing:
         summary.update({"learning_rate": learning_rate, "schedule_steps": SCHEDULE_STEPS,
                         "steps_done": gate2["steps_logged"], "seconds_per_step": sps, "tripwire": tripwire,
-                        "train_means": gate2["means"], "dev_probe": probes, "stop_rule": stopped or None,
-                        **short_verdict(probes, gate2["steps_logged"], stopped.get("rule"))})
+                        "train_means": gate2["means"], "dev_probe": probes, "stop_rule": stopped or None})
+    if short:
+        summary.update(short_verdict(probes, gate2["steps_logged"], stopped.get("rule")))
+    elif full:
+        saved = [CHECKPOINT_STEP] + sorted(int(p.name.split("-")[1]) for p in (out / "trainer").glob("checkpoint-*"))
+        summary.update({"resumed_from": resume.relative_to(REPO).as_posix() if resume.is_relative_to(REPO) else str(resume),
+                        "saved_checkpoints": saved, "chosen_checkpoint": best_checkpoint(probes, saved, stopped.get("step"))})
     else:
         summary.update(gate2)
     study.save_json(out / "summary.json", summary)
@@ -390,9 +423,13 @@ def dry_run() -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", choices=("smoke", "short", "dry-run"))
+    parser.add_argument("action", choices=("smoke", "short", "full", "dry-run"))
     parser.add_argument("--max-seconds", type=float, default=3600)
     parser.add_argument("--learning-rate", type=float, default=CONFIG["learning_rate"])
+    parser.add_argument("--resume", type=Path, help="full: a Gate 3 trainer/checkpoint-100 folder (repo-relative or absolute)")
     args = parser.parse_args()
-    result = dry_run() if args.action == "dry-run" else train(args.action, args.max_seconds, args.learning_rate)
+    if (args.action == "full") != (args.resume is not None):
+        parser.error("--resume goes with full, and full needs it")
+    resume = args.resume if args.resume is None or args.resume.is_absolute() else REPO / args.resume
+    result = dry_run() if args.action == "dry-run" else train(args.action, args.max_seconds, args.learning_rate, resume)
     print(json.dumps(result, indent=2, default=str))

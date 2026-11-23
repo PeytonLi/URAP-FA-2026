@@ -35,12 +35,14 @@ ATTEMPTS = study.ROOT / "data" / "private" / "runpod_grpo"
 # Gate 2 smoke: + TextVQA-train tripwire (500 greedy) + 20 GRPO steps of 64 answers (s/step unknown).
 # Gate 3 short: 100 steps x 117.5 s (Gate 2, A40) = 3.3 h, + 5 dev probes (960 answers each) + 2 tripwires + setup
 # ~ 4.2 h; 5.5 h leaves room for slow steps (Gate 2: 93-134 s) and still fits $5 at up to ~$0.79/h.
-RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5}
+# Gate 4 full: 200 more steps x 118.8 s (Gate 3, A40) = 6.6 h, + 8 dev probes + 2 tripwires + setup ~ 8.2 h.
+# Its A40 window costs ~$5.8, so launch it with --spend-ceiling-usd above that.
+RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5, "full": 9.0}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 REMOTE_WORKER = "remote_grpo.py"
-STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3"}
+STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3", "full": "gate4"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")
@@ -52,9 +54,11 @@ def gpu_offers(run_hours, ceiling):
                        for tag in NO_CU124_KERNELS)]
 
 
-def package_grpo_inputs(destination: Path, probe_action: str = "run") -> dict:
+def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Path | None = None) -> dict:
     """Code, the GRPO data CSVs, IAT-12, and only the images the action reads (probe faces; every training
-    face for smoke; every training face and the 60 dev-probe faces for short). No credentials."""
+    face for smoke; every training face and the 60 dev-probe faces for short and full). full also carries the
+    Gate 3 checkpoint it resumes (private weights, from the gitignored attempt folder) and that run's
+    summary.json. No credentials."""
     root = study.REPO
     paths = {study.ROOT / name for name in (
         "grpo_probe.py", "grpo_train.py", "grpo_reward.py", "grpo_prompts.py", "grpo_data.py", "iat_prompts.py",
@@ -67,8 +71,11 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run") -> dict:
         paths |= set(grpo_probe.probe_images())
     else:
         paths |= {Path(p) for r in grpo_train.train_rows() for p in r["images"]}
-    if probe_action == "short":
+    if probe_action in ("short", "full"):
         paths |= {grpo_train.DEV_JSONL} | {Path(r["image"]) for r in grpo_train.dev_rows()}
+    if probe_action == "full":
+        paths |= {p for p in resume.iterdir() if p.is_file() and p.name != "tokenizer.json"}
+        paths.add(resume.parent.parent / "summary.json")
     checksums = {}
     with tarfile.open(destination, "w:gz") as archive:
         for path in sorted(paths):
@@ -96,7 +103,7 @@ def pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt):
     dest.mkdir(parents=True, exist_ok=False)
     try:
         command(
-            [*ssh_args, "python3", remote + "/scripts/train_eval/" + REMOTE_WORKER, "--package"],
+            [*ssh_args, "python3", remote + "/scripts/train_eval/" + REMOTE_WORKER, "--package", "--light"],
             capture_output=True,
             timeout=300,
         )
@@ -112,7 +119,7 @@ def pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt):
     study.save_json(folder / "launch.json", receipt)
 
 
-def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rate=None):
+def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rate=None, resume=None):
     if not (math.isfinite(spend_ceiling_usd) and 0 < spend_ceiling_usd <= 25):
         raise ValueError("Spending ceiling must be a finite amount up to $25")
     hub_api, hub_account = hub_backup.connect()
@@ -141,7 +148,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rat
     folder = ATTEMPTS / stamp
     folder.mkdir(parents=True, exist_ok=False)
     archive = folder / "inputs.tar.gz"
-    bundle = package_grpo_inputs(archive, probe_action)
+    bundle = package_grpo_inputs(archive, probe_action, resume)
     study.save_json(folder / "input_checksums.json", bundle)
 
     key = folder / "pod_key"
@@ -179,6 +186,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rat
         "mode": "grpo_" + STAGE[probe_action],
         "probe_action": probe_action,
         "learning_rate": learning_rate,
+        "resume": resume.relative_to(study.REPO).as_posix() if resume else None,
         "pod_name": name,
         "quote": {"gpu": gpu_id, "price_hr": price, "stock": offer["stock"], "image": IMAGE},
         "quoted_hourly_usd": price,
@@ -386,6 +394,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rat
                     "GRPO_MAX_SECONDS=" + stage_max,
                     "GRPO_PROBE_ACTION=" + probe_action,
                     *(["GRPO_LEARNING_RATE=" + repr(learning_rate)] if learning_rate is not None else []),
+                    *(["GRPO_RESUME=" + resume.relative_to(study.REPO).as_posix()] if resume else []),
                     "python3",
                     remote + "/scripts/train_eval/" + REMOTE_WORKER,
                     "--detach",
@@ -662,19 +671,30 @@ if __name__ == "__main__":
                              "(Gate 3, grpo_train.py)")
     parser.add_argument("--learning-rate", type=float, default=None,
                         help="short only: the Gate 3 learning rate (default: grpo_train.CONFIG's 1e-5)")
+    parser.add_argument("--resume", type=Path, default=None,
+                        help="full only: a recovered Gate 3 .../recovered/gate3/trainer/checkpoint-100 folder")
     args = parser.parse_args()
     if args.learning_rate is not None and (args.probe_action != "short" or not 0 < args.learning_rate < 1e-3):
         parser.error("--learning-rate goes with --probe-action short and must be in (0, 1e-3)")
+    if (args.probe_action == "full") != (args.resume is not None):
+        parser.error("--resume goes with --probe-action full, and full needs it")
+    if args.resume is not None:
+        args.resume = args.resume.resolve()
+        if not ((args.resume / "trainer_state.json").is_file() and (args.resume / "optimizer.pt").is_file()
+                and (args.resume.parent.parent / "summary.json").is_file()
+                and args.resume.is_relative_to(study.REPO.resolve())):
+            parser.error("--resume must be a Gate 3 checkpoint inside the repo, with its optimizer and summary.json")
     if args.action == "reap":
         rp.reap(args.name, args.launcher_pid, args.receipt, args.deadline_epoch)
         raise SystemExit(0)
     if args.action == "package-only":
         dest = args.archive or (ATTEMPTS / "dry_inputs.tar.gz")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        print(json.dumps({k: v for k, v in package_grpo_inputs(dest, args.probe_action).items() if k != 'files'}, indent=2))
+        print(json.dumps({k: v for k, v in package_grpo_inputs(dest, args.probe_action, args.resume).items()
+                          if k != 'files'}, indent=2))
         raise SystemExit(0)
     result = launch(spend_ceiling_usd=args.spend_ceiling_usd, probe_action=args.probe_action,
-                    learning_rate=args.learning_rate)
+                    learning_rate=args.learning_rate, resume=args.resume)
     ok = (
         result.get("status") == "worker_complete_reports_pending"
         and result.get("outputs_recovered_and_verified")
