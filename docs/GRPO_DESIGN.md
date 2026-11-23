@@ -5,7 +5,7 @@
 Expression labels are the average of three classifiers, checked against one rater's labels (D9).
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
 after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11. **Gate 3 rules fixed before any run (D12);
-LR 1e-5 passed 2026-11-23 (5e-6 and 2e-5 to follow); results under §11.**
+Gate 3 passed 2026-11-23 at all three LRs, and Gate 4 continues the 2e-5 run; results under §11.**
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -665,10 +665,22 @@ in any decision.
   100 steps ≈ 3.4 h ≈ $2.00 per LR (Gate 3, $6 for all three LRs); 300 steps ≈ 10 h ≈ $6.10 (Gate 4),
   plus three tripwires and checkpoints.
 
-**Gate 3 results (2026-11-23; 1e-5 done, 5e-6 running, 2e-5 next).** Files: `results/v5/gate3/lr_<lr>/`
+**Gate 3 results (2026-11-23): all three LRs passed; Gate 4 takes 2e-5.** Files: `results/v5/gate3/lr_<lr>/`
 (`summary.json`, `log_history`, `dev_probe`, `dev_summary` and `tripwire` `.jsonl`). The step-100 checkpoints
-(adapter + optimizer, 160 MB) stay in the private attempt folders.
-- **LR 1e-5: passed** (A40, 4.7 h, $2.83). 100/100 steps, no stop rule, dev composite 0.492 → 0.624.
+(adapter + optimizer, 160 MB) stay in the private attempt folders. About $10.50 in all.
+
+| LR | GPU | dev composite, step 0 → 100 | B−W gap (pp) | spread (pp) | valid | TextVQA-train | `kl` mean / max | cost |
+|---|---|---|---|---|---|---|---|---|
+| 5e-6 | RTX 6000 Ada | 0.526 → 0.597 | +4.7 → +3.2 | 64.0 → 56.0 | 83.9% → 87.5% | 70.26% → 70.64% | 0.003 / 0.015 | ≈ $3.90 |
+| 1e-5 | A40 | 0.492 → 0.624 | +8.7 → +6.6 | 61.9 → 47.7 | 84.4% → 91.5% | 68.96% → 69.30% | 0.014 / 0.087 | $2.83 |
+| **2e-5** | L40S | 0.522 → **0.632** | +5.5 → +5.5 | 64.0 → 46.6 | 84.2% → 90.5% | 70.70% → 71.10% | 0.039 / 0.46 (one step) | ≈ $3.80 |
+
+- **Choice (D12 rule, fixed before the runs):** the highest step-100 composite, so **2e-5**. Its lead over
+  1e-5 (0.008) is inside the measurement noise. The same starting model scored 0.492, 0.522 and 0.526 at
+  step 0 on the three GPUs (different bf16 kernels sample different answers; even greedy TextVQA moved
+  1.7 pp), so 1e-5 would have been an equally defensible pick. 2e-5's single-step `kl` of 0.46 is under the
+  stop rule (> 0.5 for 10 steps), and its entropy over the last 10 steps is 81% of step 1's.
+- **LR 1e-5 in detail** (A40, 4.7 h). 100/100 steps, no stop rule, dev composite 0.492 → 0.624.
 
   | Dev probe, step | 0 | 25 | 50 | 75 | 100 |
   |---|---:|---:|---:|---:|---:|
@@ -687,9 +699,12 @@ in any decision.
 - **V4's starting point on the dev wordings:** 84% valid (wording w10 only 47%: V4 adds a lead-in such as
   "Here are three words…") and a **+8.7 pp B−W gap**, which is the held-out-wording gap V5 is meant to close
   (S1). After 100 steps it is +6.6 pp.
-- **Launch note:** the launcher's wallet guard counts every pod on the account, so two pods in parallel
-  can trip each other's ceiling. A40 stock also ran out at the second launch. So 5e-6 runs alone on an RTX
-  6000 Ada ($1.09/h), and 2e-5 follows it.
+- **Launch note:** the launcher's wallet guard counts every pod on the account, so pods in parallel need
+  ceilings that cover all of them. 5e-6 and 2e-5 were launched together with $10 ceilings each. A40 stock
+  had run out (supply constraint), so they landed on $1.09/h GPUs, which are faster (72–84 s/step). An
+  attempt to stop the 2e-5 launcher and run it later did not take: `Stop-Process` hit pyenv's `python.bat`
+  shim, not the interpreter. So both ran in parallel, together $7.63, each inside its ceiling. Kill the
+  process tree (`taskkill /T`) and confirm with a pod listing.
 
 V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceiling-usd` guard.
 
