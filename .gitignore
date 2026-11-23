@@ -16,6 +16,7 @@ venv/
 runpod_offload/
 **/runpod_offload/
 **/checkpoints/
+results/v5/**/trainer/
 **/lora_weights/
 *.safetensors
 *.pt

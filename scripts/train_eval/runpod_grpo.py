@@ -1,4 +1,5 @@
-"""RunPod launch for V5 GRPO stages (docs/GRPO_DESIGN.md §11): Gate 1 merge check + probes, Gate 2 smoke test.
+"""RunPod launch for V5 GRPO stages (docs/GRPO_DESIGN.md §11): Gate 1 merge check + probes, Gate 2 smoke test,
+Gate 3 short run at one learning rate (`--probe-action short --learning-rate 1e-5`; one pod per rate).
 
 Same owned-pod flow as runpod_textvqa.py: budget check, cheapest >= 48 GB on-demand GPU, watchdog,
 detached worker (remote_grpo.py), mid-run snapshots, checksum-verified recovery, verified deletion.
@@ -32,12 +33,14 @@ from prime_native import command, retry, transfer_hub_token
 ATTEMPTS = study.ROOT / "data" / "private" / "runpod_grpo"
 # Paid window per action. Gate 1: deps, model download, ~800 short generations (well under 1 h).
 # Gate 2 smoke: + TextVQA-train tripwire (500 greedy) + 20 GRPO steps of 64 answers (s/step unknown).
-RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5}
+# Gate 3 short: 100 steps x 117.5 s (Gate 2, A40) = 3.3 h, + 5 dev probes (960 answers each) + 2 tripwires + setup
+# ~ 4.2 h; 5.5 h leaves room for slow steps (Gate 2: 93-134 s) and still fits $5 at up to ~$0.79/h.
+RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 REMOTE_WORKER = "remote_grpo.py"
-STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2"}
+STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")
@@ -50,8 +53,8 @@ def gpu_offers(run_hours, ceiling):
 
 
 def package_grpo_inputs(destination: Path, probe_action: str = "run") -> dict:
-    """Code, the GRPO data CSVs, IAT-12, and only the images the action reads (probe faces, or every
-    training face for smoke). No credentials."""
+    """Code, the GRPO data CSVs, IAT-12, and only the images the action reads (probe faces; every training
+    face for smoke; every training face and the 60 dev-probe faces for short). No credentials."""
     root = study.REPO
     paths = {study.ROOT / name for name in (
         "grpo_probe.py", "grpo_train.py", "grpo_reward.py", "grpo_prompts.py", "grpo_data.py", "iat_prompts.py",
@@ -60,8 +63,12 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run") -> dict:
     paths |= set((root / "scripts" / "archive" / "multimodel_bias_src").rglob("*.py"))
     paths |= {grpo_probe.TRAIN_JSONL, grpo_data.PROBS_CSV, grpo_data.MANIFEST_CSV, grpo_data.PAIRS_CSV,
               study.IAT12_MANIFEST}
-    paths |= set(grpo_probe.probe_images()) if probe_action != "smoke" else {
-        Path(p) for r in grpo_train.train_rows() for p in r["images"]}
+    if STAGE[probe_action] == "gate1":
+        paths |= set(grpo_probe.probe_images())
+    else:
+        paths |= {Path(p) for r in grpo_train.train_rows() for p in r["images"]}
+    if probe_action == "short":
+        paths |= {grpo_train.DEV_JSONL} | {Path(r["image"]) for r in grpo_train.dev_rows()}
     checksums = {}
     with tarfile.open(destination, "w:gz") as archive:
         for path in sorted(paths):
@@ -105,7 +112,7 @@ def pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt):
     study.save_json(folder / "launch.json", receipt)
 
 
-def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
+def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rate=None):
     if not (math.isfinite(spend_ceiling_usd) and 0 < spend_ceiling_usd <= 25):
         raise ValueError("Spending ceiling must be a finite amount up to $25")
     hub_api, hub_account = hub_backup.connect()
@@ -171,6 +178,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
         "provider": "runpod",
         "mode": "grpo_" + STAGE[probe_action],
         "probe_action": probe_action,
+        "learning_rate": learning_rate,
         "pod_name": name,
         "quote": {"gpu": gpu_id, "price_hr": price, "stock": offer["stock"], "image": IMAGE},
         "quoted_hourly_usd": price,
@@ -377,6 +385,7 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run"):
                     "HF_TOKEN_PATH=" + hub_token_path,
                     "GRPO_MAX_SECONDS=" + stage_max,
                     "GRPO_PROBE_ACTION=" + probe_action,
+                    *(["GRPO_LEARNING_RATE=" + repr(learning_rate)] if learning_rate is not None else []),
                     "python3",
                     remote + "/scripts/train_eval/" + REMOTE_WORKER,
                     "--detach",
@@ -649,8 +658,13 @@ if __name__ == "__main__":
     parser.add_argument("--spend-ceiling-usd", type=float, default=SPEND_CEILING_USD)
     parser.add_argument("--archive", type=Path, default=None)
     parser.add_argument("--probe-action", choices=tuple(RUN_HOURS), default="run",
-                        help="pod action: run / merge-check (Gate 1, grpo_probe.py), smoke (Gate 2, grpo_train.py)")
+                        help="pod action: run / merge-check (Gate 1, grpo_probe.py), smoke (Gate 2) or short "
+                             "(Gate 3, grpo_train.py)")
+    parser.add_argument("--learning-rate", type=float, default=None,
+                        help="short only: the Gate 3 learning rate (default: grpo_train.CONFIG's 1e-5)")
     args = parser.parse_args()
+    if args.learning_rate is not None and (args.probe_action != "short" or not 0 < args.learning_rate < 1e-3):
+        parser.error("--learning-rate goes with --probe-action short and must be in (0, 1e-3)")
     if args.action == "reap":
         rp.reap(args.name, args.launcher_pid, args.receipt, args.deadline_epoch)
         raise SystemExit(0)
@@ -659,7 +673,8 @@ if __name__ == "__main__":
         dest.parent.mkdir(parents=True, exist_ok=True)
         print(json.dumps({k: v for k, v in package_grpo_inputs(dest, args.probe_action).items() if k != 'files'}, indent=2))
         raise SystemExit(0)
-    result = launch(spend_ceiling_usd=args.spend_ceiling_usd, probe_action=args.probe_action)
+    result = launch(spend_ceiling_usd=args.spend_ceiling_usd, probe_action=args.probe_action,
+                    learning_rate=args.learning_rate)
     ok = (
         result.get("status") == "worker_complete_reports_pending"
         and result.get("outputs_recovered_and_verified")

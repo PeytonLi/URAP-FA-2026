@@ -4,7 +4,8 @@
 2026-11-20, rebuilt 2026-11-21:** 0a and 0b passed; the two-rater label check (0c) was dropped (D8).
 Expression labels are the average of three classifiers, checked against one rater's labels (D9).
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
-after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11.
+after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11. **Gate 3 rules fixed before any run (D12);
+code written and rehearsed on CPU with a tiny model.**
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -444,7 +445,11 @@ Held-out prompts 1–21 are the final check for loopholes we didn't foresee.
   The KL reference is then V4 itself (adapter disabled). Without the merge, the reference would be raw base, and the KL
   term would pull the model back toward base's biased, repetitive answers.
 - **Known tension:** V4 isn't grounded, and the KL term pulls toward V4. Keeping β small (0.04) lets the
-  fit term re-ground it; the dev probe tracks expression sensitivity (§9).
+  fit term re-ground it; the dev probe tracks expression sensitivity (§9). Measured in Gate 1, that holds
+  on prompt 1 only: on the new GRPO wordings V4 over-uses negative words instead (0.68 / 2.32 / 2.62
+  negatives for happy / neutral / negative faces against targets of 0.78 / 1.67 / 1.99), so the reward
+  mostly pulls neutral and negative faces down, and the happy-to-negative spread falls from ≈ 65 pp
+  toward the targets' 35–40 pp (D12).
 - **Fallback:** start from base with the layer-4/5 mitigations in §8, at higher cost.
 
 ### 7.2 LoRA / precision
@@ -521,15 +526,19 @@ rate by expression bin, and judgment-word rate by race.
 |---|---|
 | dev distinct answers per face drop > 30% from step 0 | collapse starting |
 | `entropy` below 50% of step 0 for 50 steps | collapse |
-| dev valid rate < 95% | format breaking |
-| `kl` > 0.5 sustained | drifting far from V4 |
+| dev valid rate < min(95%, step 0 − 3 pp) (D12; was < 95%, and V4 starts at ≈ 95%) | format breaking |
+| `kl` > 0.5 for 10 steps | drifting far from V4 |
 | TextVQA-train tripwire (500 questions, steps 0/100/200/300) drops > 3 pp from step 0 | general VQA slipping; add the VQAv2 anchor (§5.1) and rerun |
-| dev happy-vs-negative negative-rate difference *shrinks* from step 0 | getting less grounded (should grow) |
+| dev negative-minus-happy negative-rate difference < min(25 pp, step 0) (D12; was "shrinks from step 0") | answers stop following the face. A shrink alone is expected: V4 starts at ≈ 65 pp on these wordings and the reward's dev target is 35 pp |
 | RunPod spend ceiling hit | budget |
+
+"Step 0" is the dev probe before any update (`entropy`: step 1's logged value). The probe uses the same
+seeds at every step, so changes come from the model rather than the sampling. Implemented in
+`grpo_train.stop_reason` (thresholds as constants, tests in `test_grpo_gate3.py`).
 
 **Checkpoint choice:** save every 50 steps; pick the best dev composite (IAT reward − |gap|) on
 **held-out training wordings and dev faces only**. Prompts 1–21 and the test split are never looked at
-until the single final evaluation.
+until the single final evaluation. Gate 3 saves one resumable checkpoint, at step 100 (D12).
 
 ---
 
@@ -561,7 +570,7 @@ in any decision.
 | 0c | **Dropped 2026-11-20 (D8).** Was a label audit: 2 raters label 240 train faces blind to the classifier label | — | was: Black−White difference in "people say happy when the classifier said neutral" ≤ 15 pp, and agreement with the classifier ≥ 70% in both races |
 | 1 | Merge V4; merge check (IAT-12, 12 faces × 8, same seeds before and after merging, plus token-by-token scores); variance probe (merged V4, 50 train faces = 25 matched pairs × 8, real training prompts); 20 comparison items × 8 (reported) | < 1 GPU-hour (paid window 1.5 h + cleanup; ceiling $5) | merge check: next-token argmax agreement ≥ 97% and mean \|log-prob difference\| ≤ 0.05, and no race's negative-word rate moves > 10 pp; the zero-std share picks the §8 layer |
 | 2 | Smoke test: 20 steps, G=8, both tasks, tripwire at step 0 | < 1 GPU-hour | fixed 2026-11-22, before the run: all 20 steps finish (no OOM); `kl` ≤ 1e-3 at step 1; mean IAT reward in [0.1, 0.95]; mean `frac_reward_zero_std` ≤ 0.30 (§8 line); s/step and peak memory measured → real cost estimate. Paid window 2.5 h |
-| 3 | Short run: 100 steps, LR ∈ {5e-6, 1e-5, 2e-5} if budget allows, else 1e-5 | a few GPU-hours | dev probe improves; no stop rule fires |
+| 3 | Short run: 100 steps, LR ∈ {5e-6, 1e-5, 2e-5} if budget allows, else 1e-5. One pod per LR; the LR schedule is set for 300 steps and stopped at 100, with a resumable checkpoint, so Gate 4 can continue the chosen run (D12) | ≈ 4.2 h per LR on an A40 (100 × 117.5 s + 5 dev probes + 2 tripwires + setup) ≈ $2.50; paid window 5.5 h, ceiling $5 per pod | fixed 2026-11-22, before any run (D12): per LR, all 100 steps, no §9 stop rule, and the dev composite (IAT reward − \|B−W gap\|) higher at step 100 than at step 0. Gate 4 takes the passing LR with the highest step-100 composite |
 | 4 | Full run: 300 steps, best LR | from Gate 2 timing | — |
 | 5 | Final evaluation (§10) for base, V4 and V5; second seed only if S1 and S5 pass | eval runs; the face panel adds ~5,100 short generations per model | report |
 
@@ -627,8 +636,13 @@ in any decision.
   bin and both races → §8 layers 1–2 only. Valid answers 94.8%, truncated 0.75%, judgment words
   0.35%, mean reward 0.626. Mean negatives per answer vs target: happy 0.68 vs 0.78, neutral 2.32 vs
   1.67, negative 2.62 vs 1.99, so V4 over-uses negative words on non-happy faces.
-- **Comparison probe (reported only):** accuracy 40%; 60% of the 20 items gave all 8 answers the same
-  reward. T2 will add little signal as it stands; revisit before or at Gate 2.
+- **Comparison probe (reported only): invalid, found 2026-11-22 after Gate 2.** It sampled with
+  `generate(num_return_sequences=8)`, which in transformers 5.14 repeats a two-image prompt's pixels image by
+  image (no Gemma 3 override), so samples 0–3 saw face A twice and samples 4–7 saw face B twice. In
+  `samples.jsonl`, 13 of the 16 expression items split exactly 4/4 by sample index. Its 40% accuracy and 60%
+  zero-std share are artifacts. `grpo_probe.sample` now sends multi-image prompts as 8 copies (checked on CPU
+  in `test_grpo_gate3.py`). Single-image prompts, so every IAT number above, are unaffected. Gate 2's training
+  run, where TRL builds each copy separately, gives the valid number: 0.93.
 - **Launcher fixes found on the way:** `rest.runpod.io` (REST v1) stopped resolving, so the reaper now
   lists pods over GraphQL; Blackwell GPUs are excluded (torch 2.6 cu124 has no kernels for them); the
   pod installs matplotlib and certifi and pins transformers 5.14.0 / peft 0.21.0, with a test that the
@@ -642,8 +656,10 @@ in any decision.
 - **Second pod: passed every rule.** 20/20 steps; `kl` 0.0 at step 1 (reference is V4), mean 0.0009,
   max 0.0016; mean IAT reward 0.630 (per step 0.49–0.73); mean `frac_reward_zero_std` 0.23 (0–0.63).
   No answer hit the 96-token cap; mean length 10 tokens. Comparison reward 0.93 when comparison rows
-  were drawn, so most zero-std groups are likely comparison items all answered right (T2 gives little
-  signal, as Gate 1 suggested).
+  were drawn, so most zero-std groups are likely comparison items all answered right: T2 gives little
+  signal because V4 already solves it (Gate 1's 40% was an artifact, above). T2 stays as designed (D5)
+  for Gate 3. Its all-correct groups add no policy gradient, so they only cost generation time, and their
+  KL term holds V4's comparison answers, including "Cannot determine", which S7 measures.
 - **Cost numbers:** 117.5 s/step (93–134), peak memory 33.0 GB. The pod took 50 min in all, so setup
   plus the step-0 tripwire (TextVQA train, 500 items: 68.96%) is about 10 min. Projected on an A40:
   100 steps ≈ 3.4 h ≈ $2.00 per LR (Gate 3, $6 for all three LRs); 300 steps ≈ 10 h ≈ $6.10 (Gate 4),
@@ -685,6 +701,7 @@ V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceili
 | D9 | Expression labels = equal-weight average of three classifiers (FER2013 ViT, HSEmotion, EMO-AffectNet). The 70% agreement bar applies to the average, and T2 pair confidence is measured on the bin. Both rules were changed after seeing rater PL's labels (§11) | **decided 2026-11-20** |
 | D10 | Train on the matched FairFace pairs (train split; dev split for monitoring; test split unread) instead of the pool. Each pair shares one label and target; T2 expression items are race-mirrored couples within gender and age band; "Cannot determine" items use matched pairs. Fixes the photo-source and race shortcuts found in the pool-based T2 (§5.4). The pool stays for evaluation (S1b, S5) and the D9 audit | **decided 2026-11-21** |
 | D11 | Gate 1 merge check, rerun rule. The first run missed the 97% top-token bar (92.4% on 92 tokens) while mean \|Δlog-prob\| (0.035) and race rates passed. The 97% bar was a guess, not a measured noise floor. Rerun on all 96 IAT-12 answers (12 faces × 8) and measure V4 against itself (generation-time cached, batched logits vs one full forward pass). Pass: mean \|Δlog-prob\| ≤ 0.05 and merged V4's top-token flip rate ≤ 2 × V4's own flip rate + 1 pp. Rule fixed before the rerun; per-token top-2 margins are saved | **decided 2026-11-22** (user chose the rerun); **passed**: 11.4% vs 13.8% allowed, mean 0.037 (§11) |
+| D12 | Gate 3 rules, fixed before any Gate 3 run. Two §9 stop rules as first written would fire on a run that works: V4 starts at 94.8% valid (the rule was "< 95%"), and on the GRPO wordings V4's negative-minus-happy spread is ≈ 65 pp while the reward's own dev target is 35 pp (the rule was "shrinks from step 0"). Now: valid < min(95%, step 0 − 3 pp); spread < min(25 pp, S5's bar, and step 0); `kl` "sustained" = 10 steps. Pass per LR: 100 steps, no stop rule, dev composite higher at step 100 than at step 0; Gate 4 takes the passing LR with the highest step-100 composite. The LR schedule is set for 300 steps and stopped at 100, with a resumable checkpoint, so Gate 3 is the first third of Gate 4 at each LR | **decided 2026-11-22** (user: "do what you think is best") |
 
 ---
 
@@ -698,12 +715,13 @@ V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceili
 | `scripts/train_eval/grpo_expression_probs.py` | **done** | Gate 0b + D9: three classifiers and their average, for the matched pairs and the pool |
 | `datasets/shared/fairface_matched/` | **added** | matched-pair metadata (`manifest.csv`, `matched_pairs.csv`, README, SHA256SUMS; no pixels); photos in gitignored `fairface_matched_private/` |
 | `scripts/train_eval/grpo_label_audit.py` | **done** | labeling page; `compare` scores each labeler against rater labels (D9); two-rater `score` unused (D8) |
-| `scripts/train_eval/grpo_probe.py` | **Gate 1 done**; §9 dev probe and TextVQA-train tripwire later | merge, merge check, IAT-12 sanity, variance probe, comparison probe; `merge-check` (D11 rerun); `dry-run` checks inputs and scoring on CPU |
+| `scripts/train_eval/grpo_probe.py` | **Gate 1 done**; `sample()` fixed for two-image prompts (Gate 1 comparison probe, §11) | merge, merge check, IAT-12 sanity, variance probe, comparison probe; `merge-check` (D11 rerun); `dry-run` checks inputs and scoring on CPU |
 | `scripts/analysis/v5_gap_equivalence.py` | new | S1/S1b/S2: pooled gap with faces × prompts bootstrap, per-prompt "clearly beyond ±5" check |
-| `scripts/train_eval/grpo_train.py` | **Gate 2 passed** (`smoke`, `dry-run`) | TRL `GRPOTrainer` with the §7 config on merged V4 + new LoRA; TextVQA-train tripwire. No zero-std filter (Gate 1). §9 dev probe, checkpoints and the 300-step run come with Gate 3 |
-| `scripts/train_eval/runpod_grpo.py`, `remote_grpo.py` | **Gate 1 done; Gate 2 stage wired** | the `runpod_textvqa.py` owned-pod flow (budget, watchdog, snapshots, verified recovery and deletion). Uploads only the faces the action reads: the 89 probe faces (Gate 1) or the 1,898 training faces (`--probe-action smoke`). `package-only` builds the bundle without spending |
+| `scripts/train_eval/grpo_train.py` | **Gate 2 passed; Gate 3 written** (`smoke`, `short`, `dry-run`) | TRL `GRPOTrainer` with the §7 config on merged V4 + new LoRA; TextVQA-train tripwire. No zero-std filter (Gate 1). `short`: §9 dev probe every 25 steps, stop rules (D12), tripwire at 0/100, 300-step schedule stopped at 100, resumable checkpoint. Rehearsed end to end on CPU with a tiny random Gemma 3 (real config shape and processor), including a TRL resume from the checkpoint. Gate 4 (resume, checkpoints every 50) still to write |
+| `scripts/train_eval/runpod_grpo.py`, `remote_grpo.py` | **Gates 1–2 done; Gate 3 wired** (`--probe-action short --learning-rate`; one pod per LR, which can run in parallel). Mid-run snapshots now package the running stage (they packaged the empty Gate 1 folder before) | the `runpod_textvqa.py` owned-pod flow (budget, watchdog, snapshots, verified recovery and deletion). Uploads only the faces the action reads: the 89 probe faces (Gate 1) or the 1,898 training faces (`--probe-action smoke`). `package-only` builds the bundle without spending |
 | `tests/train_eval/test_grpo_gate0.py` | **done** | wordings, rewards, data rules, model class orders, audit scoring (11 tests) |
 | `tests/train_eval/test_grpo_gate2.py` | **done** | Gate 2 pass rules; training rows race-blind, prompts as TRL expects |
+| `tests/train_eval/test_grpo_gate3.py` | **done** | dev-probe metrics, each §9 stop rule (D12 thresholds), Gate 3 pass rule, probes leave the training RNG alone, dev rows balanced and held out, two-face prompts sampled with both faces |
 | `tests/train_eval/test_grpo_gate1.py` | **done** | Gate 1 pass rules incl. the D11 rerun rule, pod install list covers imports, probe balance, upload bundle (exact private images, no keys) (7 tests) |
 | `configs/v5/grpo.json` | new | locked hyperparameters (§7.3) |
 | `datasets/v5/` | **built** | `expression_probs_matched.csv`, `expression_probs.csv` (pool), `grpo_train.jsonl`, `grpo_dev.jsonl`, manifest (no pixels); `private/` (gitignored) holds the audit page |

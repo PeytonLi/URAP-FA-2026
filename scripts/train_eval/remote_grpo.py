@@ -26,8 +26,11 @@ LOG = PRIVATE / "remote_worker.log"
 MODE = "grpo"
 # action -> (script, results/v5 folder, the result file that marks it complete)
 ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("grpo_probe.py", "gate1", "merge_check.json"),
-           "smoke": ("grpo_train.py", "gate2", "summary.json")}
-ACTION = os.environ.get("GRPO_PROBE_ACTION", "run")
+           "smoke": ("grpo_train.py", "gate2", "summary.json"), "short": ("grpo_train.py", "gate3", "summary.json")}
+# --package and --status run in fresh ssh shells without the launch env, so detach() saves the action to disk
+# (before this, mid-run snapshots of Gate 2 packaged the empty Gate 1 folder).
+ACTION_FILE = PRIVATE / "remote_action"
+ACTION = os.environ.get("GRPO_PROBE_ACTION") or (ACTION_FILE.read_text().strip() if ACTION_FILE.is_file() else "run")
 SCRIPT, STAGE_DIR, RESULT = ACTIONS.get(ACTION, (None, "gate1", None))
 OUT_ROOT = REPO / "results" / "v5" / STAGE_DIR
 # Everything the bundled code imports at load time (test_grpo_gate1.py checks this against the code).
@@ -69,6 +72,7 @@ def worker_status(pid):
 
 def detach():
     LOG.parent.mkdir(parents=True, exist_ok=True)
+    ACTION_FILE.write_text(ACTION, encoding="utf-8")
     with LOG.open("a", encoding="utf-8") as output:
         child = subprocess.Popen([sys.executable, str(HERE / "remote_grpo.py")], stdin=subprocess.DEVNULL,
                                  stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
@@ -157,16 +161,18 @@ def main() -> int:
         hub_login_from_path()
         if STOP.exists():
             raise RuntimeError("Stop requested before " + ACTION)
-        child = subprocess.Popen([sys.executable, "-u", str(HERE / SCRIPT), ACTION,
-                                  "--max-seconds", str(max_seconds)], cwd=str(HERE))
+        cmd = [sys.executable, "-u", str(HERE / SCRIPT), ACTION, "--max-seconds", str(max_seconds)]
+        if os.environ.get("GRPO_LEARNING_RATE"):
+            cmd += ["--learning-rate", os.environ["GRPO_LEARNING_RATE"]]
+        child = subprocess.Popen(cmd, cwd=str(HERE))
         save_json(ACTIVE, {"worker_pid": os.getpid(), "child_pid": child.pid, "phase": ACTION})
         if child.wait():
-            raise RuntimeError(f"grpo_probe.py exited {child.returncode}")
+            raise RuntimeError(f"{SCRIPT} exited {child.returncode}")
         result = json.loads((OUT_ROOT / RESULT).read_text(encoding="utf-8"))
         package_outputs(require_complete=True)
         save_json(SUMMARY, {"status": "stage_complete", "mode": MODE, "action": ACTION,
                             "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                            "passed": next((result[k] for k in ("gate1_passed", "gate2_passed", "passed")
+                            "passed": next((result[k] for k in ("gate1_passed", "gate2_passed", "gate3_passed", "passed")
                                             if k in result), None)})
         return 0
     except BaseException as exc:

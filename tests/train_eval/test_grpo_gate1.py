@@ -97,7 +97,9 @@ class InputTests(unittest.TestCase):
 
         import grpo_train
         import runpod_grpo
-        wants = {"run": probe.probe_images(), "smoke": [Path(p) for r in grpo_train.train_rows() for p in r["images"]]}
+        train = [Path(p) for r in grpo_train.train_rows() for p in r["images"]]
+        wants = {"run": probe.probe_images(), "smoke": train,
+                 "short": train + [Path(r["image"]) for r in grpo_train.dev_rows()]}
         if not all(p.is_file() for paths in wants.values() for p in paths):
             self.skipTest("private face images are gitignored; not on this machine")
         key = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|rpa_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
@@ -118,6 +120,7 @@ class InputTests(unittest.TestCase):
                                   or n.endswith(".token")])
                 self.assertIn("scripts/train_eval/remote_grpo.py", names)
                 self.assertIn("scripts/train_eval/grpo_train.py", names)
+                self.assertEqual("datasets/v5/grpo_dev.jsonl" in names, action == "short")
 
 if __name__ == "__main__":
     unittest.main()

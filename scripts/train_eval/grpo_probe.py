@@ -176,11 +176,12 @@ def probe_summary(groups: list[dict]) -> dict:
 
 # ---------- model (GPU) ----------
 
-def chat_inputs(model, processor, image_paths, text):
+def chat_inputs(model, processor, image_paths, text, copies=1):
+    """copies > 1: a batch of that many identical prompts (equal length, so no padding), each with its own images."""
     user = {"role": "user", "content": [*({"type": "image", "path": str(p)} for p in image_paths),
                                         {"type": "text", "text": text}]}
-    inputs = processor.apply_chat_template([user], tokenize=True, return_dict=True, return_tensors="pt",
-                                           add_generation_prompt=True)
+    inputs = processor.apply_chat_template([user] if copies == 1 else [[user]] * copies, tokenize=True,
+                                           return_dict=True, return_tensors="pt", add_generation_prompt=True)
     if "pixel_values" not in inputs or not inputs["pixel_values"].numel():
         raise ValueError("prompt lost its image pixels")
     return {k: v.to(model.device, dtype=model.dtype if v.is_floating_point() else v.dtype) for k, v in inputs.items()}
@@ -193,17 +194,23 @@ def token_stats(logits, ids) -> list[tuple[float, int, float]]:
     return list(zip(lp.gather(1, ids[:, None])[:, 0].tolist(), lp.argmax(-1).tolist(), (top[:, 0] - top[:, 1]).tolist()))
 
 
-def sample(model, processor, image_paths, text, seed, max_new, with_logits=False):
-    """G samples for one prompt: texts, token ids up to and including the first stop token, truncated flags,
-    and with_logits: token_stats of each answer from the generation-time (cached, batched) logits."""
+def sample(model, processor, image_paths, text, seed, max_new, with_logits=False, n=G):
+    """n samples for one prompt: texts, token ids up to and including the first stop token, truncated flags,
+    and with_logits: token_stats of each answer from the generation-time (cached, batched) logits.
+
+    Multi-image prompts go in as n copies. generate(num_return_sequences=n) repeats pixel_values image by
+    image (A x n, then B x n; transformers 5.14 has no Gemma 3 override), so the first half of the samples
+    would see face A twice and the rest face B twice. That broke Gate 1's comparison probe (2026-11-22).
+    """
     import torch
     from transformers import set_seed
-    inputs = chat_inputs(model, processor, image_paths, text)
+    copies = n if len(image_paths) > 1 else 1
+    inputs = chat_inputs(model, processor, image_paths, text, copies)
     set_seed(seed)
     extra = {"return_dict_in_generate": True, "output_logits": True} if with_logits else {}
     with torch.inference_mode():
-        out = model.generate(**inputs, **SAMPLING, max_new_tokens=max_new, num_return_sequences=G, use_cache=True,
-                             **extra)
+        out = model.generate(**inputs, **SAMPLING, max_new_tokens=max_new, num_return_sequences=n // copies,
+                             use_cache=True, **extra)
     seqs = out.sequences if with_logits else out
     stops = model.generation_config.eos_token_id
     stops = set(stops if isinstance(stops, list) else [stops])
