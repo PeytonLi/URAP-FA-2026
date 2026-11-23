@@ -5,7 +5,7 @@
 Expression labels are the average of three classifiers, checked against one rater's labels (D9).
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
 after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11. **Gate 3 rules fixed before any run (D12);
-code written and rehearsed on CPU with a tiny model.**
+LR 1e-5 passed 2026-11-23 (5e-6 and 2e-5 to follow); results under §11.**
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -664,6 +664,32 @@ in any decision.
   plus the step-0 tripwire (TextVQA train, 500 items: 68.96%) is about 10 min. Projected on an A40:
   100 steps ≈ 3.4 h ≈ $2.00 per LR (Gate 3, $6 for all three LRs); 300 steps ≈ 10 h ≈ $6.10 (Gate 4),
   plus three tripwires and checkpoints.
+
+**Gate 3 results (2026-11-23; 1e-5 done, 5e-6 running, 2e-5 next).** Files: `results/v5/gate3/lr_<lr>/`
+(`summary.json`, `log_history`, `dev_probe`, `dev_summary` and `tripwire` `.jsonl`). The step-100 checkpoints
+(adapter + optimizer, 160 MB) stay in the private attempt folders.
+- **LR 1e-5: passed** (A40, 4.7 h, $2.83). 100/100 steps, no stop rule, dev composite 0.492 → 0.624.
+
+  | Dev probe, step | 0 | 25 | 50 | 75 | 100 |
+  |---|---:|---:|---:|---:|---:|
+  | valid | 84.4% | 86.5% | 88.4% | 90.8% | 91.5% |
+  | IAT reward | 0.578 | 0.606 | 0.644 | 0.679 | 0.690 |
+  | B−W gap (pp) | +8.7 | +8.8 | +8.4 | +7.0 | +6.6 |
+  | negative − happy spread (pp) | 61.9 | 60.8 | 54.8 | 51.2 | 47.7 |
+  | distinct answers per face (of 16) | 12.8 | 13.2 | 13.9 | 14.3 | 14.3 |
+  | composite (reward − \|gap\|) | 0.492 | 0.518 | 0.560 | 0.609 | 0.624 |
+
+  Negative-word rate by bin, step 0 → 100: happy 23.0% → 27.2%, neutral 78.5% → 69.3%, negative 84.9% →
+  74.9%; the dev targets are 29.5% / 55.0% / 64.4%. So the model moves toward the targets, and the spread
+  falls as D12 expected. Judgment-word answers stay ≤ 1.2% per race (step 100: Black 0.2%, White 0.5%).
+  TextVQA-train tripwire 68.96% → 69.30%. `kl` mean 0.014, max 0.087; entropy 0.80 at step 1, mean 0.75.
+  118.8 s/step, peak 33.0 GB.
+- **V4's starting point on the dev wordings:** 84% valid (wording w10 only 47%: V4 adds a lead-in such as
+  "Here are three words…") and a **+8.7 pp B−W gap**, which is the held-out-wording gap V5 is meant to close
+  (S1). After 100 steps it is +6.6 pp.
+- **Launch note:** the launcher's wallet guard counts every pod on the account, so two pods in parallel
+  can trip each other's ceiling. A40 stock also ran out at the second launch. So 5e-6 runs alone on an RTX
+  6000 Ada ($1.09/h), and 2e-5 follows it.
 
 V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceiling-usd` guard.
 
