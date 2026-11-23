@@ -545,29 +545,34 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rat
 
         try:
             if owned and ssh_args and receipt.get("remote_workspace"):
-                try:
-                    command(
-                        [
-                            *ssh_args,
-                            "test",
-                            "-f",
-                            remote
-                            + "/scripts/train_eval/data/private/remote_outputs_checksums.json",
-                        ],
-                        capture_output=True,
-                        timeout=recovery_left(30),
-                    )
-                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                worker = remote + "/scripts/train_eval/" + REMOTE_WORKER
+                # A finished worker packaged everything itself. Otherwise (stopped, crashed, out of time) the last
+                # mid-run snapshot left a light package without checkpoints on the pod: let the worker wind down,
+                # then package everything (Gate 4's first attempt lost its checkpoint this way, 2026-11-23).
+                repackage = receipt.get("status") != "worker_complete_reports_pending"
+                if repackage:
+                    for _ in range(18):
+                        try:
+                            seen = json.loads(command([*ssh_args, "python3", worker, "--status", str(worker_pid or 0)],
+                                                      capture_output=True, timeout=recovery_left(30)).stdout)
+                            if not (seen["worker_running"] or seen["child_running"]):
+                                break
+                        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError, KeyError):
+                            pass
+                        time.sleep(10)
+                else:
+                    try:
+                        command([*ssh_args, "test", "-f",
+                                 remote + "/scripts/train_eval/data/private/remote_outputs_checksums.json"],
+                                capture_output=True, timeout=recovery_left(30))
+                    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                        repackage = True
+                if repackage:
                     retry(
                         lambda: command(
-                            [
-                                *ssh_args,
-                                "python3",
-                                remote + "/scripts/train_eval/" + REMOTE_WORKER,
-                                "--package",
-                            ],
+                            [*ssh_args, "python3", worker, "--package"],
                             capture_output=True,
-                            timeout=recovery_left(180),
+                            timeout=recovery_left(300),
                         ),
                         attempts=2,
                         delay=10,

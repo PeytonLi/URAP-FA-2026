@@ -706,6 +706,15 @@ in any decision.
   shim, not the interpreter. So both ran in parallel, together $7.63, each inside its ceiling. Kill the
   process tree (`taskkill /T`) and confirm with a pod listing.
 
+**Gate 4 (2026-11-23, in progress).** The first attempt (A40, resuming 2e-5 at step 100) ran to step 195 and
+was then stopped by the launcher itself. A status script reading `launch.json` made the Windows file replace
+inside `study.save_json` fail (`PermissionError`), and the launcher's error path stops the pod. Its dev probes:
+composite 0.654 / 0.673 / 0.679 at steps 125 / 150 / 175 (gap +3.8 / +4.1 / +4.2 pp, valid 90.0% / 91.4% /
+92.1%). It cost $2.30, and its step-150 checkpoint was lost: the stop path downloaded the last mid-run
+snapshot, which leaves checkpoints out. Fixed before the rerun: `save_json` retries a refused replace, and an
+incomplete run now waits for the worker and repackages everything. The rerun starts again from Gate 3's
+step-100 checkpoint.
+
 V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceiling-usd` guard.
 
 ---

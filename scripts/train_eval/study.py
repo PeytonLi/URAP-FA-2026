@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -85,6 +86,13 @@ def save_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Windows refuses to replace a file that another process has open, e.g. a status script reading a launch
+    # receipt. Such reads are brief; one killed a paid GRPO run (2026-11-23) before this retry existed.
+    for wait in (0.05, 0.1, 0.2, 0.5, 1, 2, 4):
+        try:
+            return temporary.replace(path)
+        except PermissionError:
+            time.sleep(wait)
     temporary.replace(path)
 
 

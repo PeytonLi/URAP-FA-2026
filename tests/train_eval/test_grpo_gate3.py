@@ -106,6 +106,21 @@ class VerdictTests(unittest.TestCase):
         self.assertFalse(gt.short_verdict({0: {"composite": 0.55}}, 100, None)["gate3_passed"])  # no later probe
 
 
+class ReceiptTests(unittest.TestCase):
+    def test_saving_a_receipt_waits_out_a_brief_reader(self):
+        """A status script reading launch.json made os.replace fail on Windows and killed Gate 4 (2026-11-23)."""
+        import json
+        import tempfile
+        import threading
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "launch.json"
+            study.save_json(path, {"step": 1})
+            reader = open(path, encoding="utf-8")
+            threading.Timer(0.3, reader.close).start()
+            study.save_json(path, {"step": 2})
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), {"step": 2})
+
+
 class Gate4Tests(unittest.TestCase):
     def test_checkpoint_choice_takes_the_best_composite_and_rolls_back_on_a_stop(self):
         probes = {0: {"composite": 0.49}, 100: {"composite": 0.62}, 150: {"composite": 0.66},
