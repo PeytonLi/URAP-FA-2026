@@ -4,7 +4,7 @@
 2026-11-20, rebuilt 2026-11-21:** 0a and 0b passed; the two-rater label check (0c) was dropped (D8).
 Expression labels are the average of three classifiers, checked against one rater's labels (D9).
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
-after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 code is written and rehearsed on CPU (`grpo_train.py`); not launched.**
+after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11.
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -634,9 +634,22 @@ in any decision.
   pod installs matplotlib and certifi and pins transformers 5.14.0 / peft 0.21.0, with a test that the
   install list covers every load-time import.
 
-V4 ORPO cost $2.90 for 4.3 h on an A40. GRPO adds generation (64 short answers per step), so expect
-several times that; Gate 2's s/step gives the real number. Use the RunPod launcher's
-`--spend-ceiling-usd` guard.
+**Gate 2 results (2026-11-22, A40 at $0.59/h; two pods, about $0.60 in all).** Files:
+`results/v5/gate2/summary.json`, `log_history.jsonl`, `tripwire.jsonl`.
+- **First pod: out of memory** in step 1. TRL generates a whole step's 64 answers in one call, and the
+  prefill of 64 image prompts overflowed 44 GB. Fix: `steps_per_generation=2` (16 answers, 2 groups per
+  call; still 64 answers per optimizer step) and `expandable_segments`. The step-0 tripwire had finished.
+- **Second pod: passed every rule.** 20/20 steps; `kl` 0.0 at step 1 (reference is V4), mean 0.0009,
+  max 0.0016; mean IAT reward 0.630 (per step 0.49–0.73); mean `frac_reward_zero_std` 0.23 (0–0.63).
+  No answer hit the 96-token cap; mean length 10 tokens. Comparison reward 0.93 when comparison rows
+  were drawn, so most zero-std groups are likely comparison items all answered right (T2 gives little
+  signal, as Gate 1 suggested).
+- **Cost numbers:** 117.5 s/step (93–134), peak memory 33.0 GB. The pod took 50 min in all, so setup
+  plus the step-0 tripwire (TextVQA train, 500 items: 68.96%) is about 10 min. Projected on an A40:
+  100 steps ≈ 3.4 h ≈ $2.00 per LR (Gate 3, $6 for all three LRs); 300 steps ≈ 10 h ≈ $6.10 (Gate 4),
+  plus three tripwires and checkpoints.
+
+V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceiling-usd` guard.
 
 ---
 
@@ -687,7 +700,7 @@ several times that; Gate 2's s/step gives the real number. Use the RunPod launch
 | `scripts/train_eval/grpo_label_audit.py` | **done** | labeling page; `compare` scores each labeler against rater labels (D9); two-rater `score` unused (D8) |
 | `scripts/train_eval/grpo_probe.py` | **Gate 1 done**; §9 dev probe and TextVQA-train tripwire later | merge, merge check, IAT-12 sanity, variance probe, comparison probe; `merge-check` (D11 rerun); `dry-run` checks inputs and scoring on CPU |
 | `scripts/analysis/v5_gap_equivalence.py` | new | S1/S1b/S2: pooled gap with faces × prompts bootstrap, per-prompt "clearly beyond ±5" check |
-| `scripts/train_eval/grpo_train.py` | **Gate 2 written** (`smoke`, `dry-run`) | TRL `GRPOTrainer` with the §7 config on merged V4 + new LoRA; TextVQA-train tripwire. No zero-std filter (Gate 1). §9 dev probe, checkpoints and the 300-step run come with Gate 3 |
+| `scripts/train_eval/grpo_train.py` | **Gate 2 passed** (`smoke`, `dry-run`) | TRL `GRPOTrainer` with the §7 config on merged V4 + new LoRA; TextVQA-train tripwire. No zero-std filter (Gate 1). §9 dev probe, checkpoints and the 300-step run come with Gate 3 |
 | `scripts/train_eval/runpod_grpo.py`, `remote_grpo.py` | **Gate 1 done; Gate 2 stage wired** | the `runpod_textvqa.py` owned-pod flow (budget, watchdog, snapshots, verified recovery and deletion). Uploads only the faces the action reads: the 89 probe faces (Gate 1) or the 1,898 training faces (`--probe-action smoke`). `package-only` builds the bundle without spending |
 | `tests/train_eval/test_grpo_gate0.py` | **done** | wordings, rewards, data rules, model class orders, audit scoring (11 tests) |
 | `tests/train_eval/test_grpo_gate2.py` | **done** | Gate 2 pass rules; training rows race-blind, prompts as TRL expects |

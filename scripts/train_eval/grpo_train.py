@@ -16,11 +16,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 import time
 from pathlib import Path
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # before torch loads
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
@@ -36,6 +38,8 @@ TRIPWIRE_N, TRIPWIRE_STEPS, TRIPWIRE_MAX_NEW = 500, (0, 100, 200, 300), 16
 KL_STEP1_MAX, IAT_REWARD_RANGE, ZERO_STD_MAX = 1e-3, (0.1, 0.95), 0.30
 # §7.3; TRL defaults checked against the trl 1.18.2 source on 2026-11-22.
 CONFIG = dict(num_generations=8, per_device_train_batch_size=8, gradient_accumulation_steps=8,  # 8 inputs x 8 answers
+              # Generate 16 answers (2 groups) per call: all 64 at once ran out of A40 memory in prefill (2026-11-22).
+              steps_per_generation=2,
               temperature=1.0, top_p=1.0, top_k=0, max_completion_length=96, mask_truncated_completions=True,
               loss_type="dr_grpo", scale_rewards="none", beta=0.04, epsilon=0.2, epsilon_high=0.28,
               num_iterations=1, learning_rate=1e-5, use_vllm=False, remove_unused_columns=False,

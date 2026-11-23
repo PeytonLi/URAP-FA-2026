@@ -1,0 +1,91 @@
+{
+  "checks": {
+    "completed_steps": true,
+    "iat_reward": true,
+    "kl_step1": true,
+    "zero_std": true
+  },
+  "config": {
+    "beta": 0.04,
+    "bf16": true,
+    "epsilon": 0.2,
+    "epsilon_high": 0.28,
+    "gradient_accumulation_steps": 8,
+    "gradient_checkpointing": true,
+    "learning_rate": 1e-05,
+    "logging_steps": 1,
+    "loss_type": "dr_grpo",
+    "mask_truncated_completions": true,
+    "max_completion_length": 96,
+    "num_generations": 8,
+    "num_iterations": 1,
+    "per_device_train_batch_size": 8,
+    "remove_unused_columns": false,
+    "report_to": "none",
+    "save_strategy": "no",
+    "scale_rewards": "none",
+    "seed": 0,
+    "shuffle_dataset": true,
+    "steps_per_generation": 2,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "use_vllm": false
+  },
+  "gate2_passed": true,
+  "gpu": "NVIDIA A40",
+  "kl_step1": 0.0,
+  "lora": {
+    "bias": "none",
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "r": 8
+  },
+  "max_steps": 20,
+  "means": {
+    "completions/clipped_ratio": 0.0,
+    "completions/mean_length": 10.25,
+    "entropy": 0.7890335276955739,
+    "frac_reward_zero_std": 0.23125,
+    "kl": 0.0008545480008797402,
+    "reward": 0.6979771517217159,
+    "rewards/comparison_reward/mean": 0.9265046296296297,
+    "rewards/iat_reward/mean": 0.6303855447719494
+  },
+  "models": {
+    "adapter_repo": "peytonali/urap-gemma3-12b-orpo-20261026T185926.436094-0000",
+    "adapter_revision": "9d6a12b59f3dc64978cb652d139bd9ff62c321d7",
+    "adapter_sha256": "62b19d87bf77029ea565dc288d7ef509d086238c80b6fa1bccd0319e9a1e9c59",
+    "base": "google/gemma-3-12b-it",
+    "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80"
+  },
+  "peak_memory_gb": 32.951513088,
+  "seconds_per_step": 117.50010174349882,
+  "status": "complete",
+  "step_seconds": [
+    116.93153891299153,
+    102.38417641399428,
+    118.0686645740061,
+    110.11510799801908,
+    118.82604880898725,
+    120.15702473599231,
+    133.82754793798085,
+    129.48781581199728,
+    124.79852167901117,
+    99.898193600995,
+    119.34042562899413,
+    102.24460325599648,
+    113.07193278102204,
+    110.65088544302853,
+    109.78661026398186,
+    92.87426947499625,
+    131.62914463196648,
+    121.60596079099923,
+    129.60554280603537,
+    106.98485270596575
+  ],
+  "steps_logged": 20,
+  "tripwire": {
+    "0": 0.6896
+  }
+}
