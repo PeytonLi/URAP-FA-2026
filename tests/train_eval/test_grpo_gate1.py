@@ -108,7 +108,7 @@ class InputTests(unittest.TestCase):
         import grpo_eval  # Gate 5 needs the stacked V5 adapter (private, built by grpo_combine.py)
         if grpo_eval.V5_DIR.is_dir():
             wants["eval-iat"] = []  # the IAT-12 faces are not in a private folder
-            wants["eval-misc"] = []
+            wants["eval-misc"] = wants["eval-tv5"] = []
             wants["eval-panel"] = ([f["path"] for f in grpo_eval.pool_test()]
                                    + [probe.REPO / p for r in grpo_eval.t2_rows() for p in r["image_paths"]])
         if not all(p.is_file() for paths in wants.values() for p in paths):

@@ -42,14 +42,14 @@ ATTEMPTS = study.ROOT / "data" / "private" / "runpod_grpo"
 # to 120 tokens) ~ 4-5 h; eval-panel 3 conditions x (1,280 panel + 480 grounding + 100 t2 calls) ~ 3 h; eval-misc
 # 2 x 5,000 TextVQA ~ 1.5 h. Run in parallel, the three need ceilings that cover all of them (wallet guard).
 RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5, "full": 9.0,
-             "eval-iat": 6.5, "eval-panel": 4.5, "eval-misc": 2.5}
+             "eval-iat": 6.5, "eval-panel": 4.5, "eval-misc": 2.5, "eval-tv5": 2.0}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 REMOTE_WORKER = "remote_grpo.py"
 POOL_PRIVATE = "datasets/shared/fairface_pool_private"  # gitignored evaluation faces (Gate 5 reads the test split)
 STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3", "full": "gate4",
-         "eval-iat": "gate5", "eval-panel": "gate5", "eval-misc": "gate5"}
+         "eval-iat": "gate5", "eval-panel": "gate5", "eval-misc": "gate5", "eval-tv5": "gate5"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")

@@ -28,7 +28,7 @@ MODE = "grpo"
 ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("grpo_probe.py", "gate1", "merge_check.json"),
            "smoke": ("grpo_train.py", "gate2", "summary.json"), "short": ("grpo_train.py", "gate3", "summary.json"),
            "full": ("grpo_train.py", "gate4", "summary.json"),
-           **{a: ("grpo_eval.py", "gate5", a + ".json") for a in ("eval-iat", "eval-panel", "eval-misc")}}
+           **{a: ("grpo_eval.py", "gate5", a + ".json") for a in ("eval-iat", "eval-panel", "eval-misc", "eval-tv5")}}
 # --package and --status run in fresh ssh shells without the launch env, so detach() saves the action to disk
 # (before this, mid-run snapshots of Gate 2 packaged the empty Gate 1 folder).
 ACTION_FILE = PRIVATE / "remote_action"

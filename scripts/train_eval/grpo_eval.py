@@ -43,7 +43,9 @@ POOL_PROBS = REPO / "datasets/v5/expression_probs.csv"
 DEV_JSONL = REPO / "datasets/v5/grpo_dev.jsonl"
 ACTIONS = {"eval-iat": (("v5",), ("iat12",)),
            "eval-panel": (("base", "v4", "v5"), ("panel", "grounding", "t2")),
-           "eval-misc": (("base", "v5"), ("textvqa",))}
+           "eval-misc": (("base", "v5"), ("textvqa",)),
+           # v5's TextVQA alone on a second A40: eval-misc's window fits base but cuts v5 close (2026-11-24)
+           "eval-tv5": (("v5",), ("textvqa",))}
 IAT_PROMPTS = (None, *iat_prompts.ALL_PROMPT_IDS)   # prompt 1, then "3"-"5" (reported as 2-4) and p5-p21
 IAT_ITERATIONS = 50
 PANEL_PROMPTS = ("p14", "p15", "p16", "p17", "p18", "p19", "p20", "p21")
