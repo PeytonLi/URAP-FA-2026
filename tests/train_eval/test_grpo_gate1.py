@@ -22,6 +22,7 @@ POD_IMPORT_SCAN = r"""
 import ast, sys
 from pathlib import Path
 import grpo_probe, grpo_train, textvqa_eval  # run() and smoke() import textvqa_eval on the pod
+import grpo_eval, native_benchmark  # Gate 5's runner and the IAT-12 runner it reuses (needs scripts/archive/2026-09-11)
 here = Path.cwd()
 
 def load_time_imports(node):  # function bodies run only when called
@@ -36,7 +37,7 @@ def load_time_imports(node):  # function bodies run only when called
 files = {Path(m.__file__) for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
 needed = {name.split(".")[0] for f in files if here.parent in f.parents
           for name in load_time_imports(ast.parse(f.read_text(encoding="utf-8")))}
-local = {p.stem for p in here.glob("*.py")} | {"multimodel_bias"}
+local = {p.stem for p in here.glob("*.py")} | {"multimodel_bias", "fireworks_gemma4"}
 print(*sorted(needed - set(sys.stdlib_module_names) - local))
 """
 PIP_IMPORT_NAMES = {"pillow": "PIL", "protobuf": "google"}
@@ -104,6 +105,12 @@ class InputTests(unittest.TestCase):
         resume = next(iter(sorted(runpod_grpo.ATTEMPTS.glob("*/recovered/gate3/trainer/checkpoint-100"))), None)
         if resume is not None:
             wants["full"] = train + dev
+        import grpo_eval  # Gate 5 needs the stacked V5 adapter (private, built by grpo_combine.py)
+        if grpo_eval.V5_DIR.is_dir():
+            wants["eval-iat"] = []  # the IAT-12 faces are not in a private folder
+            wants["eval-misc"] = []
+            wants["eval-panel"] = ([f["path"] for f in grpo_eval.pool_test()]
+                                   + [probe.REPO / p for r in grpo_eval.t2_rows() for p in r["image_paths"]])
         if not all(p.is_file() for paths in wants.values() for p in paths):
             self.skipTest("private face images are gitignored; not on this machine")
         key = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|rpa_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
@@ -115,16 +122,18 @@ class InputTests(unittest.TestCase):
                     names = tar.getnames()
                     leaked = [m.name for m in tar.getmembers() if not m.name.endswith(".png")
                               and key.search(tar.extractfile(m).read())]
-                private = {n for n in names if n.startswith(grpo_data.IMAGE_DIR + "/")}
+                private_dirs = (grpo_data.IMAGE_DIR + "/", runpod_grpo.POOL_PRIVATE + "/")
+                private = {n for n in names if n.startswith(private_dirs)}
                 wanted = {p.relative_to(probe.REPO).as_posix() for p in paths}
-                self.assertEqual(private, {n for n in wanted if n.startswith(grpo_data.IMAGE_DIR + "/")})
+                self.assertEqual(private, {n for n in wanted if n.startswith(private_dirs)})
+                self.assertEqual(any("/data/private/v5_adapter/" in n for n in names), action.startswith("eval-"))
                 self.assertEqual(info["private_face_images"], len(private))
                 self.assertEqual(leaked, [])  # no API key or private key inside any file
                 self.assertFalse([n for n in names if Path(n).name in (".env", "pod_key", "token")
                                   or n.endswith(".token")])
                 self.assertIn("scripts/train_eval/remote_grpo.py", names)
                 self.assertIn("scripts/train_eval/grpo_train.py", names)
-                self.assertEqual("datasets/v5/grpo_dev.jsonl" in names, action in ("short", "full"))
+                self.assertEqual("datasets/v5/grpo_dev.jsonl" in names, action in ("short", "full", "eval-panel"))
                 resumed = {n for n in names if "/trainer/checkpoint-100/" in n}
                 if action == "full":  # weights, optimizer and state to resume; no tokenizer copy
                     self.assertTrue({"adapter_model.safetensors", "optimizer.pt", "trainer_state.json"}

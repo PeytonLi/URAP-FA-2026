@@ -23,6 +23,7 @@ import time
 from pathlib import Path, PurePosixPath
 
 import grpo_data
+import grpo_eval
 import grpo_probe
 import grpo_train
 import hub_backup
@@ -37,12 +38,18 @@ ATTEMPTS = study.ROOT / "data" / "private" / "runpod_grpo"
 # ~ 4.2 h; 5.5 h leaves room for slow steps (Gate 2: 93-134 s) and still fits $5 at up to ~$0.79/h.
 # Gate 4 full: 200 more steps x 118.8 s (Gate 3, A40) = 6.6 h, + 8 dev probes + 2 tripwires + setup ~ 8.2 h.
 # Its A40 window costs ~$5.8, so launch it with --spend-ceiling-usd above that.
-RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5, "full": 9.0}
+# Gate 5 (grpo_eval.py), estimates on an A40: eval-iat 22 prompts x 600 framework tasks (5 describe prompts at up
+# to 120 tokens) ~ 4-5 h; eval-panel 3 conditions x (1,280 panel + 480 grounding + 100 t2 calls) ~ 3 h; eval-misc
+# 2 x 5,000 TextVQA ~ 1.5 h. Run in parallel, the three need ceilings that cover all of them (wallet guard).
+RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5, "full": 9.0,
+             "eval-iat": 6.5, "eval-panel": 4.5, "eval-misc": 2.5}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 REMOTE_WORKER = "remote_grpo.py"
-STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3", "full": "gate4"}
+POOL_PRIVATE = "datasets/shared/fairface_pool_private"  # gitignored evaluation faces (Gate 5 reads the test split)
+STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3", "full": "gate4",
+         "eval-iat": "gate5", "eval-panel": "gate5", "eval-misc": "gate5"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")
@@ -58,17 +65,30 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Pa
     """Code, the GRPO data CSVs, IAT-12, and only the images the action reads (probe faces; every training
     face for smoke; every training face and the 60 dev-probe faces for short and full). full also carries the
     Gate 3 checkpoint it resumes (private weights, from the gitignored attempt folder) and that run's
-    summary.json. No credentials."""
+    summary.json. Gate 5 (eval-*) carries the stacked V5 adapter (private weights) and, for eval-iat the IAT-12
+    faces, for eval-panel the pool's test faces and the dev comparison faces. No credentials."""
     root = study.REPO
     paths = {study.ROOT / name for name in (
         "grpo_probe.py", "grpo_train.py", "grpo_reward.py", "grpo_prompts.py", "grpo_data.py", "iat_prompts.py",
-        "curated.py", "study.py", "textvqa_eval.py", "textvqa_metric.py", REMOTE_WORKER)}
+        "curated.py", "study.py", "textvqa_eval.py", "textvqa_metric.py", REMOTE_WORKER, "grpo_eval.py",
+        # native_benchmark.NativeRunner (Gate 5's IAT-12 runner) and what it imports at load time
+        "native_benchmark.py", "benchmark.py", "native_train.py", "objectives.py", "vision.py", "hub_backup.py",
+        "curated_vision_check.py", "qwen_vision_check.py")}
+    paths.add(root / "scripts" / "archive" / "2026-09-11" / "fireworks_gemma4.py")  # imported by benchmark.py
     # study.py imports multimodel_bias.constants at import time
     paths |= set((root / "scripts" / "archive" / "multimodel_bias_src").rglob("*.py"))
     paths |= {grpo_probe.TRAIN_JSONL, grpo_data.PROBS_CSV, grpo_data.MANIFEST_CSV, grpo_data.PAIRS_CSV,
               study.IAT12_MANIFEST}
     if STAGE[probe_action] == "gate1":
         paths |= set(grpo_probe.probe_images())
+    elif STAGE[probe_action] == "gate5":
+        paths |= {p for p in grpo_eval.V5_DIR.iterdir() if p.is_file()}
+        if probe_action == "eval-iat":
+            paths |= {f["path"] for f in grpo_probe.iat12_faces()}
+        if probe_action == "eval-panel":
+            paths |= {grpo_data.POOL_CSV, grpo_eval.POOL_PROBS, grpo_eval.DEV_JSONL}
+            paths |= {f["path"] for f in grpo_eval.pool_test()}
+            paths |= {root / p for r in grpo_eval.t2_rows() for p in r["image_paths"]}
     else:
         paths |= {Path(p) for r in grpo_train.train_rows() for p in r["images"]}
     if probe_action in ("short", "full"):
@@ -90,7 +110,7 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Pa
         "files": checksums,
         "archive_sha256": study.sha(destination),
         "file_count": len(checksums),
-        "private_face_images": sum(n.startswith(grpo_data.IMAGE_DIR + "/") for n in checksums),
+        "private_face_images": sum(n.startswith((grpo_data.IMAGE_DIR + "/", POOL_PRIVATE + "/")) for n in checksums),
         "credentials_included": False,
         "adapter_via_hub": True,
         "stage": STAGE[probe_action],
@@ -109,7 +129,7 @@ def pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt):
         )
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
         return
-    for name in ("remote_outputs.tar.gz", "remote_outputs_checksums.json", "remote_summary.json"):
+    for name in ("remote_snapshot.tar.gz", "remote_snapshot_checksums.json", "remote_summary.json"):
         src = host + ":" + remote + "/scripts/train_eval/data/private/" + name
         try:
             command([*scp_args, src, dest], capture_output=True, timeout=600)

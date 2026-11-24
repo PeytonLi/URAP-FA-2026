@@ -202,7 +202,7 @@ def run(model_name, method, image_dir, max_seconds, checkpoint=None, development
         display_name=benchmark.MODELS[model_name][1] + " (native " + method + ")",
         base_model=settings["model"] + "@" + settings["revision"]), provider_endpoint="prime/native-transformers")
     config = benchmark.fw.run_config(1)
-        stimuli = development_stimuli(dataset_config) if development else benchmark.fw.load_stimuli(
+    stimuli = development_stimuli(dataset_config) if development else benchmark.fw.load_stimuli(
         study.IAT12_MANIFEST, image_dir=image_dir)
     if development:
         config = replace(config, benchmark_version="iat-development-v3-12x50")

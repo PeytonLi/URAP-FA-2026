@@ -338,6 +338,9 @@ def train(action: str, max_seconds: float, learning_rate: float = CONFIG["learni
 
     class Watch(TrainerCallback):
         def on_train_begin(self, args, state, control, model=None, **_):
+            # A resume restores the checkpoint's save interval (Gate 3's 100), which made Gate 4 save only at
+            # 200 and 300 (2026-11-23); this run's own interval applies.
+            state.save_steps = args.save_steps
             check(model, 0, state.log_history)
             self.t = time.monotonic()
 

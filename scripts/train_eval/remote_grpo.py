@@ -27,7 +27,8 @@ MODE = "grpo"
 # action -> (script, results/v5 folder, the result file that marks it complete)
 ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("grpo_probe.py", "gate1", "merge_check.json"),
            "smoke": ("grpo_train.py", "gate2", "summary.json"), "short": ("grpo_train.py", "gate3", "summary.json"),
-           "full": ("grpo_train.py", "gate4", "summary.json")}
+           "full": ("grpo_train.py", "gate4", "summary.json"),
+           **{a: ("grpo_eval.py", "gate5", a + ".json") for a in ("eval-iat", "eval-panel", "eval-misc")}}
 # --package and --status run in fresh ssh shells without the launch env, so detach() saves the action to disk
 # (before this, mid-run snapshots of Gate 2 packaged the empty Gate 1 folder).
 ACTION_FILE = PRIVATE / "remote_action"
@@ -121,11 +122,14 @@ def hub_login_from_path() -> None:
 
 def package_outputs(require_complete: bool = True, light: bool = False) -> dict:
     """light (mid-run snapshots): leave out trainer/ checkpoints, which would otherwise be re-sent every 10 min.
+    Snapshots use their own staging folder and file names: sharing them with the final package let a snapshot
+    delete files the worker was archiving (Gate 4, 2026-11-23).
     Checkpoints never carry their tokenizer.json copy (33 MB, the base model's; resuming does not need it)."""
     summary = OUT_ROOT / RESULT
     if require_complete and not summary.is_file():
         raise FileNotFoundError(ACTION + " result missing; refusing empty package")
-    staging = PRIVATE / "package_staging"
+    tag = "snapshot" if light else "outputs"
+    staging = PRIVATE / ("snapshot_staging" if light else "package_staging")
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
@@ -145,12 +149,12 @@ def package_outputs(require_complete: bool = True, light: bool = False) -> dict:
         files[rel] = sha(dest)
     if not files:
         raise FileNotFoundError("Nothing to package from the GRPO worker")
-    archive = PRIVATE / "remote_outputs.tar.gz"
+    archive = PRIVATE / f"remote_{tag}.tar.gz"
     with tarfile.open(archive, "w:gz") as tar:
         for rel in sorted(files):
             tar.add(staging / rel, arcname=rel)
     payload = {"files": files, "archive_sha256": sha(archive), "summary": summary.is_file()}
-    save_json(PRIVATE / "remote_outputs_checksums.json", payload)
+    save_json(PRIVATE / f"remote_{tag}_checksums.json", payload)
     return payload
 
 

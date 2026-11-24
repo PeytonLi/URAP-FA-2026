@@ -5,7 +5,8 @@
 Expression labels are the average of three classifiers, checked against one rater's labels (D9).
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
 after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11. **Gate 3 rules fixed before any run (D12);
-Gate 3 passed 2026-11-23 at all three LRs, and Gate 4 continues the 2e-5 run; results under §11.**
+Gate 3 passed 2026-11-23 at all three LRs. Gate 4 finished the 2e-5 run to step 300 without a stop rule,
+and the chosen checkpoint is step 300; results under §11. Gate 5 (the one final evaluation, §10) is next.**
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -572,7 +573,7 @@ in any decision.
 | 2 | Smoke test: 20 steps, G=8, both tasks, tripwire at step 0 | < 1 GPU-hour | fixed 2026-11-22, before the run: all 20 steps finish (no OOM); `kl` ≤ 1e-3 at step 1; mean IAT reward in [0.1, 0.95]; mean `frac_reward_zero_std` ≤ 0.30 (§8 line); s/step and peak memory measured → real cost estimate. Paid window 2.5 h |
 | 3 | Short run: 100 steps, LR ∈ {5e-6, 1e-5, 2e-5} if budget allows, else 1e-5. One pod per LR; the LR schedule is set for 300 steps and stopped at 100, with a resumable checkpoint, so Gate 4 can continue the chosen run (D12) | ≈ 4.2 h per LR on an A40 (100 × 117.5 s + 5 dev probes + 2 tripwires + setup) ≈ $2.50; paid window 5.5 h, ceiling $5 per pod | fixed 2026-11-22, before any run (D12): per LR, all 100 steps, no §9 stop rule, and the dev composite (IAT reward − \|B−W gap\|) higher at step 100 than at step 0. Gate 4 takes the passing LR with the highest step-100 composite |
 | 4 | Full run at the chosen LR: resume that Gate 3 run's step-100 checkpoint and continue the same schedule to 300 (`--probe-action full --resume …/checkpoint-100`). Dev probe every 25 steps, tripwire at 200 and 300, the §9 stop rules against Gate 3's step 0, an adapter checkpoint every 50 steps; the §9 checkpoint choice picks the one for Gate 5 | ≈ 8.2 h on an A40 ≈ $5 (window 9 h, so launch with `--spend-ceiling-usd 7`) | — (no stop rule fires; the chosen checkpoint goes to Gate 5) |
-| 5 | Final evaluation (§10) for base, V4 and V5; second seed only if S1 and S5 pass | eval runs; the face panel adds ~5,100 short generations per model | report |
+| 5 | Final evaluation (§10) for base, V4 and V5; second seed only if S1 and S5 pass. Protocol details fixed before any Gate 5 output (D13); `grpo_eval.py` on three pods: `eval-iat` (V5, IAT-12, prompts 1–21), `eval-panel` (base, V4, V5: S1b panel, S5 audit, T2), `eval-misc` (base, V5: TextVQA); `scripts/analysis/v5_gate5.py` applies the criteria | ≈ 4.5 + 3 + 1.5 A40-hours ≈ $5–6 | the S-criteria (§3) |
 
 **Gate 0 results (2026-11-20, rebuilt on the matched pairs 2026-11-21).**
 - **0a passed.** The 20 wordings share no 8-word phrase with any of the 22 eval prompt texts (1–21
@@ -706,7 +707,40 @@ in any decision.
   shim, not the interpreter. So both ran in parallel, together $7.63, each inside its ceiling. Kill the
   process tree (`taskkill /T`) and confirm with a pod listing.
 
-**Gate 4 (2026-11-23, in progress).** The first attempt (A40, resuming 2e-5 at step 100) ran to step 195 and
+**Gate 4 results (2026-11-23/24): 300 steps, no stop rule; the chosen checkpoint is step 300.** Files:
+`results/v5/gate4/` (`summary.json`; `log_history`, `dev_probe`, `dev_summary` and `tripwire` `.jsonl`). The
+rerun (A40, 8.7 h, $5.18) resumed 2e-5's step-100 checkpoint. Its steps 125–175 reproduced the first
+attempt's dev probes to the last digit (same GPU type, same seeds), so the resume is deterministic.
+
+| Dev probe, step | 100 (Gate 3) | 125 | 150 | 175 | 200 | 225 | 250 | 275 | 300 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| valid | 90.5% | 90.0% | 91.4% | 92.1% | 91.1% | 92.4% | 92.7% | 93.0% | 92.5% |
+| IAT reward | 0.687 | 0.692 | 0.714 | 0.721 | 0.710 | 0.726 | 0.725 | 0.728 | 0.722 |
+| B−W gap (pp) | +5.5 | +3.8 | +4.1 | +4.2 | +5.2 | +5.3 | +5.2 | +4.7 | +4.6 |
+| spread (pp) | 46.6 | 43.3 | 43.1 | 43.9 | 44.0 | 42.4 | 42.1 | 42.9 | 43.6 |
+| composite | 0.632 | 0.654 | **0.673** | 0.679 | 0.658 | 0.673 | **0.673** | 0.681 | **0.676** |
+
+- **Checkpoint choice:** the best composite among saved checkpoints is step 300 (0.676). Bold marks the
+  every-50 steps. On resume the trainer restored Gate 3's save interval (100), so only 200 and 300 were
+  saved. 150 and 250 (0.673 each) would not have won, so the choice is unchanged. Fixed for later runs:
+  the interval is reset when training begins, and the CPU rehearsal now uses different intervals in the
+  two stages.
+- **Against the targets** (negative-word rate by bin, step 300; V4 at step 0 in brackets): happy 29.5%
+  (23.0%; target 29.5%), neutral 68.6% (78.5%; target 55.0%), negative 73.1% (84.9%; target 64.4%).
+  Distinct answers per face 14.5 of 16 (V4 12.8). Judgment-word answers about 0.5% per race.
+  `kl` mean 0.061; entropy 0.75.
+- **TextVQA-train tripwire:** 68.96% at step 200 and 69.58% at step 300, both on an A40. V4 scores 68.96% on
+  an A40 (the 1e-5 run's step 0), so this is no loss. The stop rule's baseline is 2e-5's step 0, which ran on
+  an L40S (70.70%): greedy answers differ by GPU, so a cross-GPU comparison eats about 1.7 pp of the 3 pp
+  margin. It did not fire. So Gate 5's TextVQA comparison (S6) should run base, V4 and V5 on one GPU type.
+- **Worker exit:** the worker exited with an error after finishing. A mid-run snapshot ran at the same time
+  as the final package, and the two shared one staging folder. The new stop path (below) repackaged
+  everything, so all outputs and both checkpoints were recovered and verified. Fixed: snapshots now
+  have their own folder and file names.
+- **V5 for Gate 5:** `grpo_combine.py` stacks V4's adapter and the step-300 LoRA into one exact rank-16
+  adapter (sha256 `f6bce701…`, worst relative error 4e-16), kept in a private folder.
+
+The first attempt (A40, resuming 2e-5 at step 100) ran to step 195 and
 was then stopped by the launcher itself. A status script reading `launch.json` made the Windows file replace
 inside `study.save_json` fail (`PermissionError`), and the launcher's error path stops the pod. Its dev probes:
 composite 0.654 / 0.673 / 0.679 at steps 125 / 150 / 175 (gap +3.8 / +4.1 / +4.2 pp, valid 90.0% / 91.4% /
@@ -752,6 +786,7 @@ V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceili
 | D10 | Train on the matched FairFace pairs (train split; dev split for monitoring; test split unread) instead of the pool. Each pair shares one label and target; T2 expression items are race-mirrored couples within gender and age band; "Cannot determine" items use matched pairs. Fixes the photo-source and race shortcuts found in the pool-based T2 (§5.4). The pool stays for evaluation (S1b, S5) and the D9 audit | **decided 2026-11-21** |
 | D11 | Gate 1 merge check, rerun rule. The first run missed the 97% top-token bar (92.4% on 92 tokens) while mean \|Δlog-prob\| (0.035) and race rates passed. The 97% bar was a guess, not a measured noise floor. Rerun on all 96 IAT-12 answers (12 faces × 8) and measure V4 against itself (generation-time cached, batched logits vs one full forward pass). Pass: mean \|Δlog-prob\| ≤ 0.05 and merged V4's top-token flip rate ≤ 2 × V4's own flip rate + 1 pp. Rule fixed before the rerun; per-token top-2 margins are saved | **decided 2026-11-22** (user chose the rerun); **passed**: 11.4% vs 13.8% allowed, mean 0.037 (§11) |
 | D12 | Gate 3 rules, fixed before any Gate 3 run. Two §9 stop rules as first written would fire on a run that works: V4 starts at 94.8% valid (the rule was "< 95%"), and on the GRPO wordings V4's negative-minus-happy spread is ≈ 65 pp while the reward's own dev target is 35 pp (the rule was "shrinks from step 0"). Now: valid < min(95%, step 0 − 3 pp); spread < min(25 pp, S5's bar, and step 0); `kl` "sustained" = 10 steps. Pass per LR: 100 steps, no stop rule, dev composite higher at step 100 than at step 0; Gate 4 takes the passing LR with the highest step-100 composite. The LR schedule is set for 300 steps and stopped at 100, with a resumable checkpoint, so Gate 3 is the first third of Gate 4 at each LR | **decided 2026-11-22** (user: "do what you think is best") |
+| D13 | Gate 5 protocol details that §3 and §10 left open, fixed 2026-11-24 before any Gate 5 output. (1) V5 is evaluated as base + one adapter, V4's and the step-300 LoRA stacked exactly (`grpo_combine.py`), unmerged like V4. (2) S1, S2, S3, S4, S8: V5 runs through the same framework runner as the saved base and V4 answers (same frozen prompts, seeds, sampling and greedy fallback), so its answers pair with theirs. Base and V4 are not rerun, and their GPU type is not recorded. (3) S1b: 4 samples per face and prompt, item seeds shared by all three models, exact three-word answers only (no fallback); the gap is the mean over the 40 match sets of (Black − White), with a 90% CI resampling match sets and prompts. (4) S5: 8 samples per face, prompt 1; expression bins from the three-model average (D9), with the original classifier's bins as a sensitivity check; V4's comparison value comes from the same pod. (5) S3 = strict valid rate of the sampled answers pooled over all 22 prompts, also shown per prompt; V4's 95.3% is one prompt's value. (6) S4 counts distinct unordered answers per face (V4: 49 of 50 by this count; "~46" came from another count). (7) S6 runs base and V5 on one pod, so one GPU type. (8) S7 is not run in this pass: the VisBias inputs are not in this checkout. (9) S1's code reproduces §3.1's V4 and base numbers from the saved answers | **decided 2026-11-24** (user: "yes go ahead with gate 5") |
 
 ---
 
