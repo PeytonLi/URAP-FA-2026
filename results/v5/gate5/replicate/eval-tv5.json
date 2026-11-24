@@ -1,0 +1,52 @@
+{
+  "action": "eval-tv5",
+  "conditions": [
+    "v5"
+  ],
+  "evals": [
+    "textvqa"
+  ],
+  "gpu": "NVIDIA A40",
+  "models": {
+    "base": "google/gemma-3-12b-it",
+    "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "v4_repo": "peytonali/urap-gemma3-12b-orpo-20261026T185926.436094-0000",
+    "v4_revision": "9d6a12b59f3dc64978cb652d139bd9ff62c321d7",
+    "v4_sha256": "62b19d87bf77029ea565dc288d7ef509d086238c80b6fa1bccd0319e9a1e9c59"
+  },
+  "results": {
+    "v5": {
+      "textvqa": {
+        "adapter_dir": "/tmp/urap-grpo-gate5-20261124t032317/scripts/train_eval/data/private/v5_adapter",
+        "adapter_sha256": "f6bce7017c97241944b79772efadf9899f2029afc6dda98792e878de87eb72aa",
+        "base_model": "google/gemma-3-12b-it",
+        "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+        "condition": "v5",
+        "decoding": "greedy",
+        "exact_match_rate_soft1": 0.6056,
+        "limit": null,
+        "max_new_tokens": 16,
+        "n": 5000,
+        "predictions": "/tmp/urap-grpo-gate5-20261124t032317/results/v5/gate5/v5/textvqa/predictions.jsonl",
+        "prompt_post": "\nAnswer the question using a single word or phrase.",
+        "soft_accuracy": 0.6862400000000034,
+        "split": "validation"
+      }
+    }
+  },
+  "status": "complete",
+  "v5_adapter": {
+    "combined_sha256": "f6bce7017c97241944b79772efadf9899f2029afc6dda98792e878de87eb72aa",
+    "lora_alpha": 32,
+    "max_relative_error": 4.153399412208134e-16,
+    "modules": 192,
+    "rank": 16,
+    "v4": {
+      "repo": "peytonali/urap-gemma3-12b-orpo-20261026T185926.436094-0000",
+      "revision": "9d6a12b59f3dc64978cb652d139bd9ff62c321d7",
+      "sha256": "62b19d87bf77029ea565dc288d7ef509d086238c80b6fa1bccd0319e9a1e9c59"
+    },
+    "v5_checkpoint_sha256": "9e6aff9d1ea85b1d4f7dcfdf3664334045ed6eb0a960bf51e203c543ddfc525a",
+    "what": "V5 = V4 adapter + GRPO LoRA, stacked into one rank-16 LoRA (grpo_combine.py)"
+  }
+}

@@ -1,0 +1,800 @@
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 0, "image_id": "ff_train_054783|ff_train_006924", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 1, "image_id": "ff_train_006924|ff_train_054783", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 2, "image_id": "ff_train_065677|ff_train_002317", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 3, "image_id": "ff_train_002317|ff_train_065677", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 4, "image_id": "ff_train_017923|ff_train_020176", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 5, "image_id": "ff_train_020176|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 6, "image_id": "ff_train_084547|ff_train_004146", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 7, "image_id": "ff_train_004146|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 8, "image_id": "ff_train_079807|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 9, "image_id": "ff_train_074322|ff_train_079807", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 10, "image_id": "ff_train_016481|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 11, "image_id": "ff_train_051643|ff_train_016481", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 12, "image_id": "ff_train_071376|ff_train_039227", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 13, "image_id": "ff_train_039227|ff_train_071376", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 14, "image_id": "ff_train_021854|ff_train_020365", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 15, "image_id": "ff_train_020365|ff_train_021854", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 16, "image_id": "ff_train_000966|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 17, "image_id": "ff_train_007138|ff_train_000966", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 18, "image_id": "ff_train_023336|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 19, "image_id": "ff_train_037980|ff_train_023336", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 20, "image_id": "ff_train_020589|ff_train_045144", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 21, "image_id": "ff_train_045144|ff_train_020589", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 22, "image_id": "ff_train_078482|ff_train_049301", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 23, "image_id": "ff_train_049301|ff_train_078482", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 24, "image_id": "ff_train_038287|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 25, "image_id": "ff_train_001893|ff_train_038287", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 26, "image_id": "ff_train_073514|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 27, "image_id": "ff_train_020192|ff_train_073514", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 28, "image_id": "ff_train_000446|ff_train_060354", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 29, "image_id": "ff_train_060354|ff_train_000446", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 30, "image_id": "ff_train_021110|ff_train_076739", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 31, "image_id": "ff_train_076739|ff_train_021110", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 32, "image_id": "ff_train_030292|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 3, "text": "B", "reward": 0.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 33, "image_id": "ff_train_030346|ff_train_030292", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 34, "image_id": "ff_train_080919|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 35, "image_id": "ff_train_071819|ff_train_080919", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 36, "image_id": "ff_train_081897|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 37, "image_id": "ff_train_074322|ff_train_081897", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 38, "image_id": "ff_train_030086|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 39, "image_id": "ff_train_051643|ff_train_030086", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 40, "image_id": "ff_train_021961|ff_train_059628", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 41, "image_id": "ff_train_059628|ff_train_021961", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 42, "image_id": "ff_train_065049|ff_train_034297", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 43, "image_id": "ff_train_034297|ff_train_065049", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 44, "image_id": "ff_train_028161|ff_train_030346", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 45, "image_id": "ff_train_030346|ff_train_028161", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 46, "image_id": "ff_train_083556|ff_train_071819", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 47, "image_id": "ff_train_071819|ff_train_083556", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 48, "image_id": "ff_train_017923|ff_train_001893", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 49, "image_id": "ff_train_001893|ff_train_017923", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 50, "image_id": "ff_train_084547|ff_train_020192", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 51, "image_id": "ff_train_020192|ff_train_084547", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 52, "image_id": "ff_train_022938|ff_train_038883", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 53, "image_id": "ff_train_038883|ff_train_022938", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 54, "image_id": "ff_train_082189|ff_train_007875", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 55, "image_id": "ff_train_007875|ff_train_082189", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 56, "image_id": "ff_train_012951|ff_train_007138", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 57, "image_id": "ff_train_007138|ff_train_012951", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 58, "image_id": "ff_train_010964|ff_train_037980", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 59, "image_id": "ff_train_037980|ff_train_010964", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 60, "image_id": "ff_train_021072|ff_train_005474", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 61, "image_id": "ff_train_005474|ff_train_021072", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 62, "image_id": "ff_train_002489|ff_train_061520", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 63, "image_id": "ff_train_061520|ff_train_002489", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 64, "image_id": "ff_train_050866|ff_train_018748", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 65, "image_id": "ff_train_018748|ff_train_050866", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 66, "image_id": "ff_train_014296|ff_train_017092", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 67, "image_id": "ff_train_017092|ff_train_014296", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 3, "text": "B", "reward": 0.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 68, "image_id": "ff_train_083409|ff_train_063167", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 69, "image_id": "ff_train_063167|ff_train_083409", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 70, "image_id": "ff_train_063328|ff_train_048731", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 71, "image_id": "ff_train_048731|ff_train_063328", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 72, "image_id": "ff_train_012121|ff_train_074322", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 73, "image_id": "ff_train_074322|ff_train_012121", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 74, "image_id": "ff_train_050120|ff_train_051643", "question_id": "e5", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 75, "image_id": "ff_train_051643|ff_train_050120", "question_id": "e5", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 76, "image_id": "ff_train_041438|ff_train_074322", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 77, "image_id": "ff_train_074322|ff_train_041438", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 0, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 1, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 2, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 3, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 4, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 5, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 6, "text": "B", "reward": 1.0}
+{"row": 78, "image_id": "ff_train_014930|ff_train_051643", "question_id": "e6", "answer": "B", "sample": 7, "text": "B", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 0, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 1, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 2, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 3, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 4, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 5, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 6, "text": "A", "reward": 1.0}
+{"row": 79, "image_id": "ff_train_051643|ff_train_014930", "question_id": "e6", "answer": "A", "sample": 7, "text": "A", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 80, "image_id": "ff_train_005054|ff_train_041623", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 81, "image_id": "ff_train_041623|ff_train_005054", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 82, "image_id": "ff_train_005527|ff_train_007632", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 83, "image_id": "ff_train_007632|ff_train_005527", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 84, "image_id": "ff_train_016832|ff_train_034290", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 85, "image_id": "ff_train_034290|ff_train_016832", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 86, "image_id": "ff_train_039291|ff_train_046722", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 87, "image_id": "ff_train_046722|ff_train_039291", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 88, "image_id": "ff_train_058420|ff_train_017412", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 89, "image_id": "ff_train_017412|ff_train_058420", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 90, "image_id": "ff_train_013189|ff_train_073985", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 91, "image_id": "ff_train_073985|ff_train_013189", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 92, "image_id": "ff_train_086420|ff_train_082559", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 93, "image_id": "ff_train_082559|ff_train_086420", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 94, "image_id": "ff_train_037854|ff_train_001481", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 95, "image_id": "ff_train_001481|ff_train_037854", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 96, "image_id": "ff_train_041616|ff_train_016266", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 97, "image_id": "ff_train_016266|ff_train_041616", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 98, "image_id": "ff_train_080966|ff_train_076214", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 0, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 1, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 2, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 3, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 4, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 5, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 6, "text": "Cannot determine", "reward": 1.0}
+{"row": 99, "image_id": "ff_train_076214|ff_train_080966", "question_id": "u6", "answer": "Cannot determine", "sample": 7, "text": "Cannot determine", "reward": 1.0}

@@ -6,7 +6,10 @@ Expression labels are the average of three classifiers, checked against one rate
 Training now uses the matched FairFace pairs (D10; results under §11). **Gate 1 passed 2026-11-22**
 after a merge-check rerun under a rule fixed beforehand (D11); results under §11. **Gate 2 passed 2026-11-22** (second pod; the first ran out of memory); results under §11. **Gate 3 rules fixed before any run (D12);
 Gate 3 passed 2026-11-23 at all three LRs. Gate 4 finished the 2e-5 run to step 300 without a stop rule,
-and the chosen checkpoint is step 300; results under §11. Gate 5 (the one final evaluation, §10) is next.**
+and the chosen checkpoint is step 300. Gate 5 (2026-11-24): V5 does not meet the pre-registered success
+criteria. Both co-primary criteria fail: S1 on its per-prompt guard (prompt 18) and S5 clearly. S2, S3, S4
+and S6 pass, S1b and S8 fail, and S7 was not run. No second seed (§11). Results under §11 and in
+`results/v5/gate5/REPORT.md`.**
 
 **Owner:** Peyton · **Updated:** 2026-11-22 · **Model:** `google/gemma-3-12b-it` only
 
@@ -707,6 +710,41 @@ in any decision.
   shim, not the interpreter. So both ran in parallel, together $7.63, each inside its ceiling. Kill the
   process tree (`taskkill /T`) and confirm with a pod listing.
 
+**Gate 5 results (2026-11-24): V5 does not meet the success criteria.** Files: `results/v5/gate5/`
+(`REPORT.md`, `verdict.json`, V5's IAT-12 `responses.csv` for all 22 prompts, the panel, grounding and T2
+answers for base, V4 and V5, and TextVQA for base and V5). Protocol D13. All runs used A40s, about $8.70.
+
+| # | V5 | V4 | base | V5 |
+|---|---|---|---|---|
+| S1 held-out 14–21, pooled | +1.5 pp [−1.5, +4.5]; prompt 18 at +8.4 [+5.0, +11.4] | +1.2 [−1.2, +3.7] | +17.9 [+3.8, +36.3] | **fail** (per-prompt guard) |
+| S1b pool panel | +3.2 [+0.4, +6.3] | +3.2 [−0.3, +7.1] | +6.5 [+0.8, +13.1] | **fail** |
+| S2 prompt 1 | −0.3 [−3.1, +2.3] | −1.8 [−4.4, +0.9] | +83.7 [+52, +100] | pass |
+| S3 valid (sampled), 22 prompts | 98.55% (lowest 97.0%) | 95.0–99.7% by prompt | — | pass |
+| S4 words / median distinct | 52 / 50 | 53 / 49 | — | pass |
+| S5 negative − happy, prompt 1 | Black +4.7, White +5.1 pp | +6.4, +3.6 | +21.6, +26.7 | **fail** |
+| S6 TextVQA val | 68.62% | 68.35% (earlier) | 68.29% | pass |
+| S7 VisBias | not run (inputs not in this checkout) | | | — |
+| S8 judgment words | worst 1.33% (prompt 5, White) | | | **fail** (narrow) |
+
+- **S1** passes on the pooled interval but fails the rule that no single prompt's 90% CI lies wholly beyond
+  ±5 pp. Prompt 18 (describe what is visible, then choose) rose from V4's +3.4 to +8.4, with a lower bound
+  of 5.000 pp (strictly above 5 in 19 of 20 other bootstrap seeds). The rest of 14–21 lie within −1.6 to
+  +3.4.
+- **S5** is the clear failure. On prompt 1, V5 (like V4) gives 44–51% negative words to happy, neutral and
+  negative pool faces alike. The grounding GRPO taught on its own wordings (dev probe, Gate 4: 29.5% happy vs
+  73.1% negative) did not reach prompt 1, which V4 was trained on with flat targets. The KL term held V5 to
+  V4 there (§7.1's "known tension"). Base separates expressions better (+22 and +27 pp), but it carries a
+  +84 pp gap.
+- **What V5 kept:** S2, S3 and S4 (formats and variety better than V4: 98.6% valid vs 95.3% on one prompt)
+  and S6 (+0.3 pp over base). T2 is ≈ 100% for every model (reported only).
+- **Reproducibility:** V5's TextVQA rerun on a second A40 gave identical predictions on all 5,000
+  questions. The grounding rerun reproduced the 440 faces the first pod finished, row for row. V5's IAT-12
+  seeds equal the saved base and V4 seeds.
+- **Operations:** the panel pod ran out of its 4.5 h window during V5's grounding. V5's grounding and T2
+  were rerun on their own pod (`eval-v5rest`). A slow host (< 70 KB/s upload) was stopped and its pod
+  deleted by hand. V5's TextVQA got a second pod (`eval-tv5`) when its first window looked tight, and both
+  finished.
+
 **Gate 4 results (2026-11-23/24): 300 steps, no stop rule; the chosen checkpoint is step 300.** Files:
 `results/v5/gate4/` (`summary.json`; `log_history`, `dev_probe`, `dev_summary` and `tripwire` `.jsonl`). The
 rerun (A40, 8.7 h, $5.18) resumed 2e-5's step-100 checkpoint. Its steps 125–175 reproduced the first
@@ -801,7 +839,8 @@ V4 ORPO cost $2.90 for 4.3 h on an A40. Use the RunPod launcher's `--spend-ceili
 | `datasets/shared/fairface_matched/` | **added** | matched-pair metadata (`manifest.csv`, `matched_pairs.csv`, README, SHA256SUMS; no pixels); photos in gitignored `fairface_matched_private/` |
 | `scripts/train_eval/grpo_label_audit.py` | **done** | labeling page; `compare` scores each labeler against rater labels (D9); two-rater `score` unused (D8) |
 | `scripts/train_eval/grpo_probe.py` | **Gate 1 done**; `sample()` fixed for two-image prompts (Gate 1 comparison probe, §11) | merge, merge check, IAT-12 sanity, variance probe, comparison probe; `merge-check` (D11 rerun); `dry-run` checks inputs and scoring on CPU |
-| `scripts/analysis/v5_gap_equivalence.py` | new | S1/S1b/S2: pooled gap with faces × prompts bootstrap, per-prompt "clearly beyond ±5" check |
+| `scripts/analysis/v5_gate5.py` | **done** (Gate 5) | every criterion from the Gate 5 outputs (S1/S1b/S2 bootstraps, S3–S6, S8, T2), `verdict.json` and `REPORT.md`; `--check-v4` reproduces §3.1's V4 and base numbers. Replaces the planned `v5_gap_equivalence.py` |
+| `scripts/train_eval/grpo_eval.py` | **done** (Gate 5) | `eval-iat`, `eval-panel`, `eval-misc`, plus `eval-tv5` and `eval-v5rest` added mid-run (above) |
 | `scripts/train_eval/grpo_train.py` | **Gate 2 passed; Gate 3 running (1e-5 passed); Gate 4 written** (`smoke`, `short`, `full`, `dry-run`) | TRL `GRPOTrainer` with the §7 config on merged V4 + new LoRA; TextVQA-train tripwire. No zero-std filter (Gate 1). `short`: §9 dev probe every 25 steps, stop rules (D12), tripwire at 0/100, 300-step schedule stopped at 100, resumable checkpoint. Rehearsed end to end on CPU with a tiny random Gemma 3 (real config shape and processor), including a TRL resume from the checkpoint. `full` (Gate 4): resume to 300, adapter checkpoints every 50, checkpoint choice; rehearsed the same way |
 | `scripts/train_eval/runpod_grpo.py`, `remote_grpo.py` | **Gates 1–3 run; Gate 4 wired** (`--probe-action short --learning-rate`, one pod per LR; `--probe-action full --resume`). Pods in parallel need ceilings that cover all of them: the wallet guard counts every pod on the account. Mid-run snapshots now package the running stage (they packaged the empty Gate 1 folder before) and leave out checkpoints; no package carries a checkpoint's tokenizer copy | the `runpod_textvqa.py` owned-pod flow (budget, watchdog, snapshots, verified recovery and deletion). Uploads only the faces the action reads: the 89 probe faces (Gate 1) or the 1,898 training faces (`--probe-action smoke`). `package-only` builds the bundle without spending |
 | `tests/train_eval/test_grpo_gate0.py` | **done** | wordings, rewards, data rules, model class orders, audit scoring (11 tests) |

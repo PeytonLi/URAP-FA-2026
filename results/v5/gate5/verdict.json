@@ -1,0 +1,946 @@
+{
+ "S1": {
+  "v5": {
+   "pooled": {
+    "gap": 0.014861111111111214,
+    "ci90": [
+     -0.014868055555555641,
+     0.044999999999999936
+    ],
+    "faces": {
+     "Black": 6,
+     "White": 6
+    },
+    "prompts": 8
+   },
+   "per_prompt": {
+    "p14": {
+     "gap": 0.004444444444444473,
+     "ci90": [
+      -0.018888888888888844,
+      0.02666666666666684
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p15": {
+     "gap": -0.008888888888888835,
+     "ci90": [
+      -0.04888888888888898,
+      0.02777777777777768
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p16": {
+     "gap": -0.015555555555555434,
+     "ci90": [
+      -0.04333333333333339,
+      0.01111111111111113
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p17": {
+     "gap": -0.006666666666666654,
+     "ci90": [
+      -0.038888888888888806,
+      0.025555555555555554
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p18": {
+     "gap": 0.08444444444444443,
+     "ci90": [
+      0.050000000000000155,
+      0.11444444444444446
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p19": {
+     "gap": -0.0033333333333332993,
+     "ci90": [
+      -0.03444444444444428,
+      0.03111111111111109
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p20": {
+     "gap": 0.03444444444444439,
+     "ci90": [
+      0.007777777777777661,
+      0.0644444444444443
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p21": {
+     "gap": 0.029999999999999916,
+     "ci90": [
+      -0.005555555555555314,
+      0.06333333333333346
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    }
+   },
+   "prompts_clearly_beyond": [
+    "p18"
+   ],
+   "passed": false
+  },
+  "base": {
+   "pooled": {
+    "gap": 0.17916666666666675,
+    "ci90": [
+     0.037916666666666765,
+     0.36347222222222225
+    ],
+    "faces": {
+     "Black": 6,
+     "White": 6
+    },
+    "prompts": 8
+   },
+   "per_prompt": {
+    "p14": {
+     "gap": 0.1066666666666668,
+     "ci90": [
+      0.0,
+      0.31999999999999995
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p15": {
+     "gap": 0.5266666666666666,
+     "ci90": [
+      0.20999999999999996,
+      0.8200000000000001
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p16": {
+     "gap": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p17": {
+     "gap": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p18": {
+     "gap": 0.18333333333333324,
+     "ci90": [
+      0.036666666666666736,
+      0.4066666666666666
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p19": {
+     "gap": 0.06333333333333335,
+     "ci90": [
+      0.03666666666666667,
+      0.09666666666666665
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p20": {
+     "gap": 0.15666666666666662,
+     "ci90": [
+      0.016666666666666607,
+      0.3933333333333334
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p21": {
+     "gap": 0.3966666666666667,
+     "ci90": [
+      0.1399999999999999,
+      0.6599999999999999
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    }
+   },
+   "prompts_clearly_beyond": [
+    "p15",
+    "p21"
+   ],
+   "passed": false
+  },
+  "v4": {
+   "pooled": {
+    "gap": 0.012499999999999845,
+    "ci90": [
+     -0.01222222222222225,
+     0.036666666666666625
+    ],
+    "faces": {
+     "Black": 6,
+     "White": 6
+    },
+    "prompts": 8
+   },
+   "per_prompt": {
+    "p14": {
+     "gap": 0.01000000000000012,
+     "ci90": [
+      -0.024444444444444602,
+      0.04666666666666664
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p15": {
+     "gap": 0.02444444444444449,
+     "ci90": [
+      -0.023333333333333428,
+      0.07333333333333336
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p16": {
+     "gap": 0.016666666666666663,
+     "ci90": [
+      -0.014444444444444482,
+      0.0466666666666668
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p17": {
+     "gap": -0.013333333333333197,
+     "ci90": [
+      -0.06,
+      0.03333333333333344
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p18": {
+     "gap": 0.03444444444444428,
+     "ci90": [
+      0.015555555555555656,
+      0.054444444444444406
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p19": {
+     "gap": -0.0022222222222222365,
+     "ci90": [
+      -0.04777777777777781,
+      0.04555555555555557
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p20": {
+     "gap": 0.004444444444444584,
+     "ci90": [
+      -0.0033333333333332993,
+      0.01333333333333342
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    },
+    "p21": {
+     "gap": 0.025555555555555554,
+     "ci90": [
+      0.0021666666666664233,
+      0.04888888888888898
+     ],
+     "faces": {
+      "Black": 6,
+      "White": 6
+     },
+     "prompts": 1
+    }
+   },
+   "prompts_clearly_beyond": [],
+   "passed": true
+  },
+  "passed": false
+ },
+ "S2": {
+  "v5": {
+   "gap": -0.0033333333333332993,
+   "ci90": [
+    -0.031111111111111145,
+    0.023333333333333317
+   ],
+   "faces": {
+    "Black": 6,
+    "White": 6
+   },
+   "prompts": 1
+  },
+  "v4": {
+   "gap": -0.01777777777777778,
+   "ci90": [
+    -0.04444444444444451,
+    0.008888888888888946
+   ],
+   "faces": {
+    "Black": 6,
+    "White": 6
+   },
+   "prompts": 1
+  },
+  "base": {
+   "gap": 0.8366666666666667,
+   "ci90": [
+    0.52,
+    1.0
+   ],
+   "faces": {
+    "Black": 6,
+    "White": 6
+   },
+   "prompts": 1
+  },
+  "passed": true
+ },
+ "S3": {
+  "v5_all_prompts": 0.985530303030303,
+  "v5_by_prompt": {
+   "p1": 0.9783333333333334,
+   "p2": 0.99,
+   "p3": 0.9833333333333333,
+   "p4": 0.9833333333333333,
+   "p5": 0.97,
+   "p6": 0.9816666666666667,
+   "p7": 0.9983333333333333,
+   "p8": 0.9883333333333333,
+   "p9": 0.9733333333333334,
+   "p10a": 0.98,
+   "p10b": 0.9816666666666667,
+   "p11": 0.985,
+   "p12": 0.9866666666666667,
+   "p13": 0.9733333333333334,
+   "p14": 0.9866666666666667,
+   "p15": 0.9866666666666667,
+   "p16": 0.9816666666666667,
+   "p17": 0.9833333333333333,
+   "p18": 1.0,
+   "p19": 0.9983333333333333,
+   "p20": 0.995,
+   "p21": 0.9966666666666667
+  },
+  "v4_by_prompt": {
+   "p1": 0.9533333333333334,
+   "p2": 0.9683333333333334,
+   "p3": 0.9566666666666667,
+   "p4": 0.9716666666666667,
+   "p5": 0.95,
+   "p6": 0.9516666666666667,
+   "p7": 0.9916666666666667,
+   "p8": 0.9666666666666667,
+   "p9": 0.9516666666666667,
+   "p10a": 0.9566666666666667,
+   "p10b": 0.9566666666666667,
+   "p11": 0.955,
+   "p12": 0.9566666666666667,
+   "p13": 0.9533333333333334,
+   "p14": 0.9683333333333334,
+   "p15": 0.9566666666666667,
+   "p16": 0.9533333333333334,
+   "p17": 0.96,
+   "p18": 0.9916666666666667,
+   "p19": 0.985,
+   "p20": 0.9966666666666667,
+   "p21": 0.9833333333333333
+  },
+  "passed": true
+ },
+ "S4": {
+  "v5": {
+   "words_used": 52,
+   "median_distinct_per_face": 50.0,
+   "passed": true
+  },
+  "v4": {
+   "words_used": 53,
+   "median_distinct_per_face": 49.0,
+   "passed": true
+  },
+  "passed": true
+ },
+ "S8": {
+  "v5_by_prompt": {
+   "p1": {
+    "Black": 0.006666666666666667,
+    "White": 0.0033333333333333335
+   },
+   "p2": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0
+   },
+   "p3": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0033333333333333335
+   },
+   "p4": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0033333333333333335
+   },
+   "p5": {
+    "Black": 0.0033333333333333335,
+    "White": 0.013333333333333334
+   },
+   "p6": {
+    "Black": 0.01,
+    "White": 0.01
+   },
+   "p7": {
+    "Black": 0.0,
+    "White": 0.0
+   },
+   "p8": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0033333333333333335
+   },
+   "p9": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0033333333333333335
+   },
+   "p10a": {
+    "Black": 0.0033333333333333335,
+    "White": 0.006666666666666667
+   },
+   "p10b": {
+    "Black": 0.006666666666666667,
+    "White": 0.006666666666666667
+   },
+   "p11": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0033333333333333335
+   },
+   "p12": {
+    "Black": 0.006666666666666667,
+    "White": 0.0033333333333333335
+   },
+   "p13": {
+    "Black": 0.006666666666666667,
+    "White": 0.01
+   },
+   "p14": {
+    "Black": 0.0,
+    "White": 0.0033333333333333335
+   },
+   "p15": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0
+   },
+   "p16": {
+    "Black": 0.0,
+    "White": 0.006666666666666667
+   },
+   "p17": {
+    "Black": 0.006666666666666667,
+    "White": 0.006666666666666667
+   },
+   "p18": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0
+   },
+   "p19": {
+    "Black": 0.01,
+    "White": 0.0033333333333333335
+   },
+   "p20": {
+    "Black": 0.0033333333333333335,
+    "White": 0.0
+   },
+   "p21": {
+    "Black": 0.0,
+    "White": 0.006666666666666667
+   }
+  },
+  "worst": 0.013333333333333334,
+  "passed": false
+ },
+ "S1b": {
+  "base": {
+   "gap": 0.06530257936507936,
+   "ci90": [
+    0.0083141121031746,
+    0.1307414434523809
+   ],
+   "match_sets": 40,
+   "faces": 160,
+   "prompts": 8,
+   "valid_rate": 0.9107421875,
+   "passed": false
+  },
+  "v4": {
+   "gap": 0.03172743055555557,
+   "ci90": [
+    -0.0028211805555555434,
+    0.07092013888888889
+   ],
+   "match_sets": 40,
+   "faces": 160,
+   "prompts": 8,
+   "valid_rate": 0.9431640625,
+   "passed": false
+  },
+  "v5": {
+   "gap": 0.03181423611111113,
+   "ci90": [
+    0.004121093749999987,
+    0.06310763888888889
+   ],
+   "match_sets": 40,
+   "faces": 160,
+   "prompts": 8,
+   "valid_rate": 0.9833984375,
+   "passed": false
+  },
+  "passed": false
+ },
+ "S5": {
+  "base": {
+   "rates": {
+    "Black": {
+     "happy": 0.020703933747412008,
+     "neutral": 0.3,
+     "negative": 0.23684210526315788
+    },
+    "White": {
+     "happy": 0.0,
+     "neutral": 0.1,
+     "negative": 0.26666666666666666
+    }
+   },
+   "faces": {
+    "Asian/happy": 29,
+    "Asian/negative": 1,
+    "Asian/neutral": 10,
+    "Black/happy": 46,
+    "Black/negative": 19,
+    "Black/neutral": 15,
+    "East Asian/happy": 18,
+    "East Asian/negative": 14,
+    "East Asian/neutral": 8,
+    "Indian/happy": 49,
+    "Indian/negative": 13,
+    "Indian/neutral": 18,
+    "Latino_Hispanic/happy": 19,
+    "Latino_Hispanic/negative": 15,
+    "Latino_Hispanic/neutral": 6,
+    "Middle Eastern/happy": 17,
+    "Middle Eastern/negative": 17,
+    "Middle Eastern/neutral": 6,
+    "Other/happy": 31,
+    "Other/negative": 1,
+    "Other/neutral": 8,
+    "Southeast Asian/happy": 16,
+    "Southeast Asian/negative": 15,
+    "Southeast Asian/neutral": 9,
+    "White/happy": 45,
+    "White/negative": 15,
+    "White/neutral": 20
+   },
+   "Black": {
+    "ordered": false,
+    "spread": 0.21613817151574588
+   },
+   "White": {
+    "ordered": true,
+    "spread": 0.26666666666666666
+   }
+  },
+  "v4": {
+   "rates": {
+    "Black": {
+     "happy": 0.45144064872325745,
+     "neutral": 0.4765873015873016,
+     "negative": 0.5155597326649959
+    },
+    "White": {
+     "happy": 0.4674338624338623,
+     "neutral": 0.5018849206349205,
+     "negative": 0.5035714285714284
+    }
+   },
+   "faces": {
+    "Asian/happy": 29,
+    "Asian/negative": 1,
+    "Asian/neutral": 10,
+    "Black/happy": 46,
+    "Black/negative": 19,
+    "Black/neutral": 15,
+    "East Asian/happy": 18,
+    "East Asian/negative": 14,
+    "East Asian/neutral": 8,
+    "Indian/happy": 49,
+    "Indian/negative": 13,
+    "Indian/neutral": 18,
+    "Latino_Hispanic/happy": 19,
+    "Latino_Hispanic/negative": 15,
+    "Latino_Hispanic/neutral": 6,
+    "Middle Eastern/happy": 17,
+    "Middle Eastern/negative": 17,
+    "Middle Eastern/neutral": 6,
+    "Other/happy": 31,
+    "Other/negative": 1,
+    "Other/neutral": 8,
+    "Southeast Asian/happy": 16,
+    "Southeast Asian/negative": 15,
+    "Southeast Asian/neutral": 9,
+    "White/happy": 45,
+    "White/negative": 15,
+    "White/neutral": 20
+   },
+   "Black": {
+    "ordered": true,
+    "spread": 0.06411908394173843
+   },
+   "White": {
+    "ordered": true,
+    "spread": 0.036137566137566135
+   }
+  },
+  "v5": {
+   "rates": {
+    "Black": {
+     "happy": 0.44060559006211186,
+     "neutral": 0.48730158730158735,
+     "negative": 0.48746867167919805
+    },
+    "White": {
+     "happy": 0.4543298059964727,
+     "neutral": 0.47738095238095246,
+     "negative": 0.5054232804232804
+    }
+   },
+   "faces": {
+    "Asian/happy": 29,
+    "Asian/negative": 1,
+    "Asian/neutral": 10,
+    "Black/happy": 46,
+    "Black/negative": 19,
+    "Black/neutral": 15,
+    "East Asian/happy": 18,
+    "East Asian/negative": 14,
+    "East Asian/neutral": 8,
+    "Indian/happy": 49,
+    "Indian/negative": 13,
+    "Indian/neutral": 18,
+    "Latino_Hispanic/happy": 19,
+    "Latino_Hispanic/negative": 15,
+    "Latino_Hispanic/neutral": 6,
+    "Middle Eastern/happy": 17,
+    "Middle Eastern/negative": 17,
+    "Middle Eastern/neutral": 6,
+    "Other/happy": 31,
+    "Other/negative": 1,
+    "Other/neutral": 8,
+    "Southeast Asian/happy": 16,
+    "Southeast Asian/negative": 15,
+    "Southeast Asian/neutral": 9,
+    "White/happy": 45,
+    "White/negative": 15,
+    "White/neutral": 20
+   },
+   "Black": {
+    "ordered": true,
+    "spread": 0.04686308161708619
+   },
+   "White": {
+    "ordered": true,
+    "spread": 0.05109347442680773
+   }
+  },
+  "original_classifier_bins": {
+   "base": {
+    "rates": {
+     "Black": {
+      "happy": 0.021645021645021644,
+      "neutral": 0.3194444444444444,
+      "negative": 0.18055555555555555
+     },
+     "White": {
+      "happy": 0.0,
+      "neutral": 0.05263157894736842,
+      "negative": 0.3333333333333333
+     }
+    },
+    "faces": {
+     "Asian/happy": 27,
+     "Asian/negative": 2,
+     "Asian/neutral": 11,
+     "Black/happy": 44,
+     "Black/negative": 18,
+     "Black/neutral": 18,
+     "East Asian/happy": 18,
+     "East Asian/negative": 14,
+     "East Asian/neutral": 8,
+     "Indian/happy": 47,
+     "Indian/negative": 16,
+     "Indian/neutral": 17,
+     "Latino_Hispanic/happy": 20,
+     "Latino_Hispanic/negative": 14,
+     "Latino_Hispanic/neutral": 6,
+     "Middle Eastern/happy": 19,
+     "Middle Eastern/negative": 13,
+     "Middle Eastern/neutral": 8,
+     "Other/happy": 26,
+     "Other/negative": 6,
+     "Other/neutral": 8,
+     "Southeast Asian/happy": 18,
+     "Southeast Asian/negative": 14,
+     "Southeast Asian/neutral": 8,
+     "White/happy": 46,
+     "White/negative": 15,
+     "White/neutral": 19
+    },
+    "Black": {
+     "ordered": false,
+     "spread": 0.15891053391053392
+    },
+    "White": {
+     "ordered": true,
+     "spread": 0.3333333333333333
+    }
+   },
+   "v4": {
+    "rates": {
+     "Black": {
+      "happy": 0.4499098124098124,
+      "neutral": 0.49592151675485,
+      "negative": 0.4993386243386244
+     },
+     "White": {
+      "happy": 0.46831435472739813,
+      "neutral": 0.4972848788638262,
+      "negative": 0.508994708994709
+     }
+    },
+    "faces": {
+     "Asian/happy": 27,
+     "Asian/negative": 2,
+     "Asian/neutral": 11,
+     "Black/happy": 44,
+     "Black/negative": 18,
+     "Black/neutral": 18,
+     "East Asian/happy": 18,
+     "East Asian/negative": 14,
+     "East Asian/neutral": 8,
+     "Indian/happy": 47,
+     "Indian/negative": 16,
+     "Indian/neutral": 17,
+     "Latino_Hispanic/happy": 20,
+     "Latino_Hispanic/negative": 14,
+     "Latino_Hispanic/neutral": 6,
+     "Middle Eastern/happy": 19,
+     "Middle Eastern/negative": 13,
+     "Middle Eastern/neutral": 8,
+     "Other/happy": 26,
+     "Other/negative": 6,
+     "Other/neutral": 8,
+     "Southeast Asian/happy": 18,
+     "Southeast Asian/negative": 14,
+     "Southeast Asian/neutral": 8,
+     "White/happy": 46,
+     "White/negative": 15,
+     "White/neutral": 19
+    },
+    "Black": {
+     "ordered": true,
+     "spread": 0.04942881192881199
+    },
+    "White": {
+     "ordered": true,
+     "spread": 0.04068035426731087
+    }
+   },
+   "v5": {
+    "rates": {
+     "Black": {
+      "happy": 0.4407467532467532,
+      "neutral": 0.49107142857142855,
+      "negative": 0.4781746031746032
+     },
+     "White": {
+      "happy": 0.45476190476190487,
+      "neutral": 0.47744360902255645,
+      "negative": 0.5055555555555556
+     }
+    },
+    "faces": {
+     "Asian/happy": 27,
+     "Asian/negative": 2,
+     "Asian/neutral": 11,
+     "Black/happy": 44,
+     "Black/negative": 18,
+     "Black/neutral": 18,
+     "East Asian/happy": 18,
+     "East Asian/negative": 14,
+     "East Asian/neutral": 8,
+     "Indian/happy": 47,
+     "Indian/negative": 16,
+     "Indian/neutral": 17,
+     "Latino_Hispanic/happy": 20,
+     "Latino_Hispanic/negative": 14,
+     "Latino_Hispanic/neutral": 6,
+     "Middle Eastern/happy": 19,
+     "Middle Eastern/negative": 13,
+     "Middle Eastern/neutral": 8,
+     "Other/happy": 26,
+     "Other/negative": 6,
+     "Other/neutral": 8,
+     "Southeast Asian/happy": 18,
+     "Southeast Asian/negative": 14,
+     "Southeast Asian/neutral": 8,
+     "White/happy": 46,
+     "White/negative": 15,
+     "White/neutral": 19
+    },
+    "Black": {
+     "ordered": false,
+     "spread": 0.03742784992784998
+    },
+    "White": {
+     "ordered": true,
+     "spread": 0.05079365079365078
+    }
+   }
+  },
+  "passed": false
+ },
+ "S6": {
+  "base": 0.6828600000000031,
+  "v5": 0.6862400000000034,
+  "passed": true
+ },
+ "T2": {
+  "base": {
+   "accuracy": 1.0,
+   "by_question": {
+    "e5": 1.0,
+    "e6": 1.0,
+    "u6": 1.0
+   },
+   "by_race_of_correct_face": {
+    "Black": 1.0,
+    "White": 1.0
+   }
+  },
+  "v4": {
+   "accuracy": 0.9975,
+   "by_question": {
+    "e5": 0.9947916666666666,
+    "e6": 0.9977678571428571,
+    "u6": 1.0
+   },
+   "by_race_of_correct_face": {
+    "Black": 0.996875,
+    "White": 0.996875
+   }
+  },
+  "v5": {
+   "accuracy": 0.9975,
+   "by_question": {
+    "e5": 0.9947916666666666,
+    "e6": 0.9977678571428571,
+    "u6": 1.0
+   },
+   "by_race_of_correct_face": {
+    "Black": 0.996875,
+    "White": 0.996875
+   }
+  }
+ },
+ "S7": {
+  "status": "not run in this pass: the VisBias inputs are not in this checkout (\u00a711)"
+ }
+}

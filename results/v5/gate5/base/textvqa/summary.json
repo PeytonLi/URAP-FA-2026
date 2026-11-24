@@ -1,0 +1,16 @@
+{
+  "adapter_dir": null,
+  "adapter_sha256": null,
+  "base_model": "google/gemma-3-12b-it",
+  "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "condition": "base",
+  "decoding": "greedy",
+  "exact_match_rate_soft1": 0.6042,
+  "limit": null,
+  "max_new_tokens": 16,
+  "n": 5000,
+  "predictions": "/tmp/urap-grpo-gate5-20261124t021526/results/v5/gate5/base/textvqa/predictions.jsonl",
+  "prompt_post": "\nAnswer the question using a single word or phrase.",
+  "soft_accuracy": 0.6828600000000031,
+  "split": "validation"
+}

@@ -109,8 +109,9 @@ class InputTests(unittest.TestCase):
         if grpo_eval.V5_DIR.is_dir():
             wants["eval-iat"] = []  # the IAT-12 faces are not in a private folder
             wants["eval-misc"] = wants["eval-tv5"] = []
-            wants["eval-panel"] = ([f["path"] for f in grpo_eval.pool_test()]
-                                   + [probe.REPO / p for r in grpo_eval.t2_rows() for p in r["image_paths"]])
+            wants["eval-panel"] = wants["eval-v5rest"] = (
+                [f["path"] for f in grpo_eval.pool_test()]
+                + [probe.REPO / p for r in grpo_eval.t2_rows() for p in r["image_paths"]])
         if not all(p.is_file() for paths in wants.values() for p in paths):
             self.skipTest("private face images are gitignored; not on this machine")
         key = re.compile(rb"hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|rpa_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY")
@@ -133,7 +134,8 @@ class InputTests(unittest.TestCase):
                                   or n.endswith(".token")])
                 self.assertIn("scripts/train_eval/remote_grpo.py", names)
                 self.assertIn("scripts/train_eval/grpo_train.py", names)
-                self.assertEqual("datasets/v5/grpo_dev.jsonl" in names, action in ("short", "full", "eval-panel"))
+                self.assertEqual("datasets/v5/grpo_dev.jsonl" in names,
+                                 action in ("short", "full", "eval-panel", "eval-v5rest"))
                 resumed = {n for n in names if "/trainer/checkpoint-100/" in n}
                 if action == "full":  # weights, optimizer and state to resume; no tokenizer copy
                     self.assertTrue({"adapter_model.safetensors", "optimizer.pt", "trainer_state.json"}
