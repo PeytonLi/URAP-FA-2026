@@ -17,6 +17,8 @@ runpod_offload/
 **/runpod_offload/
 **/checkpoints/
 results/v5/**/trainer/
+results/dpo/**/trainer/
+results/dpo/**/adapter/
 **/lora_weights/
 *.safetensors
 *.pt

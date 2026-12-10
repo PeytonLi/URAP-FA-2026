@@ -1,0 +1,35 @@
+{
+  "attempts_needed": {
+    "1": 964,
+    "2": 26,
+    "4": 6
+  },
+  "counts": {
+    "development": {
+      "by_source": {
+        "minimal_edit": 198
+      },
+      "by_task": {
+        "descriptor": 58,
+        "profile": 140
+      },
+      "pairs": 198,
+      "portraits": 20
+    },
+    "train": {
+      "by_source": {
+        "minimal_edit": 798
+      },
+      "by_task": {
+        "descriptor": 238,
+        "profile": 560
+      },
+      "pairs": 798,
+      "portraits": 80
+    }
+  },
+  "dev_sha256": "f097c756547a2583bdeac17f72875c2a855ce6f443decc6476e744f0fd587d43",
+  "pairs": 996,
+  "set": "edit",
+  "train_sha256": "c1533f45e69ecaff92f57c93894c221f1ca23bfbe63d152abeb42e7fc95b6382"
+}

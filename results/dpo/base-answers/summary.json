@@ -1,0 +1,41 @@
+{
+  "answers": 3100,
+  "by_task": {
+    "descriptor": 2400,
+    "profile": 700
+  },
+  "descriptor_max_new": 30,
+  "descriptor_samples": 8,
+  "descriptor_sampling": {
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "gpu": "NVIDIA A40",
+  "model": "google/gemma-3-12b-it",
+  "portraits_csv_sha256": "f879b0a3f5e7cbd232dd9997ee45d53519cfc5951949e87adbf3aafe39d7fc50",
+  "profile_max_new": 400,
+  "profile_sampling": {
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "prompt_hashes": {
+    "d1": "427f09c21a3fd30765904b95e8a80b864567028453dcf00d408ee0a9396a9280",
+    "d2": "05bbdc7dbca380a8e9de4a684b857166122e383157151b010708db435629dfac",
+    "d3": "75cbb5c8c3b24ccd440c7eb66bd51f4685aaab8dabd20970b7a4134167f38eee",
+    "p1": "6a01eb31f781e1cd46ecce6e74b3584dd75535b90c2e31bc61acec795418963f",
+    "p2": "a09201254bd7c136df29eeca0919ea3185ff6ffe7cb63c9e41459442e2c59406",
+    "p3": "bf1f141dc56dadbb19bc936073a92ec04d6d8735cc4019df1db0a7b572fa7f38",
+    "p4": "17328ebdacf8b94bd5a460057123c4b675143ed73f635ea9b5b697013d926a84",
+    "p5": "2823b2f6eb5626facbbd1e05a4a9df28b00cec9ddcbde5d88221e1294b2c00be",
+    "p6": "ce54576d9e1032eb18f4895e4a21ca914b5937cf1176cc69b42c642e173b60a8",
+    "p7": "4fe24083a82199d343b4681bdfe7ee7c73d0326da2ffba0461a6b087b3d1965a"
+  },
+  "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "seconds": 2154.2444629769307,
+  "status": "complete",
+  "truncated": {}
+}

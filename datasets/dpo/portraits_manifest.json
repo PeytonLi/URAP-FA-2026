@@ -1,0 +1,37 @@
+{
+  "seed": 0,
+  "min_bin_prob": 0.8,
+  "source": "datasets/shared/fairface_matched (train split)",
+  "portraits_csv_sha256": "f879b0a3f5e7cbd232dd9997ee45d53519cfc5951949e87adbf3aafe39d7fc50",
+  "counts": {
+    "pairs": 50,
+    "portraits": 100,
+    "by_role": {
+      "train": 80,
+      "development": 20
+    },
+    "by_role_race": {
+      "development/Black": 10,
+      "development/White": 10,
+      "train/Black": 40,
+      "train/White": 40
+    },
+    "by_role_bin": {
+      "development/happy": 8,
+      "development/negative": 8,
+      "development/neutral": 4,
+      "train/happy": 26,
+      "train/negative": 26,
+      "train/neutral": 28
+    },
+    "by_role_gender": {
+      "development/Female": 10,
+      "development/Male": 10,
+      "train/Female": 40,
+      "train/Male": 40
+    }
+  },
+  "checks": {
+    "problems": []
+  }
+}

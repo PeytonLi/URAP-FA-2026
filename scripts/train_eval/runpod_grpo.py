@@ -22,6 +22,7 @@ import threading
 import time
 from pathlib import Path, PurePosixPath
 
+import dpo_generate
 import grpo_data
 import grpo_eval
 import grpo_probe
@@ -43,7 +44,11 @@ ATTEMPTS = study.ROOT / "data" / "private" / "runpod_grpo"
 # 2 x 5,000 TextVQA ~ 1.5 h. Run in parallel, the three need ceilings that cover all of them (wallet guard).
 RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5, "full": 9.0,
              "eval-iat": 6.5, "eval-panel": 4.5, "eval-misc": 2.5, "eval-tv5": 3.0,  # a slow-upload host ate 2.0
-             "eval-v5rest": 1.5}  # measured: one model's 480 x 8 grounding + 100 x 8 t2 ~ 20 min
+             "eval-v5rest": 1.5,  # measured: one model's 480 x 8 grounding + 100 x 8 t2 ~ 20 min
+             # DPO base answers: 100 batches of 7 profiles (<= 400 tokens) + 300 x 8 short descriptor samples
+             "dpo-base": 2.5,
+             # DPO: 300 updates of 8 pairs + 13 dev evals, then IAT-12 (600) and TextVQA (1,000) per condition
+             "dpo-main": 6.0, "dpo-edit": 4.5}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
@@ -51,7 +56,8 @@ REMOTE_WORKER = "remote_grpo.py"
 POOL_PRIVATE = "datasets/shared/fairface_pool_private"  # gitignored evaluation faces (Gate 5 reads the test split)
 STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3", "full": "gate4",
          "eval-iat": "gate5", "eval-panel": "gate5", "eval-misc": "gate5", "eval-tv5": "gate5",
-         "eval-v5rest": "gate5"}
+         "eval-v5rest": "gate5", "dpo-base": "base-answers",
+         "dpo-main": "dpo-main", "dpo-edit": "dpo-edit"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")
@@ -75,13 +81,19 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Pa
         "curated.py", "study.py", "textvqa_eval.py", "textvqa_metric.py", REMOTE_WORKER, "grpo_eval.py",
         # native_benchmark.NativeRunner (Gate 5's IAT-12 runner) and what it imports at load time
         "native_benchmark.py", "benchmark.py", "native_train.py", "objectives.py", "vision.py", "hub_backup.py",
-        "curated_vision_check.py", "qwen_vision_check.py")}
+        "curated_vision_check.py", "qwen_vision_check.py", "dpo_prompts.py", "dpo_generate.py", "dpo_train.py")}
     paths.add(root / "scripts" / "archive" / "2026-09-11" / "fireworks_gemma4.py")  # imported by benchmark.py
     # study.py imports multimodel_bias.constants at import time
     paths |= set((root / "scripts" / "archive" / "multimodel_bias_src").rglob("*.py"))
     paths |= {grpo_probe.TRAIN_JSONL, grpo_data.PROBS_CSV, grpo_data.MANIFEST_CSV, grpo_data.PAIRS_CSV,
               study.IAT12_MANIFEST}
-    if STAGE[probe_action] == "gate1":
+    if probe_action == "dpo-base":
+        paths |= {dpo_generate.PORTRAITS_CSV} | {f["path"] for f in dpo_generate.portraits()}
+    elif probe_action in ("dpo-main", "dpo-edit"):
+        pair_dir = root / "datasets" / "dpo" / probe_action.split("-")[1]
+        paths |= {pair_dir / "train.jsonl", pair_dir / "dev.jsonl"} | {f["path"] for f in dpo_generate.portraits()}
+        paths |= {f["path"] for f in grpo_probe.iat12_faces()}
+    elif STAGE[probe_action] == "gate1":
         paths |= set(grpo_probe.probe_images())
     elif STAGE[probe_action] == "gate5":
         paths |= {p for p in grpo_eval.V5_DIR.iterdir() if p.is_file()}
@@ -684,9 +696,105 @@ def launch(spend_ceiling_usd=SPEND_CEILING_USD, probe_action="run", learning_rat
     return receipt
 
 
+def attach(folder: Path, poll: int = 30) -> dict:
+    """Take over a running pod whose launcher died: same keepalive, snapshots, recovery and verified deletion.
+    The paid-window deadline comes from the receipt (wall clock), since the old launcher's monotonic clock is gone."""
+    from datetime import datetime
+    receipt = json.loads((folder / "launch.json").read_text(encoding="utf-8"))
+    owned, remote, worker_pid = receipt["pod_id"], receipt["remote_workspace"], receipt["remote_worker_pid"]
+    if receipt.get("termination_verified"):
+        raise ValueError("pod already deleted; nothing to attach to")
+    hard_end = (datetime.fromisoformat(receipt["started_at"]).timestamp() + receipt["budget"]["paid_seconds"]
+                - rp.WATCHDOG_GRACE_SECONDS)
+    work_deadline = hard_end - rp.CLEANUP_RESERVE_SECONDS
+    pod = rp.get_pod(owned)
+    common = ["-i", str(folder / "pod_key"), "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
+              "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "-o", "StrictHostKeyChecking=yes",
+              "-o", "UserKnownHostsFile=" + str(folder / "known_hosts")]
+    host, port = "root@" + pod["publicIp"], str(pod["portMappings"]["22"])
+    ssh_args, scp_args = ["ssh", *common, "-p", port, host], ["scp", *common, "-P", port]
+    worker = remote + "/scripts/train_eval/" + REMOTE_WORKER
+    receipt.setdefault("reattached_at", []).append(study.now())
+    study.save_json(folder / "launch.json", receipt)
+    last_keepalive = last_snapshot = 0.0
+    state = {}
+    try:
+        while time.time() < work_deadline:
+            if time.time() - last_keepalive >= 300:
+                try:
+                    command([*ssh_args, "date +%s > " + rp.WATCHDOG_KEEPALIVE], capture_output=True, timeout=30)
+                    last_keepalive = time.time()
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                    pass
+            if time.time() - last_snapshot >= rp.SNAPSHOT_SECONDS:
+                try:
+                    pull_output_snapshot(ssh_args, scp_args, host, remote, folder, receipt)
+                except Exception as exc:  # noqa: BLE001
+                    receipt["monitor_warning"] = "output_snapshot_unavailable:" + type(exc).__name__
+                    study.save_json(folder / "launch.json", receipt)
+                last_snapshot = time.time()
+            try:
+                state = json.loads(command([*ssh_args, "python3", worker, "--status", str(worker_pid)],
+                                           capture_output=True, timeout=30).stdout)
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired, json.JSONDecodeError):
+                pass
+            else:
+                receipt["last_worker_observation"] = state
+                study.save_json(folder / "launch.json", receipt)
+                if not state["worker_running"] and not state["child_running"]:
+                    break
+            time.sleep(poll)
+        complete = state.get("summary", {}).get("status") == "stage_complete"
+        receipt.update(remote_exit_code=0 if complete else 1,
+                       status="worker_complete_reports_pending" if complete else "remote_failed_or_out_of_time")
+        study.save_json(folder / "launch.json", receipt)
+        if not complete:
+            command([*ssh_args, "python3", worker, "--stop"], capture_output=True, timeout=30)
+            time.sleep(60)
+        try:
+            command([*ssh_args, "test", "-f", remote + "/scripts/train_eval/data/private/remote_outputs_checksums.json"],
+                    capture_output=True, timeout=30)
+            repackage = not complete
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            repackage = True
+        if repackage:
+            retry(lambda: command([*ssh_args, "python3", worker, "--package"], capture_output=True, timeout=300),
+                  attempts=2, delay=10)
+        for name, timeout in (("remote_outputs.tar.gz", 900), ("remote_outputs_checksums.json", 30)):
+            retry(lambda: command([*scp_args, host + ":" + remote + "/scripts/train_eval/data/private/" + name, folder],
+                                  capture_output=True, timeout=timeout), attempts=3, delay=10)
+        hashes = json.loads((folder / "remote_outputs_checksums.json").read_text())
+        if study.sha(folder / "remote_outputs.tar.gz") != hashes["archive_sha256"]:
+            raise ValueError("Recovered archive checksum mismatch")
+        if any(PurePosixPath(p).is_absolute() or ".." in PurePosixPath(p).parts for p in hashes["files"]):
+            raise ValueError("Unsafe recovered checksum path")
+        with tarfile.open(folder / "remote_outputs.tar.gz") as archive_file:
+            if any(m.issym() or m.islnk() for m in archive_file.getmembers()):
+                raise ValueError("Recovered outputs must not contain symlinks")
+            archive_file.extractall(folder / "recovered", filter="data")
+        if any(study.sha(folder / "recovered" / p) != h for p, h in hashes["files"].items()):
+            raise ValueError("Recovered file checksum mismatch")
+        receipt["outputs_recovered_and_verified"] = True
+        receipt["recovery_checksums"] = hashes
+    except BaseException as exc:
+        receipt["recovery_error_type"] = type(exc).__name__
+        receipt["recovery_error"] = str(exc)[:500]
+        raise
+    finally:
+        outcome = rp.delete_and_verify(owned)
+        receipt.update(termination_requested_at=study.now(), deletion=outcome, termination_verified=outcome["verified"],
+                       finished_at=study.now())
+        if not outcome["verified"]:
+            receipt["cleanup_requires_attention"] = True
+        study.save_json(folder / "launch.json", receipt)
+        print(json.dumps({k: receipt.get(k) for k in ("status", "pod_id", "outputs_recovered_and_verified",
+                                                      "termination_verified", "recovery_error_type")}), flush=True)
+    return receipt
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("launch", "reap", "package-only"))
+    parser.add_argument("action", choices=("launch", "reap", "package-only", "attach"))
     parser.add_argument("--name")
     parser.add_argument("--launcher-pid", type=int)
     parser.add_argument("--receipt", type=Path)
@@ -711,6 +819,9 @@ if __name__ == "__main__":
                 and (args.resume.parent.parent / "summary.json").is_file()
                 and args.resume.is_relative_to(study.REPO.resolve())):
             parser.error("--resume must be a Gate 3 checkpoint inside the repo, with its optimizer and summary.json")
+    if args.action == "attach":  # --receipt <attempt folder>/launch.json of a pod whose launcher died
+        result = attach(args.receipt.resolve().parent)
+        raise SystemExit(0 if result.get("outputs_recovered_and_verified") and result.get("termination_verified") else 1)
     if args.action == "reap":
         rp.reap(args.name, args.launcher_pid, args.receipt, args.deadline_epoch)
         raise SystemExit(0)

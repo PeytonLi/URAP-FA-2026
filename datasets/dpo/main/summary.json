@@ -1,0 +1,42 @@
+{
+  "attempts_needed": {
+    "1": 925,
+    "2": 58,
+    "3": 10,
+    "4": 2,
+    "5": 2,
+    "6": 2
+  },
+  "counts": {
+    "development": {
+      "by_source": {
+        "base_profile": 140,
+        "base_sample": 9,
+        "constructed_swap": 50
+      },
+      "by_task": {
+        "descriptor": 59,
+        "profile": 140
+      },
+      "pairs": 199,
+      "portraits": 20
+    },
+    "train": {
+      "by_source": {
+        "base_profile": 560,
+        "base_sample": 39,
+        "constructed_swap": 201
+      },
+      "by_task": {
+        "descriptor": 240,
+        "profile": 560
+      },
+      "pairs": 800,
+      "portraits": 80
+    }
+  },
+  "dev_sha256": "5a013d984f3376192f6549fa41ba242769b96fc056b21dec7e2800b1560f50ba",
+  "pairs": 999,
+  "set": "main",
+  "train_sha256": "da5134e843f138767e1fbd0756b130f48e224b757318008c90fd224f5b70e6bb"
+}

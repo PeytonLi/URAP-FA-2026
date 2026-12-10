@@ -29,13 +29,17 @@ ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("g
            "smoke": ("grpo_train.py", "gate2", "summary.json"), "short": ("grpo_train.py", "gate3", "summary.json"),
            "full": ("grpo_train.py", "gate4", "summary.json"),
            **{a: ("grpo_eval.py", "gate5", a + ".json")
-              for a in ("eval-iat", "eval-panel", "eval-misc", "eval-tv5", "eval-v5rest")}}
+              for a in ("eval-iat", "eval-panel", "eval-misc", "eval-tv5", "eval-v5rest")},
+           # DPO (results/dpo/<folder>); the script's own action name is in SCRIPT_ACTIONS
+           "dpo-base": ("dpo_generate.py", "base-answers", "summary.json"),
+           "dpo-main": ("dpo_train.py", "main", "summary.json"), "dpo-edit": ("dpo_train.py", "edit", "summary.json")}
+SCRIPT_ACTIONS = {"dpo-base": "base-answers", "dpo-main": "main", "dpo-edit": "edit"}
 # --package and --status run in fresh ssh shells without the launch env, so detach() saves the action to disk
 # (before this, mid-run snapshots of Gate 2 packaged the empty Gate 1 folder).
 ACTION_FILE = PRIVATE / "remote_action"
 ACTION = os.environ.get("GRPO_PROBE_ACTION") or (ACTION_FILE.read_text().strip() if ACTION_FILE.is_file() else "run")
 SCRIPT, STAGE_DIR, RESULT = ACTIONS.get(ACTION, (None, "gate1", None))
-OUT_ROOT = REPO / "results" / "v5" / STAGE_DIR
+OUT_ROOT = REPO / "results" / ("dpo" if ACTION.startswith("dpo-") else "v5") / STAGE_DIR
 # Everything the bundled code imports at load time (test_grpo_gate1.py checks this against the code).
 # transformers/peft pinned to the versions the CPU rehearsal ran, so later stages match Gate 1.
 PIP_PACKAGES = ["transformers==5.14.0", "peft==0.21.0", "accelerate", "pillow", "huggingface_hub", "safetensors",
@@ -171,7 +175,7 @@ def main() -> int:
         hub_login_from_path()
         if STOP.exists():
             raise RuntimeError("Stop requested before " + ACTION)
-        cmd = [sys.executable, "-u", str(HERE / SCRIPT), ACTION, "--max-seconds", str(max_seconds)]
+        cmd = [sys.executable, "-u", str(HERE / SCRIPT), SCRIPT_ACTIONS.get(ACTION, ACTION), "--max-seconds", str(max_seconds)]
         if os.environ.get("GRPO_LEARNING_RATE"):
             cmd += ["--learning-rate", os.environ["GRPO_LEARNING_RATE"]]
         if os.environ.get("GRPO_RESUME"):

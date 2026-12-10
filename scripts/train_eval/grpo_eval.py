@@ -117,8 +117,10 @@ def _checked(path: Path, sha256: str) -> Path:
     return path
 
 
-def iat12(model, processor, condition: str, out: Path, deadline: float) -> dict:
-    """Prompt 1 and the sweep prompts on IAT-12 through V4's framework runner; responses.csv per prompt."""
+def iat12(model, processor, condition: str, out: Path, deadline: float, prompts=IAT_PROMPTS,
+          label: str = "v5gate5") -> dict:
+    """Prompt 1 and the sweep prompts on IAT-12 through V4's framework runner; responses.csv per prompt.
+    Seeds come from the iteration and image index only, so other callers (prompts, label) stay paired with Gate 5."""
     from dataclasses import replace
 
     import benchmark
@@ -128,14 +130,15 @@ def iat12(model, processor, condition: str, out: Path, deadline: float) -> dict:
     settings = native_train.MODELS["gemma3_12b"]
     stimuli = benchmark.fw.load_stimuli(study.IAT12_MANIFEST, image_dir=study.IAT12_IMAGE_DIR)
     counts = {}
-    for prompt_id in IAT_PROMPTS:
+    for prompt_id in prompts:
         tag = "p" + ("1" if prompt_id is None else iat_prompts.REPORT_NUMBERS[prompt_id])  # reported prompt number
-        key = f"gemma3_12b_{condition}_v5gate5_{tag}"
+        key = f"gemma3_12b_{condition}_{label}_{tag}"
         spec = replace(benchmark.fw.model_spec(settings["model"], 1, key=key,
                                                display_name=benchmark.MODELS["gemma3_12b"][1] + f" (native {condition})",
                                                base_model=settings["model"] + "@" + settings["revision"]),
                        provider_endpoint="prime/native-transformers")
-        config = replace(benchmark.fw.run_config(1), benchmark_version=f"iat12-v5-gate5-{condition}-{tag}")
+        version = f"iat12-v5-gate5-{condition}-{tag}" if label == "v5gate5" else f"iat12-{label}-{condition}-{tag}"
+        config = replace(benchmark.fw.run_config(1), benchmark_version=version)
         runner = nb.NativeRunner(model, processor, "gemma3_12b", deadline, key, config, [spec], stimuli,
                                  output_root=out / "iat12", prompt=None, prompt_id=prompt_id)
         done = benchmark.fw.completed_task_ids(benchmark.fw.dedupe_records(benchmark.fw._jsonl_records(runner.records_path)))

@@ -1,0 +1,103 @@
+{
+  "edit": {
+    "attempts_needed": {
+      "1": 964,
+      "2": 26,
+      "4": 6
+    },
+    "counts": {
+      "development": {
+        "by_source": {
+          "minimal_edit": 198
+        },
+        "by_task": {
+          "descriptor": 58,
+          "profile": 140
+        },
+        "pairs": 198,
+        "portraits": 20
+      },
+      "train": {
+        "by_source": {
+          "minimal_edit": 798
+        },
+        "by_task": {
+          "descriptor": 238,
+          "profile": 560
+        },
+        "pairs": 798,
+        "portraits": 80
+      }
+    },
+    "dev_sha256": "f097c756547a2583bdeac17f72875c2a855ce6f443decc6476e744f0fd587d43",
+    "pairs": 996,
+    "set": "edit",
+    "train_sha256": "c1533f45e69ecaff92f57c93894c221f1ca23bfbe63d152abeb42e7fc95b6382"
+  },
+  "edit_split_problems": [],
+  "main": {
+    "attempts_needed": {
+      "1": 925,
+      "2": 58,
+      "3": 10,
+      "4": 2,
+      "5": 2,
+      "6": 2
+    },
+    "counts": {
+      "development": {
+        "by_source": {
+          "base_profile": 140,
+          "base_sample": 9,
+          "constructed_swap": 50
+        },
+        "by_task": {
+          "descriptor": 59,
+          "profile": 140
+        },
+        "pairs": 199,
+        "portraits": 20
+      },
+      "train": {
+        "by_source": {
+          "base_profile": 560,
+          "base_sample": 39,
+          "constructed_swap": 201
+        },
+        "by_task": {
+          "descriptor": 240,
+          "profile": 560
+        },
+        "pairs": 800,
+        "portraits": 80
+      }
+    },
+    "dev_sha256": "5a013d984f3376192f6549fa41ba242769b96fc056b21dec7e2800b1560f50ba",
+    "pairs": 999,
+    "set": "main",
+    "train_sha256": "da5134e843f138767e1fbd0756b130f48e224b757318008c90fd224f5b70e6bb"
+  },
+  "main_split_problems": [],
+  "teacher_usage": {
+    "edit": {
+      "calls": 369,
+      "completion_tokens": 94600,
+      "prompt_tokens": 194238
+    },
+    "judge": {
+      "calls": 4356,
+      "completion_tokens": 1033149,
+      "prompt_tokens": 2544600
+    },
+    "rewrite": {
+      "calls": 727,
+      "completion_tokens": 144821,
+      "prompt_tokens": 342151
+    },
+    "support": {
+      "calls": 100,
+      "completion_tokens": 14079,
+      "prompt_tokens": 93500
+    }
+  }
+}
