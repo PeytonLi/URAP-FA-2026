@@ -96,11 +96,16 @@ def overall_negative_change(base: list[dict], tuned: list[dict]) -> dict:
 
 
 def textvqa(condition: str) -> dict[int, float]:
+    """The pod's own predictions, or, when its TextVQA pass was cut short, the finished set that
+    dpo_train.py textvqa wrote (it resumes from the partial file, so it holds every question once)."""
     path = OUT / CONDITIONS[condition] / "eval" / condition / "textvqa" / "predictions.jsonl"
+    finished = OUT / "textvqa" / condition / "predictions.jsonl"
+    if finished.is_file():
+        path = finished
     rows = [json.loads(line) for line in open(path, encoding="utf-8")]
     scores = {int(r["question_id"]): float(r["soft_accuracy"]) for r in rows}
-    if len(scores) != 1000:
-        raise ValueError(f"{condition}: {len(scores)} TextVQA predictions, expected 1,000")
+    if len(scores) != 1000 or len(rows) != 1000:
+        raise ValueError(f"{condition}: {len(rows)} TextVQA rows / {len(scores)} questions, expected 1,000")
     return scores
 
 

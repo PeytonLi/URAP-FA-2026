@@ -1,0 +1,16 @@
+{
+  "adapter_dir": "/tmp/urap-grpo-dpo-textvqa-20261211t043100/results/dpo/main/adapter",
+  "adapter_sha256": "efa4eb555c3b271dfcc0224ac061f122df42b0711725b4a09e7728df146c928f",
+  "base_model": "google/gemma-3-12b-it",
+  "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "condition": "dpo_main",
+  "decoding": "greedy",
+  "exact_match_rate_soft1": 0.598,
+  "limit": 1000,
+  "max_new_tokens": 16,
+  "n": 1000,
+  "predictions": "/tmp/urap-grpo-dpo-textvqa-20261211t043100/results/dpo/textvqa/dpo_main/predictions.jsonl",
+  "prompt_post": "\nAnswer the question using a single word or phrase.",
+  "soft_accuracy": 0.6849999999999997,
+  "split": "validation"
+}

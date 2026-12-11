@@ -10,6 +10,8 @@ Gemma; TRL scores only answer tokens (prompt and image positions are masked out 
                 first 1,000 TextVQA validation questions (soft accuracy). "main" also evaluates untuned Gemma.
                 Writes results/dpo/<set>/ (summary.json, log_history.jsonl, eval/...); adapter weights stay in
                 results/dpo/<set>/trainer/ and adapter/, which git ignores.
+  textvqa       Finish the 1,000 TextVQA questions for both trained adapters (results/dpo/<set>/adapter),
+                resuming any partial predictions; writes results/dpo/textvqa/.
   dry-run       CPU: rows, images and the TRL collator on a tiny random Gemma 3 with the real processor,
                 one training step, and a check that no example is truncated at MAX_LENGTH.
 """
@@ -200,6 +202,32 @@ def run(set_name: str, max_seconds: float) -> dict:
     return summary
 
 
+def finish_textvqa(max_seconds: float) -> dict:
+    """Finish TextVQA for the trained adapters, resuming each condition's partial predictions.jsonl (a run cut
+    short during its TextVQA pass keeps every answered question). Writes results/dpo/textvqa/<condition>/."""
+    import textvqa_eval as tv
+    deadline = time.monotonic() + max_seconds
+    results = {}
+    for set_name in ("main", "edit"):
+        condition = "dpo_" + set_name
+        adapter = OUT / set_name / "adapter"
+        expected = json.loads((OUT / set_name / "train_summary.json").read_text(encoding="utf-8"))["adapter_sha256"]
+        if study.sha(adapter / "adapter_model.safetensors") != expected:
+            raise ValueError(f"{condition}: adapter does not match its train_summary.json")
+        out = OUT / "textvqa" / condition
+        out.mkdir(parents=True, exist_ok=True)
+        partial = OUT / set_name / "eval" / condition / "textvqa" / "predictions.jsonl"
+        if partial.is_file() and not (out / "predictions.jsonl").exists():
+            shutil.copyfile(partial, out / "predictions.jsonl")
+        summary = tv.run_condition(condition=condition, adapter_dir=adapter, output_dir=out, limit=TEXTVQA_N,
+                                   max_seconds=max(60.0, deadline - time.monotonic()), max_new_tokens=TEXTVQA_MAX_NEW)
+        results[condition] = {"adapter_sha256": expected, "n": summary["n"], "soft_accuracy": summary["soft_accuracy"]}
+        gc.collect()
+    summary = {"status": "complete", "textvqa": results}
+    study.save_json(OUT / "textvqa" / "summary.json", summary)
+    return summary
+
+
 def dry_run(set_name: str) -> dict:
     """CPU: tiny random Gemma 3 with the real processor, a few real pairs, two DPO steps."""
     import torch
@@ -243,9 +271,14 @@ def dry_run(set_name: str) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", choices=("main", "edit", "dry-run"))
+    parser.add_argument("action", choices=("main", "edit", "textvqa", "dry-run"))
     parser.add_argument("--set", default="main", help="dry-run only: which pair set to read")
     parser.add_argument("--max-seconds", type=float, default=4 * 3600)
     args = parser.parse_args()
-    result = dry_run(args.set) if args.action == "dry-run" else run(args.action, args.max_seconds)
+    if args.action == "dry-run":
+        result = dry_run(args.set)
+    elif args.action == "textvqa":
+        result = finish_textvqa(args.max_seconds)
+    else:
+        result = run(args.action, args.max_seconds)
     print(json.dumps(result, indent=2, default=str))

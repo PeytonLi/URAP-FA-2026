@@ -204,6 +204,22 @@ class PodWiringTests(unittest.TestCase):
         self.assertTrue({r["image_path"] for r in rows} <= names)
         self.assertFalse(info["credentials_included"])
 
+    def test_textvqa_bundle_carries_both_adapters_and_partial_predictions(self):
+        import remote_grpo
+        import runpod_grpo
+        self.assertEqual(remote_grpo.ACTIONS["dpo-textvqa"], ("dpo_train.py", "textvqa", "summary.json"))
+        if not all((ROOT / f"results/dpo/{s}/adapter/adapter_model.safetensors").is_file() for s in ("main", "edit")):
+            self.skipTest("trained adapters not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            info = runpod_grpo.package_grpo_inputs(Path(tmp) / "in.tar.gz", "dpo-textvqa")
+        names = set(info["files"])
+        for s in ("main", "edit"):
+            self.assertIn(f"results/dpo/{s}/adapter/adapter_model.safetensors", names)
+            self.assertIn(f"results/dpo/{s}/train_summary.json", names)
+            if (ROOT / f"results/dpo/{s}/eval/dpo_{s}/textvqa/predictions.jsonl").is_file():
+                self.assertIn(f"results/dpo/{s}/eval/dpo_{s}/textvqa/predictions.jsonl", names)
+        self.assertEqual(info["private_face_images"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

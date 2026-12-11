@@ -32,8 +32,9 @@ ACTIONS = {"run": ("grpo_probe.py", "gate1", "summary.json"), "merge-check": ("g
               for a in ("eval-iat", "eval-panel", "eval-misc", "eval-tv5", "eval-v5rest")},
            # DPO (results/dpo/<folder>); the script's own action name is in SCRIPT_ACTIONS
            "dpo-base": ("dpo_generate.py", "base-answers", "summary.json"),
-           "dpo-main": ("dpo_train.py", "main", "summary.json"), "dpo-edit": ("dpo_train.py", "edit", "summary.json")}
-SCRIPT_ACTIONS = {"dpo-base": "base-answers", "dpo-main": "main", "dpo-edit": "edit"}
+           "dpo-main": ("dpo_train.py", "main", "summary.json"), "dpo-edit": ("dpo_train.py", "edit", "summary.json"),
+           "dpo-textvqa": ("dpo_train.py", "textvqa", "summary.json")}
+SCRIPT_ACTIONS = {"dpo-base": "base-answers", "dpo-main": "main", "dpo-edit": "edit", "dpo-textvqa": "textvqa"}
 # --package and --status run in fresh ssh shells without the launch env, so detach() saves the action to disk
 # (before this, mid-run snapshots of Gate 2 packaged the empty Gate 1 folder).
 ACTION_FILE = PRIVATE / "remote_action"

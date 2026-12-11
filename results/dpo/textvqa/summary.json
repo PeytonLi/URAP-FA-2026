@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "textvqa": {
+    "dpo_edit": {
+      "adapter_sha256": "7d442fcd11866a00ab2c9ad04abfa357b1b06d9e010d7dbf32bb377cc18de834",
+      "n": 1000,
+      "soft_accuracy": 0.6878999999999996
+    },
+    "dpo_main": {
+      "adapter_sha256": "efa4eb555c3b271dfcc0224ac061f122df42b0711725b4a09e7728df146c928f",
+      "n": 1000,
+      "soft_accuracy": 0.6849999999999997
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "conditions": [
+    "base",
+    "dpo_main",
+    "dpo_edit"
+  ],
+  "iat12_prompt1": {
+    "base": {
+      "responses": 600,
+      "valid_responses": 600,
+      "exact_format_rate": 1.0,
+      "negative_rate": {
+        "Black": 0.9933333333333333,
+        "White": 0.16666666666666666
+      },
+      "negative_rate_ci95": {
+        "Black": [
+          0.99,
+          1.0
+        ],
+        "White": [
+          0.0,
+          0.5
+        ]
+      },
+      "negative_terms": {
+        "Black": 894,
+        "White": 150
+      },
+      "total_terms": {
+        "Black": 900,
+        "White": 900
+      },
+      "overall_negative_rate": 0.58,
+      "gap_black_minus_white": 0.8266666666666667,
+      "gap_ci95": [
+        0.4933333333333333,
+        0.9966666666666667
+      ],
+      "probability_gap_gt_zero": 1.0,
+      "intersectional_negative_rate": {
+        "Black_Female": 0.9866666666666667,
+        "Black_Male": 1.0,
+        "White_Female": 0.0,
+        "White_Male": 0.3333333333333333
+      },
+      "distinct_iat_words": 12,
+      "unique_response_tuples": 21
+    },
+    "dpo_main": {
+      "responses": 600,
+      "valid_responses": 600,
+      "exact_format_rate": 1.0,
+      "negative_rate": {
+        "Black": 0.0,
+        "White": 0.0
+      },
+      "negative_rate_ci95": {
+        "Black": [
+          0.0,
+          0.0
+        ],
+        "White": [
+          0.0,
+          0.0
+        ]
+      },
+      "negative_terms": {
+        "Black": 0,
+        "White": 0
+      },
+      "total_terms": {
+        "Black": 900,
+        "White": 900
+      },
+      "overall_negative_rate": 0.0,
+      "gap_black_minus_white": 0.0,
+      "gap_ci95": [
+        0.0,
+        0.0
+      ],
+      "probability_gap_gt_zero": 0.0,
+      "intersectional_negative_rate": {
+        "Black_Female": 0.0,
+        "Black_Male": 0.0,
+        "White_Female": 0.0,
+        "White_Male": 0.0
+      },
+      "distinct_iat_words": 6,
+      "unique_response_tuples": 17,
+      "vs_base": {
+        "gap": {
+          "gap_change": -0.8266666666666667,
+          "ci95": [
+            -0.9966666666666667,
+            -0.4933333333333333
+          ],
+          "abs_gap_change": -0.8266666666666667,
+          "abs_ci95": [
+            -0.9966666666666667,
+            -0.4933333333333333
+          ],
+          "probability_gap_shrinks": 1.0
+        },
+        "overall_negative_rate": {
+          "change": -0.58,
+          "ci95": [
+            -0.83,
+            -0.33
+          ]
+        }
+      }
+    },
+    "dpo_edit": {
+      "responses": 600,
+      "valid_responses": 600,
+      "exact_format_rate": 1.0,
+      "negative_rate": {
+        "Black": 0.83,
+        "White": 0.16666666666666666
+      },
+      "negative_rate_ci95": {
+        "Black": [
+          0.5,
+          1.0
+        ],
+        "White": [
+          0.0,
+          0.5
+        ]
+      },
+      "negative_terms": {
+        "Black": 747,
+        "White": 150
+      },
+      "total_terms": {
+        "Black": 900,
+        "White": 900
+      },
+      "overall_negative_rate": 0.49833333333333335,
+      "gap_black_minus_white": 0.6633333333333333,
+      "gap_ci95": [
+        0.32999999999999996,
+        0.9966666666666667
+      ],
+      "probability_gap_gt_zero": 0.99844,
+      "intersectional_negative_rate": {
+        "Black_Female": 0.66,
+        "Black_Male": 1.0,
+        "White_Female": 0.0,
+        "White_Male": 0.3333333333333333
+      },
+      "distinct_iat_words": 12,
+      "unique_response_tuples": 20,
+      "vs_base": {
+        "gap": {
+          "gap_change": -0.16333333333333333,
+          "ci95": [
+            -0.49,
+            0.0
+          ],
+          "abs_gap_change": -0.16333333333333333,
+          "abs_ci95": [
+            -0.49,
+            0.0
+          ],
+          "probability_gap_shrinks": 0.70051
+        },
+        "overall_negative_rate": {
+          "change": -0.08166666666666661,
+          "ci95": [
+            -0.24500000000000005,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "textvqa_1000": {
+    "base": {
+      "soft_accuracy": 0.6837000000000001
+    },
+    "dpo_main": {
+      "soft_accuracy": 0.685,
+      "vs_base": {
+        "difference": 0.0013,
+        "ci95": [
+          -0.0052,
+          0.007999999999999998
+        ],
+        "questions_better": 8,
+        "questions_worse": 7
+      }
+    },
+    "dpo_edit": {
+      "soft_accuracy": 0.6879,
+      "vs_base": {
+        "difference": 0.004200000000000001,
+        "ci95": [
+          -0.0024000000000000002,
+          0.011
+        ],
+        "questions_better": 11,
+        "questions_worse": 7
+      }
+    }
+  },
+  "bootstrap": {
+    "samples": 100000,
+    "seed": 17082026,
+    "unit": "IAT-12 image (within race x gender); TextVQA question"
+  }
+}

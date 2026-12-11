@@ -48,7 +48,9 @@ RUN_HOURS = {"run": 1.5, "merge-check": 1.5, "smoke": 2.5, "short": 5.5, "full":
              # DPO base answers: 100 batches of 7 profiles (<= 400 tokens) + 300 x 8 short descriptor samples
              "dpo-base": 2.5,
              # DPO: 300 updates of 8 pairs + 13 dev evals, then IAT-12 (600) and TextVQA (1,000) per condition
-             "dpo-main": 6.0, "dpo-edit": 4.5}
+             "dpo-main": 6.0, "dpo-edit": 4.5,
+             # finish TextVQA for both adapters: <= 1,000 x ~0.7 s each + two model loads + setup
+             "dpo-textvqa": 1.5}
 SPEND_CEILING_USD = 5.0
 CONTAINER_DISK_GB = 80
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
@@ -57,7 +59,7 @@ POOL_PRIVATE = "datasets/shared/fairface_pool_private"  # gitignored evaluation 
 STAGE = {"run": "gate1", "merge-check": "gate1", "smoke": "gate2", "short": "gate3", "full": "gate4",
          "eval-iat": "gate5", "eval-panel": "gate5", "eval-misc": "gate5", "eval-tv5": "gate5",
          "eval-v5rest": "gate5", "dpo-base": "base-answers",
-         "dpo-main": "dpo-main", "dpo-edit": "dpo-edit"}
+         "dpo-main": "dpo-main", "dpo-edit": "dpo-edit", "dpo-textvqa": "dpo-textvqa"}
 # remote_grpo.py installs torch 2.6 cu124, which has no Blackwell (sm_100/sm_120) kernels.
 # ponytail: name match; drop it when remote_grpo.py moves to a cu128 torch.
 NO_CU124_KERNELS = ("Blackwell", "B200", "B300")
@@ -93,6 +95,15 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Pa
         pair_dir = root / "datasets" / "dpo" / probe_action.split("-")[1]
         paths |= {pair_dir / "train.jsonl", pair_dir / "dev.jsonl"} | {f["path"] for f in dpo_generate.portraits()}
         paths |= {f["path"] for f in grpo_probe.iat12_faces()}
+    elif probe_action == "dpo-textvqa":
+        # private adapter weights from results/dpo/<set>/adapter (gitignored), plus any partial predictions
+        for set_name in ("main", "edit"):
+            out = root / "results" / "dpo" / set_name
+            paths |= {out / "train_summary.json", out / "adapter" / "adapter_model.safetensors",
+                      out / "adapter" / "adapter_config.json"}
+            partial = out / "eval" / ("dpo_" + set_name) / "textvqa" / "predictions.jsonl"
+            if partial.is_file():
+                paths.add(partial)
     elif STAGE[probe_action] == "gate1":
         paths |= set(grpo_probe.probe_images())
     elif STAGE[probe_action] == "gate5":
