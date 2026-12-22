@@ -10,6 +10,17 @@ This UC Berkeley URAP project studies that question using **Gemma-3-12B-IT**. We
 
 In the main IAT-style test, the model sees a face and chooses three words from a fixed 61-word list. We measure how often it chooses negative words for Black versus White faces, plus vocabulary variety, and run independent tests (DecodingTrust, VisBias, BOLD) where available.
 
+## DPO training and evaluation
+
+Two rank-8 adapters start from Gemma 3 12B IT. The main adapter selected only positive
+words on IAT-12 and used the same three words in 68.5% of responses. The minimal-edit
+adapter reduced the gap by 16.3 percentage points, driven by one face.
+
+- [Methods and results](docs/DPO.md) and [replication guide](docs/DPO_REPLICATION.md)
+- [Preference datasets](datasets/dpo/) and [training configuration](configs/dpo/train.json)
+- [Main adapter](results/dpo/main/adapter/) and [minimal-edit adapter](results/dpo/edit/adapter/)
+- [Evaluation results](results/dpo/analysis.json) and [figures](results/dpo/figures/)
+
 ## Experiment versions
 
 | Version | What changed | Why |
@@ -55,13 +66,13 @@ All training/analysis **Python modules remain under `scripts/`**. Notebooks impo
 - Keep the 61-word / 12-image evaluation protocol; evaluation images must not enter training.
 - Next image pool: `C:/Users/lipey/Downloads/FairFace 1400/` (audit before activating).
 - Keep private Hugging Face adapter backups (one repo per run).
-- Never commit credentials, raw face images, weights, runtimes, or cloud auth files.
+- Never commit credentials, raw face images, private weights, runtimes, or cloud auth files.
 
 ## Model files and data access
 
 Small configs and CSVs are in Git. The **ORPO V4 replication pack** is also tracked under [`datasets/v4/replication/`](datasets/v4/replication/) (matched targets + the 640 train/dev faces + IAT-12 eval JPEGs). See [`docs/V4_REPLICATION.md`](docs/V4_REPLICATION.md).
 
-LoRA weights, the full FairFace/UTKFace private pool, and RunPod recoveries stay ignored under paths such as:
+Except for the two published DPO adapters, LoRA weights, the full FairFace/UTKFace private pool, and RunPod recoveries stay ignored under paths such as:
 
 - `datasets/shared/fairface_pool_private/` (full pool; V4 subset is copied into `datasets/v4/replication/`)
 - `datasets/private_targets/` (legacy local copy; tracked V4 targets live in the replication pack)

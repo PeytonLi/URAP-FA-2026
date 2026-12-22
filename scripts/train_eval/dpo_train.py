@@ -4,12 +4,11 @@ Model: untuned Gemma 3 12B IT (bf16, frozen) plus a NEW rank-8 LoRA (alpha 16, l
 that TRL attaches from peft_config. The reference is the same model with the adapter disabled, i.e. untuned
 Gemma; TRL scores only answer tokens (prompt and image positions are masked out of the log-probs).
 
-  main / edit   Train on <set>/train.jsonl (800 pairs, 80 portraits), evaluate DPO loss on dev.jsonl
-                (200 pairs, 20 other portraits) every EVAL_EVERY steps, keep the saved adapter with the lowest dev
+  main / edit   Train on <set>/train.jsonl (80 portraits), evaluate DPO loss on dev.jsonl
+                (20 other portraits) at the configured evaluation interval, keep the saved adapter with the lowest dev
                 loss, then evaluate: IAT-12 prompt 1 (12 faces x 50 queries, the V4/V5 runner and seeds) and the
                 first 1,000 TextVQA validation questions (soft accuracy). "main" also evaluates untuned Gemma.
-                Writes results/dpo/<set>/ (summary.json, log_history.jsonl, eval/...); adapter weights stay in
-                results/dpo/<set>/trainer/ and adapter/, which git ignores.
+                Writes results/dpo/<set>/ (summary.json, log_history.jsonl, eval/...); selected weights go to adapter/.
   textvqa       Finish the 1,000 TextVQA questions for both trained adapters (results/dpo/<set>/adapter),
                 resuming any partial predictions; writes results/dpo/textvqa/.
   dry-run       CPU: rows, images and the TRL collator on a tiny random Gemma 3 with the real processor,
@@ -36,16 +35,10 @@ import study  # noqa: E402
 
 DATA = REPO / "datasets/dpo"
 OUT = REPO / "results/dpo"
-LORA = dict(r=8, lora_alpha=16, lora_dropout=0.0, bias="none")
-MAX_LENGTH = 1536
-EVAL_EVERY = 25
-CONFIG = dict(beta=0.1, loss_type=["sigmoid"], learning_rate=1e-5, num_train_epochs=3,
-              per_device_train_batch_size=2, gradient_accumulation_steps=4,  # 8 pairs per update -> 300 updates
-              per_device_eval_batch_size=2, lr_scheduler_type="cosine", warmup_steps=30, weight_decay=0.0,
-              max_length=MAX_LENGTH, bf16=True, gradient_checkpointing=True,
-              gradient_checkpointing_kwargs={"use_reentrant": False}, logging_steps=5,
-              eval_strategy="steps", eval_steps=EVAL_EVERY, save_strategy="steps", save_steps=EVAL_EVERY,
-              save_only_model=True, report_to="none", seed=0, remove_unused_columns=False)
+SETTINGS = json.loads((REPO / "configs/dpo/train.json").read_text(encoding="utf-8"))
+LORA = SETTINGS["lora"]
+CONFIG = SETTINGS["config"]
+MAX_LENGTH = CONFIG["max_length"]
 TEXTVQA_N, TEXTVQA_MAX_NEW = 1000, 16
 EVAL_RESERVE_SECONDS = 50 * 60  # per evaluated condition; training stops early rather than starve the evaluation
 CONDITIONS = {"main": ("base", "dpo_main"), "edit": ("dpo_edit",)}

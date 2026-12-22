@@ -89,6 +89,8 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Pa
     paths |= set((root / "scripts" / "archive" / "multimodel_bias_src").rglob("*.py"))
     paths |= {grpo_probe.TRAIN_JSONL, grpo_data.PROBS_CSV, grpo_data.MANIFEST_CSV, grpo_data.PAIRS_CSV,
               study.IAT12_MANIFEST}
+    if probe_action in ("dpo-main", "dpo-edit", "dpo-textvqa"):
+        paths.add(root / "configs/dpo/train.json")
     if probe_action == "dpo-base":
         paths |= {dpo_generate.PORTRAITS_CSV} | {f["path"] for f in dpo_generate.portraits()}
     elif probe_action in ("dpo-main", "dpo-edit"):
@@ -96,7 +98,7 @@ def package_grpo_inputs(destination: Path, probe_action: str = "run", resume: Pa
         paths |= {pair_dir / "train.jsonl", pair_dir / "dev.jsonl"} | {f["path"] for f in dpo_generate.portraits()}
         paths |= {f["path"] for f in grpo_probe.iat12_faces()}
     elif probe_action == "dpo-textvqa":
-        # private adapter weights from results/dpo/<set>/adapter (gitignored), plus any partial predictions
+        # selected adapter weights from results/dpo/<set>/adapter, plus any partial predictions
         for set_name in ("main", "edit"):
             out = root / "results" / "dpo" / set_name
             paths |= {out / "train_summary.json", out / "adapter" / "adapter_model.safetensors",

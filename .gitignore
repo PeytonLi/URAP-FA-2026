@@ -17,6 +17,7 @@ runpod_offload/
 **/runpod_offload/
 **/checkpoints/
 results/v5/**/trainer/
+docs/dpo_slide_visuals/
 results/dpo/**/trainer/
 results/dpo/**/adapter/
 **/lora_weights/
